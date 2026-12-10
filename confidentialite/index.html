@@ -12,11 +12,18 @@
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
+@font-face{
+  font-family:"IBM Plex Sans";
+  font-style:normal;
+  font-weight:100 700;
+  font-display:swap;
+  src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2");
+}
   :root { --bg: #F9F8F5; --text: #1c1f21; --muted: #5a6468; --accent: #2E6B7A; --line: rgba(28,31,33,0.12); }
   @media (prefers-color-scheme: dark) { :root { --bg: #14181a; --text: #ecefef; --muted: #a3adb0; --accent: #7fc0cf; --line: rgba(236,239,239,0.16); } }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.65; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.65; }
   main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
   .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   .brand { font-weight: 800; letter-spacing: -0.01em; color: var(--accent); text-decoration: none; font-size: 18px; }
