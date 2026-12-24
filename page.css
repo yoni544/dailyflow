@@ -64,4 +64,21 @@ dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:8px 12px}
 dt{font-weight:600;color:var(--muted)}
 dd{margin:0}
 @media (max-width:480px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}}
+/* /aide/: the questions, listed at the top and answered below, one card per group. */
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.toc h2{margin:0 0 4px;font-size:13px}
+.help ul,.help ol{margin:0 0 8px;padding:0 0 0 20px}
+.help ul{list-style:disc}
+.help ol{list-style:decimal}
+.help li{padding:2px 0;border:0}
+.help .toc ul{margin:0;padding:0;list-style:none}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.help .part{margin:32px 0 0}
+.help article{scroll-margin-top:16px}
+.help article+article{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.help article>:last-child{margin-bottom:0}
+.help h3{margin:0 0 6px;color:var(--text);font-size:15px;font-weight:700;line-height:1.35}
+.help code{font-size:13px;overflow-wrap:anywhere}
+@media (max-width:560px){.toc{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
