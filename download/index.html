@@ -5,53 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Daily Flow</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="The Daily Flow application: the AI and the knowledge base, on your computer.">
-<meta name="theme-color" content="#fefdfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+<meta name="description" content="The Daily Flow application: the AI and the knowledge base, on your computer. Free, for Mac and Windows.">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://dailyflow.fr/download/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/page.css">
+<script>
+// The visitor's computer, for the button to fill: read here, kept here.
+(function () {
+  var root = document.documentElement, data = navigator.userAgentData, ua = navigator.userAgent;
+  if (/Windows/.test(ua)) root.classList.add("win");
+  else if (/Macintosh/.test(ua) && data && data.getHighEntropyValues) data.getHighEntropyValues(["architecture"]).then(function (h) {
+    if (h.architecture) root.classList.add(h.architecture === "arm" ? "arm" : "x86");
+  }, function () {});
+})();
+</script>
+<style>
+/* Installing takes three steps, a line for each. The look is the landing page's; the dark theme follows the system. */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("../fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
+:root{
+  color-scheme:light dark;
+  --bg:#f6f5f2;--surface:#fefdfb;--raised:#ecebe7;
+  --text:#0d0d0d;--text2:#292929;--muted:#525252;
+  --btn:#0d0d0d;--btn-hover:#333;--btn-fg:#fefdfb;
+  --indigo:#1a1b8f;--focus:#6b6aff;--line:rgba(13,13,13,.14);--line2:rgba(13,13,13,.28);
+  --b1:#1a1b8f;--b2:#ff5a5f;--b3:#ffb01f;--letters:#0b0d17;
+  --w1:#d8d7e5;--w2:#f8d6d5;--w3:#f8e4bf;
+  --wait:#626208;--sel:#c5c4f7;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d0d0d;--surface:#161616;--raised:#222;
+  --text:#f5f5f3;--text2:#d7d7d7;--muted:#a4a4a4;
+  --btn:#f5f5f3;--btn-hover:#d1d1d1;--btn-fg:#0d0d0d;
+  --indigo:#a9abff;--focus:#7c7ff0;--line:rgba(245,245,243,.18);--line2:rgba(245,245,243,.32);
+  --b1:#5c5fe2;--b2:#e3797d;--b3:#f1c757;--letters:#fff;
+  --w1:#23234a;--w2:#402729;--w3:#3d331b;
+  --wait:#e6e632;--sel:#3f4073;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text2);font:400 17px/1.55 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{color:var(--text);font-weight:675;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(34px,4.7vw,60px);line-height:1.04}
+a{color:var(--indigo);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;padding:8px 14px;border-radius:8px;background:var(--btn);color:var(--btn-fg)}
+.skip:focus{top:8px}
+section{padding:128px 0 0}
+/* Header */
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:block;padding:8px 0;line-height:0;margin-right:auto}
+.logo svg{height:20px;width:auto;overflow:visible}
+.lockup .b1{fill:var(--b1)}.lockup .b2{fill:var(--b2)}.lockup .b3{fill:var(--b3)}.lockup .w{fill:var(--letters)}
+.top a:not(.logo){padding:4px 0;color:var(--text);font-size:15px;font-weight:600;text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.top nav{display:flex;gap:20px}
+.top nav a{min-width:28px}
+.lang{display:flex;gap:2px}
+.top .lang a{padding:4px 8px;border:1px solid transparent;border-radius:6px;font-size:13px;color:var(--muted)}
+.top .lang a[aria-current]{color:var(--text);border-color:var(--line)}
+.btn{display:inline-block;padding:12px 22px;border:1px solid var(--btn);border-radius:8px;background:var(--btn);color:var(--btn-fg);font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;transition:background 140ms}
+.btn:hover{background:var(--btn-hover)}
+.btn.line{background:transparent;border-color:var(--line2);color:var(--text)}
+.btn.line:hover{background:var(--raised)}
+.nw{white-space:nowrap}
+section{padding:96px 0 0}
+.start{padding-top:40px}
+.start .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+h1{font-size:clamp(36px,4.5vw,62px);line-height:1.02}
+.lead{font-size:20px;line-height:1.5;text-wrap:pretty}
+.steps{padding-top:0}
+.ours{margin-top:44px}
+.ours>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:14px 56px;padding:34px 0 40px;border-top:1px solid var(--line)}
+.ours>div:last-child{border-bottom:1px solid var(--line)}
+.ours>div>h3{padding-top:.35em;font-size:22px;line-height:1.3;font-weight:675;letter-spacing:-.02em;color:var(--text)}
+.ours a{color:var(--text)}
+.big{font-size:clamp(28px,3.3vw,44px);line-height:1.1;font-weight:675;letter-spacing:-.035em;text-wrap:balance}
+.ours .big{color:var(--indigo)}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:22px}
+.cells h4{font-size:18px;line-height:1.35;font-weight:675;color:var(--text)}
+.cells p{margin-top:4px;font-size:17px;line-height:1.45;text-wrap:pretty}
+.det{margin-top:12px;font-size:18px;line-height:1.45;max-width:34em;text-wrap:pretty}
+.ours>div>h2{font-size:clamp(28px,3.3vw,44px);line-height:1.1}
+.det{margin-top:0;padding-top:.5em}
+.ways{margin-top:22px}
+.ways>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.ways>div:last-child{padding-bottom:0}
+.ways h3{font-size:18px;line-height:1.35;font-weight:675;color:var(--text)}
+.ways p,.ways li{font-size:17px;line-height:1.45;text-wrap:pretty}
+.ways ol{margin:6px 0 0;padding-left:1.3em}
+.ways li{margin-top:4px}
+.ic{display:inline-block;width:26px;height:26px;margin-right:10px;vertical-align:-7px;color:var(--text)}
+.get>div{grid-template-columns:62px minmax(0,1fr) 17em;gap:0 20px;align-items:center}
+.ics{display:flex;gap:8px;grid-row:1/3}.ics .ic{width:27px;height:27px;margin:0}
+.get h3{grid-area:1/2;align-self:end}.get p{grid-area:2/2;align-self:start}.get .btn{grid-area:1/3/3/4}
+.get .btn{text-align:center}
+/* The visitor's own computer, when the browser says which: its button is the filled one. */
+.get .btn{background:transparent;border-color:var(--line2);color:var(--text)}
+.get .btn:hover{background:var(--raised)}
+.win .get .for-win,.arm .get .for-arm,.x86 .get .for-x86{border-color:var(--btn);background:var(--btn);color:var(--btn-fg)}
+.win .get .for-win:hover,.arm .get .for-arm:hover,.x86 .get .for-x86:hover{background:var(--btn-hover)}
+.hint{margin-top:20px;font-size:15px;line-height:1.45;color:var(--muted)}
+.else{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin-top:32px}
+.else h3,.trio h3{color:var(--text);font-size:19px;font-weight:675;letter-spacing:-.02em;line-height:1.3}
+.else p,.trio p{margin-top:4px;text-wrap:pretty}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:40px}
+.need{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.need dt{font-weight:600;color:var(--text)}
+.need dd{max-width:16em}
+.need .web{max-width:12em}
+footer{margin-top:96px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color:var(--muted)}
+.pub{margin-bottom:12px;color:var(--text2)}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.links a{padding:3px 0;color:var(--text)}
+@media (max-width:1000px){
+  .start .wrap{grid-template-columns:minmax(0,1fr)}
+  .ours>div{display:block}.det{padding-top:10px}
+}
+@media (max-width:700px){
+  body{font-size:16px}.wrap{padding:0 20px}
+  .top .wrap{gap:14px;height:56px}.top nav{gap:14px}.top a:not(.logo){font-size:14px}
+  section{padding-top:72px}.start{padding-top:24px}.steps{padding-top:0}
+  .lead{font-size:18px}
+  .ours{margin-top:28px}.ours>div{padding:22px 0 26px}
+  .ways>div{grid-template-columns:minmax(0,1fr)}.get>div{grid-template-columns:62px minmax(0,1fr)}.ways p>.btn{margin-top:8px}.get .btn{grid-area:3/1/4/3;margin-top:14px;justify-self:start}
+  .else{grid-template-columns:minmax(0,1fr);margin-top:26px}
+  .trio{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px}
+  footer{margin-top:72px}
+}
+@media (max-width:360px){h1{font-size:30px}.ways .btn{padding:12px 16px}.top nav{display:none}} /* both links are in the footer */
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="/"><svg class="lockup" viewBox="0 0 644.3 86" role="img" aria-label="Daily Flow"><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" class="b1"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" class="b2"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" class="b3"/><g class="w"><path d="M125.7 81V4.4H153.6Q163.6 4.4 171 8.7Q178.4 13 182.5 21.5Q186.6 30 186.6 42.7Q186.6 55.5 182.5 64Q178.4 72.5 171 76.7Q163.6 81 153.6 81ZM140.2 68.2H153.6Q158.9 68.2 162.9 66Q166.9 63.9 169.1 59.5Q171.2 55.2 171.2 48.7V36.7Q171.2 30.1 169.1 25.8Q166.9 21.6 162.9 19.4Q158.9 17.3 153.6 17.3H140.2Z"/><path d="M250.3 81H242.5Q239.3 81 236.9 79.5Q234.4 78 233.1 75.2Q232.2 73.4 231.9 71.1H231.2Q229.8 76.6 225.4 79.5Q220.9 82.3 214.6 82.3Q205.8 82.3 201.1 77.7Q196.4 73 196.4 65.4Q196.4 59.5 199.3 55.7Q202.2 51.8 207.6 49.8Q213.1 47.9 220.8 47.9H230.6V43.7Q230.6 39 228.1 36.3Q225.5 33.6 219.9 33.6Q215 33.6 212 35.8Q209 37.9 206.9 40.9L198.5 33.4Q201.7 28.5 207 25.4Q212.3 22.4 220.9 22.4Q232.4 22.4 238.5 27.7Q244.6 33.1 244.6 42.8V69.8H250.3ZM230.6 56.3H221.6Q216.1 56.3 213.4 58.1Q210.6 59.9 210.6 63.3V65.2Q210.6 68.6 212.9 70.4Q215.2 72.1 219.3 72.1Q222.5 72.1 225 71.2Q227.5 70.3 229 68.4Q230.6 66.5 230.6 63.9Z"/><path d="M275.7 81H261.7V23.7H275.7Z"/><path d="M313.5 81H306Q298.8 81 295.3 77.4Q291.9 73.8 291.9 67.2V-0.2H305.9V69.8H313.5Z"/><path d="M348.4 54 358.4 23.7H371.7L348.6 91.1Q347.2 95.2 345.2 97.9Q343.2 100.5 340.1 101.7Q337 102.9 332.2 102.9H323.8V91.8H334.1L336.7 83.7L316.3 23.7H330.2L340.2 54L343.9 68.5H344.5Z"/><path d="M422 81H407.6V4.4H456.8V17.3H422V35.9H452.3V48.7H422Z"/><path d="M491.6 81H484.1Q476.9 81 473.4 77.4Q470 73.8 470 67.2V-0.2H484V69.8H491.6Z"/><path d="M525 82.3Q516.8 82.3 510.9 78.6Q504.9 75 501.7 68.2Q498.5 61.5 498.5 52.3Q498.5 43.1 501.7 36.4Q504.9 29.7 510.9 26.1Q516.8 22.4 525 22.4Q533.2 22.4 539.2 26.1Q545.1 29.7 548.3 36.4Q551.6 43.1 551.6 52.3Q551.6 61.5 548.3 68.2Q545.1 75 539.2 78.6Q533.2 82.3 525 82.3ZM525 71Q530.5 71 533.7 67.6Q536.9 64.1 536.9 57.7V47Q536.9 40.5 533.7 37.1Q530.5 33.7 525 33.7Q519.6 33.7 516.4 37.1Q513.1 40.5 513.1 47V57.7Q513.1 64.1 516.4 67.6Q519.6 71 525 71Z"/><path d="M573.2 81 557.4 23.7H571L576.7 47.3L581.3 67H581.6L586.9 47.3L593.7 23.7H606.4L613.3 47.3L618.7 67H619L623.5 47.3L629.3 23.7H642.3L626.7 81H611.5L604.2 55.8L599.9 40.2H599.6L595.4 55.8L588.1 81Z"/></g><circle cx="268.71" cy="10.44" r="8.19" class="b2"/></svg></a>
-<nav class="lang" aria-label="Langue / Language"><a href="/telecharger/#fr" hreflang="fr">FR</a><a href="/download/" hreflang="en" aria-current="page">EN</a></nav>
+  <a class="logo" href="https://dailyflow.fr/#en" aria-label="Daily Flow"><svg class="lockup" viewBox="0 0 644.3 86" role="img" aria-label="Daily Flow"><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" class="b1"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" class="b2"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" class="b3"/><g class="w"><path d="M125.7 81V4.4H153.6Q163.6 4.4 171 8.7Q178.4 13 182.5 21.5Q186.6 30 186.6 42.7Q186.6 55.5 182.5 64Q178.4 72.5 171 76.7Q163.6 81 153.6 81ZM140.2 68.2H153.6Q158.9 68.2 162.9 66Q166.9 63.9 169.1 59.5Q171.2 55.2 171.2 48.7V36.7Q171.2 30.1 169.1 25.8Q166.9 21.6 162.9 19.4Q158.9 17.3 153.6 17.3H140.2Z"/><path d="M250.3 81H242.5Q239.3 81 236.9 79.5Q234.4 78 233.1 75.2Q232.2 73.4 231.9 71.1H231.2Q229.8 76.6 225.4 79.5Q220.9 82.3 214.6 82.3Q205.8 82.3 201.1 77.7Q196.4 73 196.4 65.4Q196.4 59.5 199.3 55.7Q202.2 51.8 207.6 49.8Q213.1 47.9 220.8 47.9H230.6V43.7Q230.6 39 228.1 36.3Q225.5 33.6 219.9 33.6Q215 33.6 212 35.8Q209 37.9 206.9 40.9L198.5 33.4Q201.7 28.5 207 25.4Q212.3 22.4 220.9 22.4Q232.4 22.4 238.5 27.7Q244.6 33.1 244.6 42.8V69.8H250.3ZM230.6 56.3H221.6Q216.1 56.3 213.4 58.1Q210.6 59.9 210.6 63.3V65.2Q210.6 68.6 212.9 70.4Q215.2 72.1 219.3 72.1Q222.5 72.1 225 71.2Q227.5 70.3 229 68.4Q230.6 66.5 230.6 63.9Z"/><path d="M275.7 81H261.7V23.7H275.7Z"/><path d="M313.5 81H306Q298.8 81 295.3 77.4Q291.9 73.8 291.9 67.2V-0.2H305.9V69.8H313.5Z"/><path d="M348.4 54 358.4 23.7H371.7L348.6 91.1Q347.2 95.2 345.2 97.9Q343.2 100.5 340.1 101.7Q337 102.9 332.2 102.9H323.8V91.8H334.1L336.7 83.7L316.3 23.7H330.2L340.2 54L343.9 68.5H344.5Z"/><path d="M422 81H407.6V4.4H456.8V17.3H422V35.9H452.3V48.7H422Z"/><path d="M491.6 81H484.1Q476.9 81 473.4 77.4Q470 73.8 470 67.2V-0.2H484V69.8H491.6Z"/><path d="M525 82.3Q516.8 82.3 510.9 78.6Q504.9 75 501.7 68.2Q498.5 61.5 498.5 52.3Q498.5 43.1 501.7 36.4Q504.9 29.7 510.9 26.1Q516.8 22.4 525 22.4Q533.2 22.4 539.2 26.1Q545.1 29.7 548.3 36.4Q551.6 43.1 551.6 52.3Q551.6 61.5 548.3 68.2Q545.1 75 539.2 78.6Q533.2 82.3 525 82.3ZM525 71Q530.5 71 533.7 67.6Q536.9 64.1 536.9 57.7V47Q536.9 40.5 533.7 37.1Q530.5 33.7 525 33.7Q519.6 33.7 516.4 37.1Q513.1 40.5 513.1 47V57.7Q513.1 64.1 516.4 67.6Q519.6 71 525 71Z"/><path d="M573.2 81 557.4 23.7H571L576.7 47.3L581.3 67H581.6L586.9 47.3L593.7 23.7H606.4L613.3 47.3L618.7 67H619L623.5 47.3L629.3 23.7H642.3L626.7 81H611.5L604.2 55.8L599.9 40.2H599.6L595.4 55.8L588.1 81Z"/></g><circle cx="268.71" cy="10.44" r="8.19" class="b2"/><linearGradient id="logo-inset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.103"/><stop offset="0.05" stop-color="#000000" stop-opacity="0.064"/><stop offset="0.105" stop-color="#000000" stop-opacity="0.019"/><stop offset="0.21" stop-color="#000000" stop-opacity="0"/><stop offset="0.89" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.947" stop-color="#FFFFFF" stop-opacity="0.016"/><stop offset="0.975" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.081"/></linearGradient><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" fill="url(#logo-inset)"/><circle cx="268.71" cy="10.44" r="8.19" fill="url(#logo-inset)"/></svg></a>
+  <nav aria-label="Daily Flow"><a href="https://dailyflow.fr/pro/#en">Pro</a><a href="https://dailyflow.fr/aide/#en">Help</a></nav>
+  <div class="lang" role="group" aria-label="Langue / Language"><a href="https://dailyflow.fr/telecharger/#fr" hreflang="fr">FR</a><a href="https://dailyflow.fr/download/" hreflang="en" aria-current="page">EN</a></div>
 </div></header>
-<main><div class="wrap">
-<section id="en" lang="en" data-title="Download Daily Flow">
-<h1>The brain of Daily Flow, on your computer</h1>
-<p class="lead">The extension sees the form. The application understands it, finds the right information and suggests it to you.</p>
-<div class="card"><p class="sub">Coming soon</p><h2>The installers are on their way</h2>
-<p>The application for Mac and Windows will be available to download here in a few days.</p>
-<dl>
-<dt>Windows</dt><dd>Coming soon</dd>
-<dt>Mac, Apple chip</dt><dd>Coming soon</dd>
-<dt>Mac, Intel</dt><dd>Coming soon</dd>
-</dl>
-<p class="foot"><a class="btn" href="mailto:contact@dailyflow.fr?subject=Tell%20me%20when%20Daily%20Flow%20is%20out">Tell me when it is out</a></p></div>
-<div class="card"><h2>What the application brings</h2><ul>
-<li><strong>An AI of your own</strong><br>The artificial-intelligence model runs on your computer, even offline. Nothing is sent to an online AI.</li>
-<li><strong>A memory that grows</strong><br>Your profiles, your documents and what you ask it to remember feed your knowledge base, encrypted on your computer.</li>
-<li><strong>Less and less typing</strong><br>The fuller the knowledge base, the more answers Daily Flow can suggest. You confirm, it fills.</li>
-</ul></div>
-<div class="card"><h2>Get the application</h2><ul>
-<li><strong>Application already installed</strong><br>Open Daily Flow, then Settings › Update. If that section is absent, ask us for the current version.</li>
-<li><strong>Pilot participant</strong><br>We send you the installer and your licence key.</li>
-<li><strong>New user</strong><br>The installers will be on this page in a few days. Write to us to be told when.</li>
-</ul></div>
-<div class="card"><h2>Requirements</h2>
-<dl>
-<dt>Windows</dt><dd>10 or 11, 64-bit</dd>
-<dt>Mac</dt><dd>Apple chip or Intel, macOS 14 or later</dd>
-<dt>Memory (RAM)</dt><dd>8 GB</dd>
-<dt>Browser</dt><dd>Google Chrome</dd>
-<dt>Free space</dt><dd>2 GB, including about 1 GB of models downloaded at installation</dd>
-</dl></div>
-<p class="foot"><a href="/confidentialite/#en">Privacy statement</a></p>
-</section>
-</div></main>
+<main id="main">
+<section class="start"><div class="wrap">
+  <h1>Daily Flow, <span class="nw">on your computer.</span></h1>
+  <p class="lead">The extension sees the form. The application understands it, finds the right information and suggests it to you.</p>
+</div></section>
+<section class="steps"><div class="wrap">
+  <div class="ours">
+    <div>
+      <h2>1. Install the application.</h2>
+      <div><p class="det">Free, under its <a href="https://dailyflow.fr/conditions/#en">terms of use</a>. Choose your computer.</p>
+      <div class="ways get">
+        <div><span class="ics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3.5 3.5h7.8v7.8H3.5zM12.7 3.5h7.8v7.8h-7.8zM3.5 12.7h7.8v7.8H3.5zM12.7 12.7h7.8v7.8h-7.8z"/></svg></span><h3>Windows</h3><p>Windows 10 or 11, 64-bit</p><a class="btn for-win" href="https://download.dailyflow.fr/install/public-windows-amd64.exe">Download for Windows</a></div>
+        <div><span class="ics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="10.4" rx="1.6"/><path d="M2.500 18.8h19"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/><path d="M9 5.5V2.7M15 5.5V2.7M9 21.3v-2.8M15 21.3v-2.8M5.5 9H2.7M5.5 15H2.7M21.3 9h-2.8M21.3 15h-2.8"/><path d="M9.4 14.4V9.8l2.6 2.8 2.6-2.8v4.6"/></svg></span><h3>Mac, Apple chip</h3><p>macOS 14 or later</p><a class="btn for-arm" href="https://download.dailyflow.fr/install/public-darwin-arm64.pkg">Download for Apple chip</a></div>
+        <div><span class="ics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="10.4" rx="1.6"/><path d="M2.500 18.8h19"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/><path d="M9 5.5V2.7M15 5.5V2.7M9 21.3v-2.8M15 21.3v-2.8M5.5 9H2.7M5.5 15H2.7M21.3 9h-2.8M21.3 15h-2.8"/><path d="M12 11.6v3M12 9.2v.01" stroke-width="2"/></svg></span><h3>Mac, Intel</h3><p>macOS 14 or later</p><a class="btn for-x86" href="https://download.dailyflow.fr/install/public-darwin-amd64.pkg">Download for Intel Mac</a></div>
+      </div>
+      <p class="hint">Which Mac? Apple menu › About This Mac: a “Chip” line means an Apple chip, a “Processor” line an Intel Mac.</p>
+    </div></div>
+    <div>
+      <h2>2. Add the extension to your browser.</h2>
+      <div><p class="det">It links your browser to the application. Without it, nothing is suggested in pages.</p>
+      <div class="ways">
+        <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.8"/><path d="M12.0 8.2L20.4 8.2M15.3 13.9L11.1 21.2M8.7 13.9L4.5 6.6"/></svg>Chrome</h3><p><a class="btn line" href="https://chromewebstore.google.com/detail/cgagdbfflindmbmbgfmgelmpihjmmpop">Open the Chrome Web Store</a></p></div>
+        <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.4C3.2 7.4 7 2.9 12.2 2.9c5 0 8.8 3.5 8.8 7.600 0 2.8-2 4.5-4.4 4.5-1.8 0-2.8-.8-2.4-2 .7-2-.8-4.100-3.5-4.100-3.300 0-5.5 2.700-5.2 6 .4 3.600 3.4 6.2 7 6.2 2.700 0 5-1.100 6.4-2.9"/></svg>Edge, on Windows</h3><p>In Edge, <a href="https://chromewebstore.google.com/detail/cgagdbfflindmbmbgfmgelmpihjmmpop">open the same page</a> and add Daily Flow. If Edge asks, allow extensions from other stores.</p></div>
+        <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke-width="1" d="M16.6 7.400l-3 6.200-6.200 3 3-6.200z"/></svg>Safari, on Mac</h3><div><p>The extension is already in the application: you only have to switch it on, once. Open Daily Flow, then, in Safari:</p>
+          <ol><li>Safari › Settings… › Extensions: tick Daily Flow.</li><li>Edit Websites… › Daily Flow: for “When visiting other websites”, choose “Allow”.</li></ol></div></div>
+      </div>
+    </div></div>
+    <div>
+      <h2>3. Create your first profile.</h2>
+      <div><p class="det">In the application: that is where Daily Flow takes its answers.</p></div>
+    </div>
+  </div>
+    <div class="else">
+      <div><h3>Application already installed</h3><p>Open Daily Flow, then Settings › Update. If that section is absent, ask us for the current version.</p></div>
+      <div><h3>Pilot participant</h3><p>We send you the installer and your licence key.</p></div>
+    </div>
+</div></section>
+<section><div class="wrap">
+  <h2>What the application brings.</h2>
+  <div class="trio">
+    <div><h3>An AI of your own</h3><p>The artificial-intelligence model runs on your computer, even offline. Nothing is sent to an online AI.</p></div>
+    <div><h3>A memory that grows</h3><p>Your profiles, your documents and what you ask it to remember feed your knowledge base, encrypted on your computer.</p></div>
+    <div><h3>Less and less typing</h3><p>The fuller the knowledge base, the more answers Daily Flow can suggest. You confirm, it fills.</p></div>
+  </div>
+  <dl class="need">
+    <div><dt>Mac</dt><dd>Apple chip or Intel, macOS 14 or later</dd></div>
+    <div><dt>Windows</dt><dd>10 or 11, 64-bit</dd></div>
+    <div><dt>Browser</dt><dd class="web">Chrome; <span class="nw">Safari on Mac,</span> <span class="nw">Edge on Windows</span></dd></div>
+    <div><dt>Memory</dt><dd>8 GB</dd></div>
+    <div><dt>Free space</dt><dd>2 GB, including about 1 GB of models downloaded at installation</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p class="pub">Daily Flow is published by Daily Flow SAS, in Paris.</p>
+  <div class="links"><a href="https://dailyflow.fr/aide/#en">Help</a><a href="https://dailyflow.fr/confidentialite/#en">Privacy</a><a href="https://dailyflow.fr/conditions/#en">Terms of use</a></div>
+</div></footer>
 </body>
 </html>
