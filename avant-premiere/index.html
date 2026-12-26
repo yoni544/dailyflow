@@ -6,9 +6,9 @@
 <title>Daily Flow remplit vos formulaires web, sur votre ordinateur</title>
 <meta name="description" content="Daily Flow garde vos réponses sur votre ordinateur et les propose dans vos formulaires web. Vous validez, vous envoyez. Gratuit, pour Mac et Windows.">
 <link rel="canonical" href="https://dailyflow.fr/avant-premiere/">
+<meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily Flow">
-<meta name="robots" content="noindex, nofollow">
 <meta property="og:url" content="https://dailyflow.fr/avant-premiere/">
 <meta property="og:title" content="Re-saisissez-vous. Daily Flow remplit vos formulaires web.">
 <meta property="og:description" content="Daily Flow garde vos réponses sur votre ordinateur et les propose dans vos formulaires web. Vous validez, vous envoyez.">
@@ -102,7 +102,7 @@ section{padding:128px 0 0}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
 .sell .acts{gap:12px 24px;margin-top:0}
 .pro{padding:6px 0;font-weight:600}
-.more{margin-top:44px}
+.more{margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted)}
 /* What was answered: a bar of the logo, with the answer in it. */
 .p1{--c:var(--b1);--on:#fefdfb;--well:var(--w1)}
 .p2{--c:var(--b2);--on:#0d0d0d;--well:var(--w2)}
@@ -227,8 +227,8 @@ html:not(.js) .see .sug{opacity:1;visibility:visible;pointer-events:none}html:no
 .see .wait .bar{background-color:transparent;box-shadow:none}.wait .bar::before{opacity:1}
 .wait .q{animation:plain 1s infinite}.play .q{animation:plain 2580ms}.play .p3 .q{animation-duration:3480ms}.play .p1 .q{animation-duration:4380ms}
 @keyframes plain{from,to{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:0}}
-.go{position:absolute;right:calc(var(--u)*24);bottom:calc(var(--u)*14);padding:.55em 1.3em;border-radius:4px;background:#2f4a1c;color:#fff;font:700 max(13px,calc(var(--u)*15))/1.35 Arial,Helvetica,sans-serif;opacity:0;pointer-events:none}
-.wait .go{opacity:1}.play .go{transition:opacity 260ms 7200ms}
+.sitego{position:absolute;right:calc(var(--u)*24);bottom:calc(var(--u)*14);padding:.55em 1.3em;border-radius:4px;background:#2f4a1c;color:#fff;font:700 max(13px,calc(var(--u)*15))/1.35 Arial,Helvetica,sans-serif;opacity:0;pointer-events:none}
+.wait .sitego{opacity:1}.play .sitego{transition:opacity 260ms 7200ms}
 .play .scan i{animation:sweep 1800ms linear}
 @keyframes sweep{to{top:100%}}
 .play .mk,.play .pass .v{transition:transform 420ms cubic-bezier(.3,.7,.3,1),fill 120ms}
@@ -395,43 +395,6 @@ button.pick:hover{background:rgba(26,27,143,.08)}
 .en .card b{white-space:nowrap}.en .card[aria-pressed=true] b{font-size:16.500px} /* longer names, same height */
 .hall .site h3{margin-bottom:12px}
 .hall .answers{gap:10px}
-/* A procedure is several forms, with papers and dates. The logo's three bars choose it, the application's own steps answer: titles, papers
-   and last days are read from its data when the page is built. */
-.beta{display:inline-block;margin-left:.1em;padding:.16em .62em .2em;border:1px solid var(--line2);border-radius:99px;color:var(--muted);font-size:clamp(15px,.36em,20px);font-weight:600;line-height:1.3;letter-spacing:0;vertical-align:.36em}
-.steps .intro{text-wrap:balance}
-.choice{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start;margin-top:44px}
-.choice fieldset{container-type:inline-size;min-width:0;margin:0;padding:0;border:0}
-.choice label{position:relative;display:flex;align-items:center;width:max-content;min-width:100%;height:21.56cqw;margin-top:4cqw;padding:0 6cqw;border-radius:99px;background:linear-gradient(var(--c),var(--c)) 0 0/0 100% no-repeat border-box,var(--well);color:var(--text);font-size:clamp(17px,6.4cqw,27px);font-weight:600;letter-spacing:-.02em;cursor:pointer;box-shadow:inset 0 .5cqw 1cqw rgba(13,13,13,.17),inset 0 -1px 0 rgba(255,255,255,.4);transition:background-size 620ms cubic-bezier(.22,.8,.24,1),color 200ms}
-.choice legend+label{margin-top:0}
-.choice .p2{min-width:69.7%}.choice .p3{min-width:33%}
-.choice label:has(:checked){background-size:100% 100%,auto;color:var(--on)}
-.choice label:has(:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
-.choice input{position:absolute;opacity:0;pointer-events:none}
-.choice fieldset p{margin-top:22px;max-width:25em;font-size:15px;line-height:1.5;color:var(--muted);text-wrap:pretty}
-.plans{display:grid}
-.plan{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;padding:26px 30px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--surface)}
-.choice:has([value=move]:checked) .move,.choice:has([value=pass]:checked) .pass1,.choice:has([value=hire]:checked) .hire{visibility:visible}
-@supports not selector(:has(a)){.choice label{display:none}.plans{gap:24px}.plan{grid-area:auto;visibility:visible}} /* an older browser shows the three */
-.plan header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding-bottom:16px}
-.plan h3{grid-column:1/-1;font-size:24px;font-weight:675;letter-spacing:-.025em;line-height:1.25;color:var(--text)}
-.plan header p{font-size:16px;color:var(--muted)}
-.plan .count{font-weight:600;color:var(--text)}
-.plan small{display:block;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--muted)}
-.plan ol{flex:1;display:grid;margin:0;padding:0;list-style:none} /* a shorter procedure spreads over the height of the longest */
-.sum{padding:12px 0 6px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.plan li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 14px;align-items:center;align-content:center;padding:10px 0;border-top:1px solid var(--line)}
-.plan i{width:22px;height:22px;border:1.5px solid var(--line2);border-radius:50%}
-.plan .done i{border-color:var(--text);background:var(--text)}
-.plan i svg{display:block;width:100%;height:100%;fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.plan h4{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--text)}
-.plan .done h4{font-weight:400;color:var(--muted)}
-.plan .now h4{font-weight:675}
-.by{font-size:14px;color:var(--muted);white-space:nowrap}
-.by b{display:inline-block;margin-left:4px;padding:.22em .8em .26em;border-radius:99px;background:var(--b3);color:#0d0d0d;font-size:15px;font-weight:600}
-.more{grid-column:2/-1;margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted)}
-.more .need1{margin-top:6px;font-weight:600;color:var(--text)}
-.plan .more ul{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 4px}
-.plan .more li{display:block;padding:3px 10px;border:0;border-radius:6px;background:var(--raised);color:var(--text)}
 /* Daily Flow beside the general assistants: a plain table, our column on paper. On a phone, a block for each question. */
 .versus table{width:100%;margin-top:48px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:18px;line-height:1.42}
 .versus th,.versus td{padding:22px 24px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;text-wrap:pretty}
@@ -539,7 +502,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .see .bar{position:relative;width:auto;height:54px;margin-top:7px;box-shadow:inset 0 3px 6px rgba(13,13,13,.17)}
   .see .bar{--r:99px}
   .see .bar::before{inset:3px 0}
-  .go{right:16px;bottom:18px}
+  .sitego{right:16px;bottom:18px}
   .see .fill{left:0;padding:0 20px;font-size:17px}
   .date{position:relative;grid-template-columns:30fr 33fr 37fr;gap:3px;width:auto;height:54px;margin-top:7px}
   .see .date .bar{height:100%;margin:0}
@@ -569,18 +532,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   h2 .c1::after,h2 .c2::after{content:" "}
 }
 @media (max-width:980px){
-  .choice{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
-  .choice fieldset{max-width:560px}
-  .choice label{height:clamp(54px,13cqw,72px);margin-top:10px}
 }
 @media (max-width:640px){
-  .choice{margin-top:24px}
-  .plan{padding:20px 18px 8px}
-  .plan h3{font-size:20px}
-  .plan header{grid-template-columns:minmax(0,1fr)}
-  .plan li{grid-template-columns:22px minmax(0,1fr);gap:0 12px;align-items:start}
-  .plan .more li{font-size:14px}
-  .by{grid-column:2;margin-top:4px}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
@@ -669,7 +622,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <a class="logo" id="logo" href="https://dailyflow.fr/avant-premiere/"><svg class="lockup" viewBox="0 0 644.3 86" role="img" aria-label="Daily Flow"><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" class="b1"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" class="b2"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" class="b3"/><g class="w"><path d="M125.7 81V4.4H153.6Q163.6 4.4 171 8.7Q178.4 13 182.5 21.5Q186.6 30 186.6 42.7Q186.6 55.5 182.5 64Q178.4 72.5 171 76.7Q163.6 81 153.6 81ZM140.2 68.2H153.6Q158.9 68.2 162.9 66Q166.9 63.9 169.1 59.5Q171.2 55.2 171.2 48.7V36.7Q171.2 30.1 169.1 25.8Q166.9 21.6 162.9 19.4Q158.9 17.3 153.6 17.3H140.2Z"/><path d="M250.3 81H242.5Q239.3 81 236.9 79.5Q234.4 78 233.1 75.2Q232.2 73.4 231.9 71.1H231.2Q229.8 76.6 225.4 79.5Q220.9 82.3 214.6 82.3Q205.8 82.3 201.1 77.7Q196.4 73 196.4 65.4Q196.4 59.5 199.3 55.7Q202.2 51.8 207.6 49.8Q213.1 47.9 220.8 47.9H230.6V43.7Q230.6 39 228.1 36.3Q225.5 33.6 219.9 33.6Q215 33.6 212 35.8Q209 37.9 206.9 40.9L198.5 33.4Q201.7 28.5 207 25.4Q212.3 22.4 220.9 22.4Q232.4 22.4 238.5 27.7Q244.6 33.1 244.6 42.8V69.8H250.3ZM230.6 56.3H221.6Q216.1 56.3 213.4 58.1Q210.6 59.9 210.6 63.3V65.2Q210.6 68.6 212.9 70.4Q215.2 72.1 219.3 72.1Q222.5 72.1 225 71.2Q227.5 70.3 229 68.4Q230.6 66.5 230.6 63.9Z"/><path d="M275.7 81H261.7V23.7H275.7Z"/><path d="M313.5 81H306Q298.8 81 295.3 77.4Q291.9 73.8 291.9 67.2V-0.2H305.9V69.8H313.5Z"/><path d="M348.4 54 358.4 23.7H371.7L348.6 91.1Q347.2 95.2 345.2 97.9Q343.2 100.5 340.1 101.7Q337 102.9 332.2 102.9H323.8V91.8H334.1L336.7 83.7L316.3 23.7H330.2L340.2 54L343.9 68.5H344.5Z"/><path d="M422 81H407.6V4.4H456.8V17.3H422V35.9H452.3V48.7H422Z"/><path d="M491.6 81H484.1Q476.9 81 473.4 77.4Q470 73.8 470 67.2V-0.2H484V69.8H491.6Z"/><path d="M525 82.3Q516.8 82.3 510.9 78.6Q504.9 75 501.7 68.2Q498.5 61.5 498.5 52.3Q498.5 43.1 501.7 36.4Q504.9 29.7 510.9 26.1Q516.8 22.4 525 22.4Q533.2 22.4 539.2 26.1Q545.1 29.7 548.3 36.4Q551.6 43.1 551.6 52.3Q551.6 61.5 548.3 68.2Q545.1 75 539.2 78.6Q533.2 82.3 525 82.3ZM525 71Q530.5 71 533.7 67.6Q536.9 64.1 536.9 57.7V47Q536.9 40.5 533.7 37.1Q530.5 33.7 525 33.7Q519.6 33.7 516.4 37.1Q513.1 40.5 513.1 47V57.7Q513.1 64.1 516.4 67.6Q519.6 71 525 71Z"/><path d="M573.2 81 557.4 23.7H571L576.7 47.3L581.3 67H581.6L586.9 47.3L593.7 23.7H606.4L613.3 47.3L618.7 67H619L623.5 47.3L629.3 23.7H642.3L626.7 81H611.5L604.2 55.8L599.9 40.2H599.6L595.4 55.8L588.1 81Z"/></g><circle cx="268.71" cy="10.44" r="8.19" class="b2"/><linearGradient id="logo-inset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.103"/><stop offset="0.05" stop-color="#000000" stop-opacity="0.064"/><stop offset="0.105" stop-color="#000000" stop-opacity="0.019"/><stop offset="0.21" stop-color="#000000" stop-opacity="0"/><stop offset="0.89" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.947" stop-color="#FFFFFF" stop-opacity="0.016"/><stop offset="0.975" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.081"/></linearGradient><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" fill="url(#logo-inset)"/><circle cx="268.71" cy="10.44" r="8.19" fill="url(#logo-inset)"/></svg></a>
   <nav aria-label="Pages">
     <a lang="fr" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a lang="en" href="https://dailyflow.fr/download/">Download</a>
-    <a lang="fr" aria-disabled="true">Pro</a><a lang="en" aria-disabled="true">Pro</a>
+    <a lang="fr" href="https://dailyflow.fr/pro/#fr">Pro</a><a lang="en" href="https://dailyflow.fr/pro/#en">Pro</a>
   </nav>
   <div class="lang"><a href="#fr" hreflang="fr" aria-label="Français">FR</a><a href="#en" hreflang="en" aria-label="English">EN</a></div>
 </div></header>
@@ -683,8 +636,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     <p class="lead" lang="en">You have typed your address a hundred times already. Daily Flow keeps your answers on your computer and suggests them in your web forms.</p>
   </div>
   <div class="sell">
-    <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="pro" aria-disabled="true">Pro, bientôt</a></p>
-    <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="pro" aria-disabled="true">Pro, coming soon</a></p>
+    <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="pro" href="https://dailyflow.fr/pro/#fr">Pro, bientôt</a></p>
+    <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="pro" href="https://dailyflow.fr/pro/#en">Pro, coming soon</a></p>
   </div>
   <div class="offer">
     <p class="big"><span lang="fr">Gratuit, <span class="nw">sans compte à créer.</span></span><span lang="en">Free. <span class="nw">No account needed.</span></span></p>
@@ -710,7 +663,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
         <div class="ask1 p2"><p class="q"><span lang="fr">Votre nom complet</span><span lang="en">Your full name</span></p><div class="bar"><span class="fill"><span lang="fr">Camille MOREAU</span><span lang="en">HANNAH THOMPSON</span></span><button type="button" class="sug ai-fr"><span class="vh"><span lang="fr">Remplir : </span><span lang="en">Fill in: </span></span><span lang="fr">Camille MOREAU</span><span lang="en">HANNAH THOMPSON</span></button></div></div>
         <div class="ask1 p3"><p class="q"><span lang="fr">Votre date de naissance</span><span lang="en">Your date of birth</span></p><div class="date"><div class="bar"><span class="fill">24</span><button type="button" class="sug"><span class="vh"><span lang="fr">Remplir le jour : </span><span lang="en">Fill in the day: </span></span>24</button></div><div class="bar"><span class="fill"><span lang="fr">févr.</span><span lang="en">Feb</span></span><button type="button" class="sug"><span class="vh"><span lang="fr">Remplir le mois : </span><span lang="en">Fill in the month: </span></span><span lang="fr">févr.</span><span lang="en">Feb</span></button></div><div class="bar"><span class="fill">1988</span><button type="button" class="sug"><span class="vh"><span lang="fr">Remplir l’année : </span><span lang="en">Fill in the year: </span></span>1988</button></div></div></div>
         <div class="ask1 p1"><p class="q"><span lang="fr">Votre ville de naissance</span><span lang="en">Where were you born?</span></p><div class="bar"><span class="fill"><span lang="fr">NANTES</span><span lang="en">BRISTOL</span></span><button type="button" class="sug ai-en"><span class="vh"><span lang="fr">Remplir : </span><span lang="en">Fill in: </span></span><span lang="fr">NANTES</span><span lang="en">BRISTOL</span></button></div></div>
-      <span class="go" aria-hidden="true"><span lang="fr">Continuer</span><span lang="en">Continue</span></span>
+      <span class="sitego" aria-hidden="true"><span lang="fr">Continuer</span><span lang="en">Continue</span></span>
       <div class="finish">
         <div class="say">
           <p><span lang="fr">Il s’arrête ici. Le clic est à vous.</span><span lang="en">It stops here. The click is yours.</span></p>
@@ -840,34 +793,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <p class="acts more"><a class="pro" lang="fr" href="https://dailyflow.fr/telecharger/#fr">Télécharger Daily Flow</a><a class="pro" lang="en" href="https://dailyflow.fr/download/">Download Daily Flow</a></p>
 </div></section>
 
-<section class="steps" id="demarches"><div class="wrap">
-  <h2><span lang="fr">Et les démarches administratives ?</span><span lang="en">And French paperwork?</span> <span class="beta"><span lang="fr">Bêta</span><span lang="en">Beta</span></span></h2>
-  <p class="intro" lang="fr">Un déménagement, un passeport, une embauche : le formulaire n’est qu’une étape. L’application vous donne aussi les autres, avec les papiers à réunir et les dates à ne pas manquer.</p>
-  <p class="intro" lang="en">A house move, a passport, a new employee: the form is only one step. The application gives you the others too, with the papers to gather and the dates not to miss.</p>
-  <div class="choice">
-    <fieldset>
-      <legend class="vh"><span lang="fr">Choisir une démarche</span><span lang="en">Choose a procedure</span></legend>
-      <label class="p1"><input type="radio" name="plan" value="move" checked><span><span lang="fr">Déménagement</span><span lang="en">House move</span></span></label>
-      <label class="p2"><input type="radio" name="plan" value="pass"><span><span lang="fr">Passeport</span><span lang="en">Passport</span></span></label>
-      <label class="p3"><input type="radio" name="plan" value="hire"><span><span lang="fr">Embauche</span><span lang="en">New hire</span></span></label>
-      <p><span lang="fr">Et aussi : la carte d’identité, le siège d’une société, l’adresse d’une entreprise individuelle.</span><span lang="en">Also: the identity card, a company’s registered office, a sole trader’s address.</span></p>
-    </fieldset>
-    <div class="plans">
-      <article class="plan move"><header><h3><span lang="fr">Déclarer un changement d’adresse</span><span lang="en"><span lang="fr-FR">Déclarer un changement d’adresse</span> <small>Declaring a change of address</small></span></h3><p><span lang="fr">Déménagement le 9 janvier 2027</span><span lang="en">House move on 9 January 2027</span></p><p class="count"><span lang="fr">1 étape faite sur 5</span><span lang="en">1 of 5 steps done</span></p></header><ol><li class="done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 12.600l3.700 3.700 7.300-8.200"/></svg><span class="vh"><span lang="fr">Fait</span><span lang="en">Done</span></span></i><h4><span lang="fr">Déclaration aux organismes publics</span><span lang="en"><span lang="fr-FR">Déclaration aux organismes publics</span> <small>Telling the public bodies</small></span></h4></li><li class="now"><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Adresse du certificat d’immatriculation</span><span lang="en"><span lang="fr-FR">Adresse du certificat d’immatriculation</span> <small>Address on the vehicle registration</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">9 février 2027</span><span lang="en">9 February 2027</span></b></p><div class="more"><p><span lang="fr">En ligne, sur immatriculation.ants.gouv.fr</span><span lang="en">Online, at immatriculation.ants.gouv.fr</span></p><p class="need1"><span lang="fr">À fournir</span><span lang="en">To provide</span></p><ul><li><span lang="fr">Justificatif de domicile</span><span lang="en">Proof of address</span></li><li><span lang="fr">Certificat d’immatriculation</span><span lang="en">Vehicle registration</span></li><li><span lang="fr">Pièce d’identité</span><span lang="en">Proof of identity</span></li></ul></div></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Inscription sur les listes électorales</span><span lang="en"><span lang="fr-FR">Inscription sur les listes électorales</span> <small>Voter registration</small></span></h4></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Réexpédition du courrier</span><span lang="en"><span lang="fr-FR">Réexpédition du courrier</span> <small>Mail forwarding</small></span></h4></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Banque, assurances, employeur, énergie, eau, internet</span><span lang="en"><span lang="fr-FR">Banque, assurances, employeur, énergie, eau, internet</span> <small>Bank, insurance, employer, energy, water, internet</small></span></h4></li></ol><p class="sum"><span lang="fr">5 étapes, dont 4 en ligne</span><span lang="en">5 steps, 4 of them online</span></p></article>
-      <article class="plan pass1"><header><h3><span lang="fr">Renouveler un passeport</span><span lang="en"><span lang="fr-FR">Renouveler un passeport</span> <small>Renewing a passport</small></span></h3><p><span lang="fr">Fin de validité le 30 juin 2027</span><span lang="en">Expires on 30 June 2027</span></p><p class="count"><span lang="fr">3 étapes faites sur 6</span><span lang="en">3 of 6 steps done</span></p></header><ol><li class="done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 12.600l3.700 3.700 7.300-8.200"/></svg><span class="vh"><span lang="fr">Fait</span><span lang="en">Done</span></span></i><h4><span lang="fr">Timbre fiscal</span><span lang="en"><span lang="fr-FR">Timbre fiscal</span> <small>Tax stamp</small></span></h4></li><li class="done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 12.600l3.700 3.700 7.300-8.200"/></svg><span class="vh"><span lang="fr">Fait</span><span lang="en">Done</span></span></i><h4><span lang="fr">Pré-demande en ligne</span><span lang="en"><span lang="fr-FR">Pré-demande en ligne</span> <small>Online pre-application</small></span></h4></li><li class="done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 12.600l3.700 3.700 7.300-8.200"/></svg><span class="vh"><span lang="fr">Fait</span><span lang="en">Done</span></span></i><h4><span lang="fr"><span class="nw">Rendez-vous</span> en mairie</span><span lang="en"><span lang="fr-FR"><span class="nw">Rendez-vous</span> en mairie</span> <small>Town hall appointment</small></span></h4></li><li class="now"><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Dépôt de la demande en mairie</span><span lang="en"><span lang="fr-FR">Dépôt de la demande en mairie</span> <small>Filing at the town hall</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">30 juin 2027</span><span lang="en">30 June 2027</span></b></p><div class="more"><p class="need1"><span lang="fr">À fournir</span><span lang="en">To provide</span></p><ul><li><span lang="fr">Numéro de pré-demande ou QR code</span><span lang="en">Pre-application number or QR code</span></li><li><span lang="fr">Timbre fiscal électronique</span><span lang="en">Electronic tax stamp</span></li><li><span lang="fr">Photo d’identité de moins de 6 mois</span><span lang="en">ID photo, under 6 months old</span></li><li><span lang="fr">Justificatif de domicile de moins d’un an</span><span lang="en">Proof of address, under 1 year old</span></li><li><span lang="fr">Ancien passeport</span><span lang="en">Old passport</span></li></ul></div></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Passeport disponible en mairie</span><span lang="en"><span lang="fr-FR">Passeport disponible en mairie</span> <small>Passport ready at the town hall</small></span></h4></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Retrait du nouveau passeport</span><span lang="en"><span lang="fr-FR">Retrait du nouveau passeport</span> <small>Collecting the new passport</small></span></h4></li></ol><p class="sum"><span lang="fr">6 étapes, dont 2 en ligne</span><span lang="en">6 steps, 2 of them online</span></p></article>
-      <article class="plan hire"><header><h3><span lang="fr">Accueillir un nouveau salarié</span><span lang="en"><span lang="fr-FR">Accueillir un nouveau salarié</span> <small>Welcoming a new employee</small></span></h3><p><span lang="fr">Embauche le 4 janvier 2027</span><span lang="en">Start date: 4 January 2027</span></p><p class="count"><span lang="fr">0 étape faite sur 7</span><span lang="en">0 of 7 steps done</span></p></header><ol><li class="now"><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Déclaration préalable à l’embauche</span><span lang="en"><span lang="fr-FR">Déclaration préalable à l’embauche</span> <small>Declaration before hiring</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">4 janvier 2027</span><span lang="en">4 January 2027</span></b></p><div class="more"><p><span lang="fr">En ligne, sur due.urssaf.fr</span><span lang="en">Online, at due.urssaf.fr</span></p><p class="need1"><span lang="fr">À fournir</span><span lang="en">To provide</span></p><ul><li><span lang="fr">Pièce d’identité du salarié</span><span lang="en">Employee’s proof of identity</span></li><li><span lang="fr">Attestation de sécurité sociale du salarié</span><span lang="en">Employee’s social security certificate</span></li></ul></div></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Contrat de travail</span><span lang="en"><span lang="fr-FR">Contrat de travail</span> <small>Employment contract</small></span></h4></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Registre unique du personnel</span><span lang="en"><span lang="fr-FR">Registre unique du personnel</span> <small>Staff register</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">4 janvier 2027</span><span lang="en">4 January 2027</span></b></p></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Affiliation à la mutuelle de l’entreprise</span><span lang="en"><span lang="fr-FR">Affiliation à la mutuelle de l’entreprise</span> <small>Joining the company health plan</small></span></h4></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Informations écrites à remettre sous 7 jours</span><span lang="en"><span lang="fr-FR">Informations écrites à remettre sous 7 jours</span> <small>Written information, within 7 days</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">11 janvier 2027</span><span lang="en">11 January 2027</span></b></p></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Informations écrites à remettre sous 1 mois</span><span lang="en"><span lang="fr-FR">Informations écrites à remettre sous 1 mois</span> <small>Written information, within 1 month</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">4 février 2027</span><span lang="en">4 February 2027</span></b></p></li><li><i><span class="vh"><span lang="fr">À faire</span><span lang="en">To do</span></span></i><h4><span lang="fr">Visite d’information et de prévention</span><span lang="en"><span lang="fr-FR">Visite d’information et de prévention</span> <small>Occupational health visit</small></span></h4><p class="by"><span lang="fr">au plus tard le</span><span lang="en">by</span> <b><span lang="fr">4 avril 2027</span><span lang="en">4 April 2027</span></b></p></li></ol><p class="sum"><span lang="fr">7 étapes, dont 2 en ligne</span><span lang="en">7 steps, 2 of them online</span></p></article>
-    </div>
-  </div>
-  <div class="trio">
-    <div><h3><span lang="fr">Des dates vérifiables</span><span lang="en">Dates you can check</span></h3>
-      <p><span lang="fr">Chaque date limite affichée renvoie à une page officielle : vous pouvez la vérifier.</span><span lang="en">Every last day shown links to an official page, so you can check it.</span></p></div>
-    <div><h3><span lang="fr">C’est vous qui déclarez</span><span lang="en">You do the declaring</span></h3>
-      <p><span lang="fr">Daily Flow n’est pas un service de l’administration. Il vous mène au bon site ; vous remplissez, vous envoyez, vous marquez ce qui est fait.</span><span lang="en">Daily Flow is not a government service. It takes you to the right site; you fill in, you send, you mark what is done.</span></p></div>
-    <div><h3><span lang="fr">Une bêta, gratuite</span><span lang="en">A beta, free of charge</span></h3>
-      <p><span lang="fr">Six démarches françaises sont prêtes, dans la version gratuite et sans limite pendant la bêta. Le remplissage propre à chaque site officiel est en cours de développement.</span><span lang="en">Six French procedures are ready, in the free edition and with no limit during the beta. Their steps are in French, like the official sites. Filling made for each of these sites is still being developed.</span></p></div>
-  </div>
-</div></section>
-
 <section class="fit" id="machine"><div class="wrap">
   <h2><span lang="fr">Votre machine suffit.</span><span lang="en">Your machine is good enough.</span></h2>
   <ul class="good">
@@ -931,8 +856,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   </div>
     <div class="last">
       <h2><span lang="fr">Le dernier clic est le vôtre.</span><span lang="en">The last click is yours.</span></h2>
-      <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="btn line" aria-disabled="true">Pro, bientôt</a></p>
-      <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="btn line" aria-disabled="true">Pro, coming soon</a></p>
+      <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="btn line" href="https://dailyflow.fr/pro/#fr">Pro, bientôt</a></p>
+      <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="btn line" href="https://dailyflow.fr/pro/#en">Pro, coming soon</a></p>
     </div>
   <dl class="need">
     <div><dt>Mac</dt><dd><span lang="fr">Puce Apple ou Intel, macOS 14 ou plus récent</span><span lang="en">Apple silicon or Intel, macOS 14 or later</span></dd></div>
@@ -981,8 +906,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     <a href="mailto:contact@dailyflow.fr">contact@dailyflow.fr</a>
     <a href="https://www.linkedin.com/in/yoni-malka-61aa6463/" rel="noopener"><span lang="fr">Yoni Malka sur LinkedIn</span><span lang="en">Yoni Malka on LinkedIn</span></a>
     <a lang="fr" href="https://dailyflow.fr/confidentialite/#fr">Confidentialité</a><a lang="en" href="https://dailyflow.fr/confidentialite/#en">Privacy</a>
-    <a lang="fr" aria-disabled="true">Conditions d’utilisation</a><a lang="en" aria-disabled="true">Terms of use</a>
-    <a lang="fr" aria-disabled="true">Mentions légales</a><a lang="en" aria-disabled="true">Legal notice</a>
+    <a lang="fr" href="https://dailyflow.fr/conditions/#fr">Conditions d’utilisation</a><a lang="en" href="https://dailyflow.fr/conditions/#en">Terms of use</a>
   </div>
   <p class="sitenote" id="mentions-legales"><span lang="fr">Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les e-mails que vous nous adressez servent à vous répondre et à améliorer Daily Flow ; vous pouvez demander leur suppression à la même adresse.</span><span lang="en">This site sets no cookies and uses no analytics. The emails you send us are used to reply to you and to improve Daily Flow; you can ask for their deletion at the same address.</span></p>
 </div></footer>
