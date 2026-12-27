@@ -456,13 +456,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 @media (max-width:1100px){
   .tickets .ph{display:none}
 }
+@media (max-width:980px){
+  .pick .less{display:none} /* a shorter list, which stays above the product's button */
+}
 @media (max-width:860px){
   .tickets{grid-template-columns:minmax(0,1fr);gap:14px} /* a passenger's three questions on one line */
   .tickets .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .roles>div{display:block}
   .roles .under{margin-top:12px}
   .roles .win{margin-top:16px}
-  .trip .site{padding-bottom:86px} /* the list opens lower than its ticket */
+  .trip .site{padding-bottom:124px} /* the list opens lower than its ticket */
 }
 @media (max-width:900px){
   .see{overflow-x:clip}
@@ -542,7 +545,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .tickets h4{margin:0 -14px 12px;padding:0 14px}
   .tickets .answers{grid-template-columns:1fr 1fr;gap:10px 12px}
   .foot{display:block;margin-top:72px} /* the open list stops above the site's button */
-  .pick .less{display:none}
   .foot .sent{margin-top:10px;min-height:40px}
   .tag{display:none} /* as in the product: under 170 px a field shows the value alone, and the title's pill says whose it is */
   .roles{margin-top:52px}
@@ -682,7 +684,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <p class="under"><span><span lang="fr">Personnes et sites inventés, rien n’est envoyé.</span><span lang="en">Invented people and sites, nothing is sent.</span></span><button type="button" class="again" data-again="trip"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span></p>
   <div class="roles">
     <div>
-      <h3><span lang="fr">Représenter une association</span><span lang="en">Acting for an association</span></h3>
+      <h3><span lang="fr">Représenter une entreprise ou une association</span><span lang="en">Acting for a company or association</span></h3>
       <p lang="fr">Choisissez un autre profil : les suggestions changent avec lui.</p><p lang="en">Choose another profile: the suggestions change with it.</p>
       <div class="win hall" id="hall">
         <div class="url"><i></i><i></i><i></i><span><span lang="fr">salles-municipales.example</span><span lang="en">hall-booking.example</span></span><b><svg class="bars" aria-hidden="true"><use href="#bars"/></svg></b></div>
