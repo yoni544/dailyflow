@@ -268,8 +268,7 @@ html:not(.js) .mine{display:none!important}
 h2 .c1{grid-column:2}
 .src{margin-top:10px;font-size:14px;color:var(--muted)}
 .src a{color:inherit}
-/* The whole form */
-.try{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px;margin-top:48px;align-items:start}
+/* A site's window, its form, and the product over it. */
 .win{position:relative;border:1px solid var(--line2);border-radius:12px;background:#fff;color:#1d2b2a;font:400 14px/1.4 Arial,Helvetica,sans-serif;overflow:hidden}
 .url{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:var(--raised);border-bottom:1px solid var(--line)}
 .url i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
@@ -277,14 +276,11 @@ h2 .c1{grid-column:2}
 .site{padding:22px 28px 84px}
 .site h3{font-size:21px;line-height:1.25;color:#0c4a47}
 .site>p{margin:4px 0 16px;color:#4b5a59}
-.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 16px}
 .fld{grid-column:span 2;min-width:0}
-.fld.w4{grid-column:span 4}
 .fld b{display:block;margin-bottom:4px;font-size:13px;font-weight:400;color:#243433}
 .inp{position:relative;display:flex;align-items:center;height:34px;padding:0 9px;border:1px solid #9fb0ae;border-radius:3px;background:#fff;color:#111}
 .js .fld[data-v]:not(.on) .inp{cursor:pointer}
 .js .fld[data-v]:not(.on) .inp:hover .pill{border-color:#1a1b8f}
-.inp.tall{height:56px;align-items:flex-start;padding-top:7px;color:#5f6d6c}
 .inp .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph{position:absolute;left:9px;color:#6b7776}
 .on .ph,html:not(.js) .ph{display:none}
@@ -303,23 +299,7 @@ h2 .c1{grid-column:2}
 .toast{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(11,13,23,.14);border-radius:10px;background:#fff;color:#0d0d0d;font:700 12px/1.4 system-ui,sans-serif;box-shadow:0 8px 22px rgba(11,13,23,.16)}
 .toast button{appearance:none;margin:-4px 0 -4px 2px;border:0;border-left:1px solid rgba(11,13,23,.22);padding:4px 0 4px 10px;background:none;color:#1a1b8f;font:inherit;text-decoration:underline;cursor:pointer}
 [hidden]{display:none!important}
-.ask{position:absolute;z-index:3;width:min(312px,calc(100% - 24px));padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text2);font:400 12px/1.45 system-ui,sans-serif;box-shadow:0 8px 24px rgba(13,13,13,.18)}
-.ask strong{display:block;font-size:13px;color:var(--text)}
-.ask .who{color:var(--muted)}
-.ask .where{margin:10px 0 9px;padding:9px 10px;border-radius:8px;background:var(--raised);font-size:11px;color:var(--muted)}
-.ask .where b{display:block;font-size:14px;color:var(--text);overflow-wrap:anywhere}
-.ask .next{font-size:11px;color:var(--muted)}
-.ask .go{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.ask button{appearance:none;padding:6px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);color:var(--text);font:700 12px/1.4 system-ui,sans-serif;cursor:pointer}
-.ask button.yes{background:var(--btn);border-color:var(--btn);color:var(--btn-fg)}
 .under{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted)}
-/* The notes stand at the height of what they explain, tied to it by a line. */
-.notes{position:relative;height:760px}
-.notes>div{position:absolute;left:0;right:0}
-.notes .n1{top:152px}.notes .n2{top:288px}.notes .n3{top:493px}.notes .n4{top:636px}
-.notes>div::before{content:"";position:absolute;left:-64px;top:14px;width:48px;height:1px;background:var(--line2)}
-.notes h3{font-size:19px;font-weight:675;letter-spacing:-.02em;line-height:1.3;color:var(--text)}
-.notes p{margin-top:3px;text-wrap:pretty}
 .intro{margin-top:24px;max-width:38em;font-size:19px;line-height:1.5;text-wrap:pretty}
 /* Several people on one form: a ticket each, and on its title the product's own pill, list and name tag. */
 .trip{margin-top:40px;color:#22313f}
@@ -522,10 +502,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .aim{grid-template-columns:minmax(0,1fr);gap:14px}
   .yours .trio{column-gap:28px}.yours .trio h3{font-size:18px}
   section{padding-top:92px}
-  .try{grid-template-columns:minmax(0,1fr);gap:40px}
-  .notes{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:26px}
-  .notes>div{position:static}
-  .notes>div::before{display:none}
   h2 .c1::after,h2 .c2::after{content:" "}
 }
 @media (max-width:980px){
@@ -549,10 +525,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .lead{margin-top:16px;font-size:18px;line-height:1.45}
   .acts{margin-top:22px}
   .say{padding-left:14px}
-  .notes{grid-template-columns:1fr}
-  .try{margin-top:28px}
   .site{padding:18px 14px 76px}
-  .fields{gap:10px}
   .ph{display:none}
   .good{margin-top:24px}.good li{display:block;padding:16px 0 20px}.good h3,.good .in>b{font-size:min(7vw,34px)}.good .out,.good #found{padding-top:8px}.good #found{min-height:7.5em}
   .doc,.en .doc{margin-right:-20px}
@@ -582,7 +555,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .card[aria-pressed=true]{grid-column:1/-1;margin-bottom:4px;padding:10px 11px}
   .card[aria-pressed=false]>span{display:none}
   .en .card[aria-pressed=true] b{font-size:19px}.en .card[aria-pressed=false] b{font-size:min(14px,3.3vw)}
-  .notes{gap:20px}
   .ours{margin-top:24px}.ours>div{display:block;padding:20px 0 24px}.ours>div>h3{padding:0;margin-bottom:6px;font-size:18px}
   .cells{grid-template-columns:1fr;gap:18px;margin-top:24px}
   .cells h4{font-size:17px}
@@ -735,57 +707,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   </div>
 </div></section>
 
-<section id="essai"><div class="wrap">
-  <h2><span lang="fr">Essayez sur un formulaire entier.</span><span lang="en">Try it on a whole form.</span></h2>
-  <div class="try">
-    <div>
-      <div class="win" id="win">
-        <div class="url"><i></i><i></i><i></i><span><span lang="fr">atelier-belval.example/inscription</span><span lang="en">hillside-pottery.example/register</span></span></div>
-        <div class="dock">
-          <div class="toast" role="status" hidden><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span class="told"></span><button type="button" class="undo"><span lang="fr">Annuler</span><span lang="en">Undo</span></button></div>
-          <button type="button" class="all"><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span></span></button>
-        </div>
-        <div class="site">
-          <h3><span lang="fr">Cours de céramique : inscription</span><span lang="en">Pottery class: registration</span></h3>
-          <p><span lang="fr">Atelier Belval, le jeudi soir.</span><span lang="en">Hillside Pottery, Thursday evenings.</span></p>
-          <div class="fields">
-            <div class="fld" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Camille</span><span lang="en">Hannah</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">Prénom : </span><span lang="en">First name: </span></span><span lang="fr">Camille</span><span lang="en">Hannah</span></button></div></div>
-            <div class="fld" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">Nom : </span><span lang="en">Last name: </span></span><span lang="fr">Moreau</span><span lang="en">Thompson</span></button></div></div>
-            <div class="fld" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">24/02/1988</span><button type="button" class="pill"><span class="vh"><span lang="fr">Date de naissance : </span><span lang="en">Date of birth: </span></span>24/02/1988</button></div></div>
-            <div class="fld" data-v><b><span lang="fr">Téléphone</span><span lang="en">Phone</span></b><div class="inp"><span class="v"><span lang="fr">06 39 98 14 27</span><span lang="en">+44 7700 900142</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">Téléphone : </span><span lang="en">Phone: </span></span><span lang="fr">06 39 98 14 27</span><span lang="en">+44 7700 900142</span></button></div></div>
-            <div class="fld w4" data-v><b><span lang="fr">Numéro et nom de rue</span><span lang="en">Street name and number</span></b><div class="inp"><span class="v"><span lang="fr">12 rue des Lilas</span><span lang="en">12 Lilac Road</span></span><button type="button" class="pill ai-fr"><span class="vh"><span lang="fr">Numéro et nom de rue : </span><span lang="en">Street name and number: </span></span><span lang="fr">12 rue des Lilas</span><span lang="en">12 Lilac Road</span></button></div></div>
-            <div class="fld" data-v><b><span lang="fr">Code postal</span><span lang="en">Postcode</span></b><div class="inp"><span class="v"><span lang="fr">44000</span><span lang="en">BS6 5MK</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">Code postal : </span><span lang="en">Postcode: </span></span><span lang="fr">44000</span><span lang="en">BS6 5MK</span></button></div></div>
-            <div class="fld" data-v><b><span lang="fr">Ville</span><span lang="en">City</span></b><div class="inp"><span class="v"><span lang="fr">Nantes</span><span lang="en">Bristol</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">Ville : </span><span lang="en">City: </span></span><span lang="fr">Nantes</span><span lang="en">Bristol</span></button></div></div>
-            <div class="fld w4" data-v><b><span lang="fr">E-mail</span><span lang="en">Email</span></b><div class="inp"><span class="v"><span lang="fr">camille.moreau@courriel.example</span><span lang="en">hannah.thompson@mail.example</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">E-mail : </span><span lang="en">Email: </span></span><span lang="fr">camille.moreau@courriel.example</span><span lang="en">hannah.thompson@mail.example</span></button></div></div>
-            <div class="fld w4" data-v id="iban"><b><span lang="fr">IBAN, pour le prélèvement</span><span lang="en">IBAN, for the direct debit</span></b><div class="inp"><span class="v"><span lang="fr">FR76 3000 6000 0112 3456 7890 189</span><span lang="en">GB82 WEST 1234 5698 7654 32</span></span><button type="button" class="pill"><span class="vh"><span lang="fr">IBAN : </span><span lang="en">IBAN: </span></span><span lang="fr">FR76 •••• 189</span><span lang="en">GB82 •••• 432</span></button></div></div>
-            <div class="fld w4"><b><span lang="fr">Qu’<span class="nw">aimeriez-vous</span> fabriquer ?</span><span lang="en">What would you like to make?</span></b><div class="inp tall"><span><span lang="fr">Cette réponse-là n’est qu’à vous.</span><span lang="en">This answer is yours alone.</span></span></div></div>
-          </div>
-          <button type="button" class="send"><span lang="fr">Envoyer l’inscription</span><span lang="en">Send the registration</span></button>
-          <p class="sent" role="status"></p>
-        </div>
-        <div class="ask" id="ask" role="alertdialog" aria-modal="false" aria-labelledby="askq" hidden>
-          <strong id="askq"><span lang="fr">Remplir votre IBAN ?</span><span lang="en">Fill in your IBAN?</span></strong>
-          <span class="who"><span lang="fr">Camille Moreau</span><span lang="en">Hannah Thompson</span> · <span lang="fr">FR76 •••• 189</span><span lang="en">GB82 •••• 432</span></span>
-          <div class="where">Site<b><span lang="fr">atelier-belval.example</span><span lang="en">hillside-pottery.example</span></b><span lang="fr">Première demande sur ce site</span><span lang="en">First request on this site</span></div>
-          <span class="next" id="next"></span>
-          <div class="go"><button type="button" id="no"><span lang="fr">Annuler</span><span lang="en">Cancel</span></button><button type="button" class="yes" id="yes"><span lang="fr">Remplir</span><span lang="en">Fill</span></button></div>
-        </div>
-      </div>
-      <p class="under"><span><span lang="fr">Démonstration simplifiée : personne et site inventés, rien n’est envoyé.</span><span lang="en">Simplified demonstration: invented person and site, nothing is sent.</span></span><button type="button" class="again" data-again="win"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button></p>
-    </div>
-    <div class="notes">
-      <div class="n1"><h3><span lang="fr">Rien ne s’écrit sans votre accord.</span><span lang="en">Nothing is written without your approval.</span></h3>
-        <p lang="fr">Chaque suggestion attend votre clic, une par une ou toutes à la fois.</p><p lang="en">Each suggestion waits for your click, one at a time or all together.</p></div>
-      <div class="n2"><h3><span lang="fr">Daily Flow peut se tromper.</span><span lang="en">Daily Flow can be wrong.</span></h3>
-        <p lang="fr">C’est pourquoi vous voyez chaque valeur avant qu’elle soit écrite. Celles qui viennent de l’IA ont un contour en pointillés.</p><p lang="en">That is why you see every value before it is written. Those that come from the AI have a dashed outline.</p></div>
-      <div class="n3"><h3><span lang="fr">Un numéro sensible se confirme.</span><span lang="en">A sensitive number is confirmed first.</span></h3>
-        <p lang="fr">IBAN, passeport, sécurité sociale : Daily Flow vous demande confirmation, en nommant le site.</p><p lang="en">IBAN, passport, social security: Daily Flow asks you to confirm, and names the site.</p></div>
-      <div class="n4"><h3><span lang="fr">L’envoi vous appartient.</span><span lang="en">You do the sending.</span></h3>
-        <p lang="fr">Daily Flow n’appuie jamais sur le bouton d’envoi.</p><p lang="en">Daily Flow never presses the send button.</p></div>
-    </div>
-  </div>
-</div></section>
-
 <section class="fit" id="machine"><div class="wrap">
   <h2><span lang="fr">Votre machine suffit.</span><span lang="en">Your machine is good enough.</span></h2>
   <ul class="good">
@@ -835,6 +756,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
         <div><h4><span lang="fr">Les connexions</span><span lang="en">The connections</span></h4>
           <p lang="fr">Télécharger l’IA, chercher une mise à jour, vérifier une licence Pro et, à votre demande, consulter l’annuaire public des entreprises. <a href="https://dailyflow.fr/confidentialite/#fr">Le détail</a></p><p lang="en">Downloading the AI, checking for an update, checking a Pro licence and, when you ask, looking a company up in the public register. <a href="https://dailyflow.fr/confidentialite/#en">The details</a></p></div>
       </div>
+    </div></div>
+    <div><h3><span lang="fr">Et s’il se trompe ?</span><span lang="en">What if it is wrong?</span></h3>
+    <div>
+      <p class="big"><span lang="fr">Vous le voyez avant.</span><span lang="en">You see it first.</span></p>
+      <p class="det" lang="fr">Chaque valeur s’affiche avant d’être écrite. Celles qui viennent de l’IA ont un contour en pointillés. Pour un IBAN ou un numéro de passeport, Daily Flow vous demande confirmation, en nommant le site.</p><p class="det" lang="en">Every value is shown before it is written. Those that come from the AI have a dashed outline. For an IBAN or a passport number, Daily Flow asks you to confirm, and names the site.</p>
     </div></div>
     <div><h3><span lang="fr">Pour qui ?</span><span lang="en">For whom?</span></h3>
     <div>
@@ -1253,24 +1179,20 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   function isOn(f) { return f.classList.contains("on"); }
   function two(fr, en) { return '<span lang="fr">' + fr + '</span><span lang="en">' + en + "</span>"; }
 
-  // One form: a suggestion waits for a click, or for « Valider les n suggestions ». thanks: what the site's own button answers;
-  // held: a field that asks more than a click.
-  function form(win, thanks, held, confirm) {
+  // One form: a suggestion waits for a click, or for « Valider les n suggestions ». thanks: what the site's own button answers.
+  function form(win, thanks) {
     var at = function (c) { return win.querySelector(c); }, last = [], me = {};
     function offered() { return some(win.querySelectorAll(".fld[data-v]")); }
-    function left() { return offered().filter(function (f) { return !isOn(f) && f !== held; }); }
+    function left() { return offered().filter(function (f) { return !isOn(f); }); }
     me.count = function () {
       if (!at(".all")) return;
       offer(win, left().length);
       at(".sent").textContent = "";
       win.classList.remove("gone");
     };
-    me.say = function (undo) {
-      var n = offered().filter(isOn).length, waits = held && !isOn(held);
-      at(".told").innerHTML = two(
-        n + (n > 1 ? " champs remplis" : " champ rempli") + (waits ? " · l’IBAN attend votre clic" : ""),
-        n + (n > 1 ? " fields filled" : " field filled") + (waits ? " · the IBAN waits for your click" : ""));
-      at(".undo").hidden = !undo;
+    me.say = function () {
+      var n = offered().filter(isOn).length;
+      at(".told").innerHTML = two(n + " champs remplis", n + " fields filled");
       at(".toast").hidden = false;
       me.count();
     };
@@ -1282,7 +1204,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     win.addEventListener("click", function (e) {
       var inp = e.target.closest(".inp"), f = inp && inp.closest(".fld[data-v]");
       if (!f || isOn(f)) return;
-      if (f === held) return confirm();
       fill(f, true);
       me.count();
     });
@@ -1290,7 +1211,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
       at(".all").addEventListener("click", function () {
         last = left();
         last.forEach(function (f) { fill(f, true); });
-        me.say(true);
+        me.say();
         at(".undo").focus({ preventScroll: true });
       });
       at(".undo").addEventListener("click", function () {
@@ -1328,38 +1249,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
       close: close
     };
   }
-
-  // The whole form, and its sensitive number: the confirmation names the site, then the computer asks, as in the product.
-  var iban = $("iban"), chip = iban.querySelector(".pill"), masked = chip.innerHTML, timer = 0, ask = $("ask");
-  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), check = mac ? "Touch ID" : "Windows Hello";
-  $("next").innerHTML = two(check + " vous sera ensuite demandé.", check + " will then be requested.");
-  var askBox = box(ask, function () { chip.focus({ preventScroll: true }); });
-  var pottery = form($("win"), two("Ce clic est le vôtre, jamais celui de Daily Flow.", "This click is yours, never Daily Flow’s."), iban, function () {
-    if (timer) return;
-    askBox.open();
-    var win = $("win").getBoundingClientRect(), at = chip.getBoundingClientRect();
-    ask.style.top = Math.max(8, at.top - win.top - ask.offsetHeight - 8) + "px";
-    ask.style.left = Math.max(12, Math.min(at.right - win.left - ask.offsetWidth, win.width - ask.offsetWidth - 12)) + "px";
-    $("no").focus({ preventScroll: true });
-  });
-  function settle() { clearTimeout(timer); timer = 0; chip.innerHTML = masked; }
-  $("no").addEventListener("click", function () { askBox.close(); chip.focus({ preventScroll: true }); });
-  $("yes").addEventListener("click", function () {
-    askBox.close();
-    chip.textContent = check + "…";
-    chip.focus({ preventScroll: true });
-    timer = setTimeout(function () {
-      settle();
-      fill(iban, true);
-      pottery.say(false);
-      $("win").querySelector(".send").focus({ preventScroll: true });
-    }, 1100);
-  });
-  ask.addEventListener("keydown", function (e) {
-    if (e.key !== "Tab") return;
-    e.preventDefault(); // two buttons: the focus goes from one to the other
-    (document.activeElement === $("no") ? $("yes") : $("no")).focus();
-  });
 
   // Several people on one form. A block takes its answers from one profile; what that profile lacks stays empty,
   // and another person's block offers nothing until someone is chosen. An accepted answer stays, whoever is chosen next.
@@ -1448,7 +1337,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     card.addEventListener("click", function () { wear(card.getAttribute("data-card")); });
   });
   var again = {
-    win: function () { settle(); askBox.close(); pottery.clear(); },
     trip: pose,
     hall: function () { hall.clear(); wear("choeur"); }
   };
