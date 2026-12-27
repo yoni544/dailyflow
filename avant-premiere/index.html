@@ -445,13 +445,14 @@ button.pick:hover{background:rgba(26,27,143,.08)}
 @media (prefers-color-scheme:dark){.reply{--in:#f5f5f3;--ink:#0d0d0d;--b1:#1a1b8f;--w1:#d8d7e5;--w2:#f8d6d5;--w3:#f8e4bf;--hint:#454545;--rim:rgba(13,13,13,.26)}}
 .letter{font-size:clamp(25px,3.35vw,44px);line-height:1.52;font-weight:600;letter-spacing:-.032em}
 .blank{display:inline-block;max-width:calc(100% - .4em);min-width:1.6em;padding:.05em .52em .1em;border:1px solid var(--rim);border-radius:.68em;background:linear-gradient(var(--c),var(--c)) 0 0/0 100% no-repeat border-box,var(--well);color:var(--hint);line-height:1.2;white-space:normal;overflow-wrap:anywhere;cursor:text;box-shadow:inset 0 .06em .14em rgba(0,0,0,.4)}
-.blank:empty::before{content:attr(data-ask);font-weight:500}
+.blank:empty::before{content:attr(data-ask);font-weight:500}.blank[data-show]:empty::before{content:attr(data-show)}
+.letter{transition:opacity 200ms}.letter.turn{opacity:0}
 .blank.on{border-color:transparent;background-size:100% 100%,auto;color:var(--on);animation:pour 620ms cubic-bezier(.22,.8,.24,1) backwards;animation-delay:var(--wait,0ms)}
 @keyframes pour{from{background-size:0 100%,auto}}
 .eg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:26px;font-size:16px;line-height:1.35}
 .eg span{margin-right:4px}
 .eg button{padding:.32em .7em;border:1px solid rgba(26,27,143,.2);border-radius:7px;background:#f4efe3;color:#0d0d0d;font:600 16px/1.3 system-ui,sans-serif;cursor:pointer;transition:border-color 140ms}
-.eg button:hover{border-color:#1a1b8f}
+.eg button:hover{border-color:#1a1b8f}.eg button.shown{box-shadow:0 0 0 3px var(--b1)}
 html:not(.js) .eg{display:none}
 .post{display:flex;align-items:center;gap:14px 24px;margin-top:34px;font-size:16px;line-height:1.45}
 .post .btn{flex:none;padding:14px 26px;background:var(--ink);border-color:var(--ink);color:var(--in);font-size:17px}
@@ -679,8 +680,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <div class="three what">
     <div class="c1"><p lang="fr"><b>Vos papiers</b>, en photo, en scan ou en PDF : Daily Flow en lit le texte (OCR, la reconnaissance de caractères) et vous montre ce qu’il a lu. <b>La page ouverte</b> : il y repère les questions.</p>
       <p lang="en"><b>Your papers</b>, as a photo, a scan or a PDF: Daily Flow reads the text (OCR, optical character recognition) and shows you what it has read. <b>The open page</b>: it finds the questions in it.</p></div>
-    <div class="c2"><p lang="fr"><b>Ce que la question demande</b>, et de qui elle parle. D’un site à l’autre, les mots changent ; une IA, sur votre ordinateur, lit les plus inhabituels.</p>
-      <p lang="en"><b>What the question asks</b>, and who it is about. The wording changes from site to site; an AI, on your computer, reads the unusual ones.</p></div>
+    <div class="c2"><p lang="fr"><b>Ce que la question demande</b>, et de qui elle parle. Quand un site emploie ses propres mots, une IA, sur votre ordinateur, en retrouve le sens.</p>
+      <p lang="en"><b>What the question asks</b>, and who it is about. When a site uses words of its own, an AI, on your computer, works out what they mean.</p></div>
     <div class="c3"><p lang="fr"><b>La réponse</b>, au format demandé : ici, une date coupée en trois. Daily Flow s’arrête juste avant le champ. <b>Vous décidez</b> : accepter, corriger ou ignorer.</p>
       <p lang="en"><b>The answer</b>, in the format asked for: here, a date cut in three. Daily Flow stops just short of the field. <b>You decide</b>: accept, correct or ignore.</p></div>
   </div>
@@ -822,7 +823,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
       <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Que <span class="nw">voit-elle</span> ?</span><span lang="en">What does it see?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">La page que vous ouvrez. Ce qu’elle y lit ne quitte pas l’ordinateur.</span><span lang="en">The page you open. What it reads there does not leave the computer.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Les pages où elle travaille. Elles passent par le cloud.</span><span lang="en">The pages it works in. They go through the cloud.</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Qui valide ?</span><span lang="en">Who approves?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Vous, chaque valeur. L’envoi vous appartient, toujours.</span><span lang="en">You, every value. The sending is always yours.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Cela dépend du service et du mode choisi.</span><span lang="en">It depends on the service and the mode chosen.</span></td></tr>
       <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Combien pour remplir un formulaire en ligne ?</span><span lang="en">What does filling in an online form cost?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Rien : la version gratuite en remplit autant que vous voulez.</span><span lang="en">Nothing: the free edition fills in as many as you like.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Souvent un abonnement payant.</span><span lang="en">Often a paid plan.</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Et à part les formulaires ?</span><span lang="en">And besides forms?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Rien d’autre.</span><span lang="en">Nothing else.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Écrire, chercher, analyser, coder.</span><span lang="en">Write, research, analyse, code.</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Et à part les formulaires ?</span><span lang="en">And besides forms?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Les démarches administratives (bêta), et des <a href="#metier">compétences métier</a>.</span><span lang="en">French paperwork (beta), and <a href="#metier">professional skills</a>.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Écrire, chercher, analyser, coder.</span><span lang="en">Write, research, analyse, code.</span></td></tr>
     </tbody>
   </table>
   <p class="src"><span lang="fr">Assistant d’IA en ligne : un service généraliste, capable d’agir dans un navigateur. D’après l’aide publique de deux de ces services, consultée le 24 décembre 2026.</span><span lang="en">Online AI assistant: a general service that can act in a browser. From the public help pages of two such services, read on 24 December 2026.</span></p>
@@ -1462,6 +1463,33 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     b.addEventListener("click", again[b.getAttribute("data-again")]);
   });
 
+  // While our last question is on screen and untouched, its sentence runs through the examples, as hints: the blanks stay empty, and the
+  // message with them. A mouse on the examples holds it; a click or the keyboard ends it; whoever asks for less movement never sees it.
+  function parade(reply, letter, gaps, eg) {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var at = -1, seen = false, held = false, over = false, timer = 0;
+    function show(n) {
+      var words = n < 0 ? [] : eg[n].dataset.eg.split("|");
+      gaps.forEach(function (g, i) { if (words[i]) g.dataset.show = words[i]; else g.removeAttribute("data-show"); });
+      eg.forEach(function (b, i) { b.classList.toggle("shown", i === n); });
+      letter.classList.remove("turn");
+    }
+    function next() {
+      at = (at + 1) % eg.length;
+      letter.classList.add("turn"); // the sentence fades, changes, and comes back
+      timer = setTimeout(function () { show(at); plan(3400); }, 220);
+    }
+    function plan(ms) { clearTimeout(timer); letter.classList.remove("turn"); if (seen && !held && !over) timer = setTimeout(next, ms); }
+    function end() { over = true; plan(0); }
+    new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; plan(1200); }, { threshold: .6 }).observe(letter);
+    var row = reply.querySelector(".eg");
+    row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { held = true; plan(0); } });
+    row.addEventListener("pointerleave", function () { held = false; plan(1200); });
+    reply.addEventListener("pointerdown", end);
+    reply.addEventListener("focusin", end);
+    ["input", "click"].forEach(function (what) { reply.addEventListener(what, function (e) { if (what === "input" || e.target.closest("[data-eg]")) { end(); show(-1); } }); });
+  }
+
   // Our last question. Its blanks are filled by hand or from an example, and the message follows; the page sends nothing: the visitor's own mail does.
   document.querySelectorAll(".reply").forEach(function (reply) {
     var letter = reply.querySelector(".letter"), gaps = letter.querySelectorAll(".blank"), eg = reply.querySelectorAll("[data-eg]"), mail = reply.querySelector(".post a"), wide = 0;
@@ -1512,6 +1540,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     }
     if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(room); }).observe(reply);
     if (document.fonts) document.fonts.ready.then(function () { wide = 0; room(); });
+    parade(reply, letter, gaps, eg);
   });
 })();
 </script>
