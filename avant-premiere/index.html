@@ -110,7 +110,7 @@ section{padding:128px 0 0}
 /* The hero: the promise from margin to margin, closed by Daily Flow's icon as a field is by its suggestion; under it the joke on the left,
    what the product does and its button on the right, then one line: what it costs and where it runs. --long: headline, gap, icon, in ems. */
 .hero{padding:28px 0 0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:0 clamp(32px,4.5vw,64px)}
+.hero .wrap,.offer{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:0 clamp(32px,4.5vw,64px)}
 .head{display:contents}
 .title{--long:8.84;position:relative;z-index:1;grid-area:1/1/2/3;margin-bottom:clamp(20px,4svh,40px);font-size:calc(min(1176px,100vw - 64px)/var(--long));font-weight:675;line-height:.96;letter-spacing:-.045em;text-indent:-.065em;white-space:nowrap} /* the R stands on the margin, above the bars */
 .en .title{--long:11.1}
@@ -123,12 +123,10 @@ h1{font-size:1em;letter-spacing:inherit;text-wrap:wrap}
 .hero .lead span{display:block;text-wrap:balance}
 .sell{grid-area:2/2}
 .does{margin:.2em 0 22px;font-size:18px;line-height:1.5;text-wrap:pretty}
-.offer,.offer dl{display:flex;flex-wrap:wrap;gap:6px 40px}
-.offer{grid-area:3/1/4/3;justify-content:space-between;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
-.offer .big,.offer dt{font-weight:600;color:var(--text)}
-.offer .big{font-size:inherit;line-height:inherit;letter-spacing:0}
-.offer dl>div{display:flex;gap:1.1em}
-.offer dd{display:flex;gap:1em}.offer dt,.offer dd span{white-space:nowrap}
+.offer>div,.offer ul{display:flex;flex-wrap:wrap;gap:6px 1em;margin:0;padding:0;list-style:none}.offer>div{gap:6px 1.5em}
+.offer{grid-area:3/1/4/3;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.offer li{white-space:nowrap}
+.offer .big,.offer .os{font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:600;color:var(--text)}
 .offer .ic{color:var(--muted)}
 .ic{display:inline-block;width:1.2em;height:1.2em;margin-right:.42em;vertical-align:-.24em}
 /* The headline taken at its word: a mouse tries to retype it, fails, and clicks Daily Flow's icon (joke() in the script). The headline
@@ -260,6 +258,7 @@ h2.play .c2{transition:opacity 260ms 2200ms}h2.play .c3{transition:opacity 260ms
 .good .btn{letter-spacing:0;vertical-align:.18em}
 .good .out p{text-wrap:pretty}
 .good .out a{color:var(--text)}
+.good .duo{display:flex;gap:.75em}.good .duo+.duo{margin-top:12px}.good .duo b{display:block;font-weight:650;color:var(--text)}.good .duo .ic{flex:none;width:1.5em;height:1.5em;margin:0;color:var(--indigo)}
 .good .mine{align-items:start}.good #found{min-height:7em;padding-top:20px}@media (max-width:1240px){.good #found{min-height:10.5em}}
 .good .mine .in{min-height:66px;align-items:center}
 html:not(.js) .mine{display:none!important}
@@ -368,21 +367,24 @@ button.pick:hover{background:rgba(26,27,143,.08)}
 @keyframes come{from{opacity:0;transform:translate(8px,-50%)}}
 .new .pill{animation:come 260ms cubic-bezier(.22,.8,.24,1) backwards}
 .new .fld:nth-child(2) .pill{animation-delay:70ms}.new .fld:nth-child(3) .pill{animation-delay:140ms}
-/* Two other cases: a child and you; you, in another capacity. */
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:40px 44px;margin-top:64px}
-.roles>div{display:flex;flex-direction:column}
-.roles .win,.hall .two{flex:1}
+/* Two other cases: you, in another capacity. The caption beside its picture. */
+.roles{margin-top:64px}
+.roles>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:28px}
+.roles .under{grid-column:2;margin-top:10px}
+.hall .two{flex:1}
 .hall{display:flex;flex-direction:column}
 .kept,.roles .again{visibility:hidden}
 .wrap:has(#trip .on)>.under .kept,.roles>div:has(.on) .kept,.roles>div:has(.on) .again{visibility:visible}
-.own{overflow:hidden;color:#5f6b75;text-overflow:ellipsis;white-space:nowrap}
 .roles>div>h3{font-size:22px;font-weight:675;letter-spacing:-.02em;line-height:1.3;color:var(--text)}
-.roles .win{margin-top:18px}
+.roles .win{grid-area:1/2/3/3}
 .roles .site{padding:20px 24px 26px}
-.school .site h3{color:#5a2a52}.hall .site h3{color:#7a3b12}
-.school .block{margin-top:16px;padding-top:14px;border-top:1px solid #d9d2d8}
-.school .answers{grid-template-columns:1fr 1fr;margin-top:10px}
+.hall .site h3{color:#7a3b12}
 .answers .wide{grid-column:1/-1}
+/* Free and Pro, where the number of profiles makes the difference. */
+.offers{display:grid;grid-template-columns:1fr 1fr;margin-top:56px;border:1px solid var(--line2);border-radius:12px}
+.offers>div{display:flex;flex-direction:column;padding:24px 28px 28px}.offers>div+div{border-left:1px solid var(--line2)}
+.offers h3{font-size:22px;font-weight:675;letter-spacing:-.02em;line-height:1.3;color:var(--text)}
+.offers p{text-wrap:pretty}.offers .acts{margin-top:auto;padding-top:18px}
 /* The extension's window hangs from its button in the toolbar. In it, as in the product, the profile in use stands first, larger;
    people in bronze, companies and associations in slate. */
 .url b{display:grid;place-items:center;width:30px;height:27px;margin:0 -4px 0 auto;border-radius:7px;background:rgba(128,128,128,.28)}
@@ -472,15 +474,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 }
 @media (max-width:1015px) and (min-width:901px){.stage .in{height:calc(var(--u)*428 + 84px)}} /* the line and the button, one under the other */
 @media (max-width:1100px){
-  /* The caption beside its picture; under 860 px, a passenger's three questions on one line. */
-  .roles{grid-template-columns:minmax(0,1fr);gap:44px}
-  .roles>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:28px}
-  .roles .under{grid-column:2;margin-top:10px}
   .tickets .ph{display:none}
-  .roles .win{grid-area:1/2/3/3;margin-top:0}
 }
 @media (max-width:860px){
-  .tickets{grid-template-columns:minmax(0,1fr);gap:14px}
+  .tickets{grid-template-columns:minmax(0,1fr);gap:14px} /* a passenger's three questions on one line */
   .tickets .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .roles>div{display:block}
   .roles .under{margin-top:12px}
@@ -539,7 +536,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .hero .wrap{display:block}
   .hero .title{margin-bottom:18px}
   .does{margin-top:12px}
-  .offer{display:block;margin-top:28px}.offer dl{display:grid;gap:8px;margin-top:10px}.offer dt{min-width:6.4em}
+  .offer{display:block;margin-top:28px;font-size:15px}.offer>ul{margin-top:8px}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
@@ -570,13 +567,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .gone .route svg{left:calc(100% - 95px)}
   .tickets .block{padding:0 14px 16px}
   .tickets h4{margin:0 -14px 12px;padding:0 14px}
-  .tickets .answers,.school .answers{grid-template-columns:1fr 1fr;gap:10px 12px}
+  .tickets .answers{grid-template-columns:1fr 1fr;gap:10px 12px}
   .foot{display:block;margin-top:72px} /* the open list stops above the site's button */
   .pick .less{display:none}
   .foot .sent{margin-top:10px;min-height:40px}
   .tag{display:none} /* as in the product: under 170 px a field shows the value alone, and the title's pill says whose it is */
   .roles{margin-top:52px}
   .roles>div>h3{font-size:19px}
+  .offers{grid-template-columns:minmax(0,1fr);margin-top:44px}.offers>div{padding:20px 20px 22px}.offers>div+div{border-left:0;border-top:1px solid var(--line2)}.offers h3{font-size:19px}
   .roles .site{padding:18px 14px 20px}
   .two{grid-template-columns:minmax(0,1fr)}
   .two .site,.cards{grid-area:auto}
@@ -602,8 +600,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 @media (max-width:339px){
   .cards{grid-template-columns:minmax(0,1fr)}.en .card[aria-pressed=false] b{font-size:14px}
   .inp .v{letter-spacing:-.025em}
-  .school [data-k=full],.school [data-k=phone]{grid-column:1/-1}
-  .own{font-size:12px}
   .foot{margin-top:116px}
   .site .route{gap:12px;font-size:18px}
   .route svg{width:60px;height:9px}
@@ -637,7 +633,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     <div class="title" id="title"><h1><span class="said" lang="fr"><span class="nw">Re-saisissez-</span>vous.</span><span class="said" lang="en">Retyping? Unnecessary.</span></h1>
       <button type="button" class="df" id="df" disabled aria-hidden="true"><img src="data:image/png;base64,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" width="256" height="256" alt=""><span class="vh"><span lang="fr">Revoir l’animation du titre</span><span lang="en">Play the headline’s animation again</span></span></button></div>
     <p class="lead" lang="fr"><span>Vous alliez encore chercher quand expire votre carte d’identité.</span> <span>Ou pire, le dire à une IA en ligne.</span></p>
-    <p class="lead" lang="en"><span>So is checking when your driving licence expires.</span> <span>And so is telling an online AI.</span></p>
+    <p class="lead" lang="en"><span>You were about to dig out your driving licence again.</span> <span>Or worse, show it to an online AI.</span></p>
   </div>
   <div class="sell">
     <p class="does" lang="fr">Daily Flow protège vos données personnelles sur votre ordinateur et remplit vos formulaires web.</p>
@@ -646,11 +642,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="pro" href="https://dailyflow.fr/pro/#en">Pro, coming soon</a></p>
   </div>
   <div class="offer">
-    <p class="big"><span lang="fr">Gratuit, <span class="nw">sans compte à créer.</span></span><span lang="en">Free. <span class="nw">No account needed.</span></span></p>
-    <dl>
-      <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="10.4" rx="1.6"/><path d="M2.500 18.8h19"/></svg>Mac</dt><dd><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.8"/><path d="M12.0 8.2L20.4 8.2M15.3 13.9L11.1 21.2M8.7 13.9L4.5 6.6"/></svg>Chrome</span> <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke-width="1" d="M16.6 7.400l-3 6.200-6.200 3 3-6.200z"/></svg>Safari</span></dd></div>
-      <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3.5 3.5h7.8v7.8H3.5zM12.7 3.5h7.8v7.8h-7.8zM3.5 12.7h7.8v7.8H3.5zM12.7 12.7h7.8v7.8h-7.8z"/></svg>Windows</dt><dd><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.8"/><path d="M12.0 8.2L20.4 8.2M15.3 13.9L11.1 21.2M8.7 13.9L4.5 6.6"/></svg>Chrome</span> <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.4C3.2 7.4 7 2.9 12.2 2.9c5 0 8.8 3.5 8.8 7.600 0 2.8-2 4.5-4.4 4.5-1.8 0-2.8-.8-2.4-2 .7-2-.8-4.100-3.5-4.100-3.300 0-5.5 2.700-5.2 6 .4 3.600 3.4 6.2 7 6.2 2.700 0 5-1.100 6.4-2.9"/></svg>Edge</span></dd></div>
-    </dl>
+    <div><p class="big"><span lang="fr">Gratuit, <span class="nw">sans compte à créer.</span></span><span lang="en">Free. <span class="nw">No account needed.</span></span></p>
+      <ul class="os"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="10.4" rx="1.6"/><path d="M2.500 18.8h19"/></svg>Mac</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3.5 3.5h7.8v7.8H3.5zM12.7 3.5h7.8v7.8h-7.8zM3.5 12.7h7.8v7.8H3.5zM12.7 12.7h7.8v7.8h-7.8z"/></svg>Windows</li></ul></div>
+    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.8"/><path d="M12.0 8.2L20.4 8.2M15.3 13.9L11.1 21.2M8.7 13.9L4.5 6.6"/></svg>Chrome</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke-width="1" d="M16.6 7.400l-3 6.200-6.200 3 3-6.200z"/></svg>Safari</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.4C3.2 7.4 7 2.9 12.2 2.9c5 0 8.8 3.5 8.8 7.600 0 2.8-2 4.5-4.4 4.5-1.8 0-2.8-.8-2.4-2 .7-2-.8-4.100-3.5-4.100-3.300 0-5.5 2.700-5.2 6 .4 3.600 3.4 6.2 7 6.2 2.700 0 5-1.100 6.4-2.9"/></svg><span lang="fr">Edge sur Windows</span><span lang="en">Edge on Windows</span></li></ul>
   </div>
 </div></section>
 
@@ -691,8 +685,58 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   </div>
 </div></section>
 
+<section><div class="wrap">
+  <h2><span lang="fr">Chacun ses réponses.</span><span lang="en">Everyone has their own answers.</span></h2>
+  <p class="intro" lang="fr">Un navigateur retient surtout des adresses, des cartes et des mots de passe. Daily Flow tient un profil pour chacun : vous, vos proches, votre association, votre entreprise.</p>
+  <p class="intro" lang="en">A browser mostly remembers addresses, cards and passwords. Daily Flow keeps a profile for everyone: you, your family, your association, your company.</p>
+  <div class="win trip" id="trip">
+    <div class="url"><i></i><i></i><i></i><span><span lang="fr">trains-du-rhin.example/reservation</span><span lang="en">rhine-trains.example/booking</span></span></div>
+    <div class="dock">
+      <div class="toast" role="status" hidden><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span class="told"></span><button type="button" class="undo"><span lang="fr">Annuler</span><span lang="en">Undo</span></button></div>
+      <button type="button" class="all"><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span></span></button>
+    </div>
+    <div class="site">
+      <h3 class="route"><span lang="fr">Nantes</span><span lang="en">Bristol</span> <i><svg viewBox="0 0 132 20" aria-hidden="true"><path fill="#22313f" d="M4 1h33a4 4 0 0 1 4 4v14H0V5a4 4 0 0 1 4-4zM47 1h33a4 4 0 0 1 4 4v14H43V5a4 4 0 0 1 4-4zM90 1h16c12 0 21 7 25 15 .8 1.600-.2 3-2 3H86V5a4 4 0 0 1 4-4z"/><path fill="#dfe7ec" d="M5 6h7v5H5zM17 6h7v5h-7zM29 6h7v5h-7zM48 6h7v5h-7zM60 6h7v5h-7zM72 6h7v5h-7zM91 6h7v5h-7zM107 6c5 .4 9 2.300 12 5h-12z"/></svg></i> <span lang="fr">Mayence</span><span lang="en">Mainz</span></h3>
+      <p><span lang="fr">Aller simple, 31 décembre, 3 passagers.</span><span lang="en">One way, 31 December, 3 passengers.</span></p>
+      <div class="tickets">
+            <div class="block" data-who="camille"><h4><span lang="fr">Passager 1</span><span lang="en">Passenger 1</span></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Camille</span><span lang="en">Hannah</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">24/02/1988</span><button type="button" class="pill"></button></div></div></div></div>
+            <div class="block" data-who="lou" data-fr="Passager 2" data-en="Passenger 2"><h4><span lang="fr">Passager 2</span><span lang="en">Passenger 2</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Lou</span><span lang="en">Lily</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">02/09/2017</span><button type="button" class="pill"></button></div></div></div></div>
+            <div class="block" data-who="odette" data-fr="Passager 3" data-en="Passenger 3"><h4><span lang="fr">Passager 3</span><span lang="en">Passenger 3</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Odette Moreau</span><span lang="en">Margaret Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Odette</span><span lang="en">Margaret</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">21/06/1951</span><button type="button" class="pill"></button></div></div></div></div>
+      </div>
+      <div class="foot"><button type="button" class="send"><span lang="fr">Réserver</span><span lang="en">Book</span></button><p class="sent" role="status"></p></div>
+    </div>
+    <div class="who" id="who" role="dialog" aria-labelledby="whoq" hidden></div>
+  </div>
+  <p class="under"><span><span lang="fr">Personnes et sites inventés, rien n’est envoyé.</span><span lang="en">Invented people and sites, nothing is sent.</span></span><button type="button" class="again" data-again="trip"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span></p>
+  <div class="roles">
+    <div>
+      <h3><span lang="fr">Représenter une association</span><span lang="en">Acting for an association</span></h3>
+      <p lang="fr">Choisissez un autre profil : les suggestions changent avec lui.</p><p lang="en">Choose another profile: the suggestions change with it.</p>
+      <div class="win hall" id="hall">
+        <div class="url"><i></i><i></i><i></i><span><span lang="fr">salles-municipales.example</span><span lang="en">hall-booking.example</span></span><b><svg class="bars" aria-hidden="true"><use href="#bars"/></svg></b></div>
+        <div class="two">
+          <div class="cards"><button type="button" class="card person" disabled data-card="camille" aria-pressed="false"><b><span lang="fr">Camille Moreau</span><span lang="en">Hannah Thompson</span></b><span><span lang="fr">44000 Nantes</span><span lang="en">BS6 5MK Bristol</span></span></button><button type="button" class="card person" disabled data-card="lou" aria-pressed="false"><b><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></b><span><span lang="fr">44000 Nantes</span><span lang="en">BS6 5MK Bristol</span></span></button><button type="button" class="card person" disabled data-card="odette" aria-pressed="false"><b><span lang="fr">Odette Moreau</span><span lang="en">Margaret Thompson</span></b><span><span lang="fr">56100 Lorient</span><span lang="en">TR11 3CK Falmouth</span></span></button><button type="button" class="card firm" disabled data-card="atelier" aria-pressed="false"><b><span lang="fr">Atelier Moreau</span><span lang="en">Thompson Studio</span></b><span><span lang="fr">SIRET 12345678900012</span><span lang="en">Company number 00000000</span></span></button><button type="button" class="card firm" disabled data-card="choeur" aria-pressed="true"><b><span lang="fr">Chœur des Lilas</span><span lang="en">Lilac Choir</span></b><span><span lang="fr">RNA W001234567</span><span lang="en">BS1 4MC Bristol</span></span></button></div>
+          <div class="site">
+            <h3><span lang="fr">Réserver une salle</span><span lang="en">Book a hall</span></h3>
+            <div class="block" data-who="choeur"><div class="answers"><div class="fld wide" data-k="org" data-v><b><span lang="fr">Organisation</span><span lang="en">Organisation</span></b><div class="inp"><span class="v"><span lang="fr">Chœur des Lilas</span><span lang="en">Lilac Choir</span></span><button type="button" class="pill ai"></button></div></div><div class="fld wide" lang="fr" data-k="rna" data-v><b><span lang="fr">Numéro RNA (associations)</span><span lang="en">Numéro RNA (associations)</span></b><div class="inp"><span class="v">W001234567</span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="street" data-v><b><span lang="fr">Adresse</span><span lang="en">Address</span></b><div class="inp"><span class="v"><span lang="fr">9 rue du Marché</span><span lang="en">9 Market Street</span></span><button type="button" class="pill"></button></div></div><div class="fld wide" lang="en" data-k="zip" data-v><b><span lang="fr">Postcode</span><span lang="en">Postcode</span></b><div class="inp"><span class="v">BS1 4MC</span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="phone" data-v><b><span lang="fr">Téléphone</span><span lang="en">Phone</span></b><div class="inp"><span class="v"><span lang="fr">02 61 91 04 12</span><span lang="en">+44 117 496 0412</span></span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="mail" data-v><b><span lang="fr">E-mail</span><span lang="en">Email</span></b><div class="inp"><span class="v"><span lang="fr">contact@choeur.example</span><span lang="en">contact@choir.example</span></span><button type="button" class="pill"></button></div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="under"><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span><button type="button" class="again" data-again="hall"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button></p>
+    </div>
+  </div>
+  <div class="offers">
+    <div><h3><span lang="fr">Gratuit</span><span lang="en">Free</span></h3>
+      <p lang="fr">5 personnes, 1 entreprise, 1 association.</p><p lang="en">5 people, 1 company, 1 association.</p>
+      <p class="acts"><a class="btn" lang="fr" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="btn" lang="en" href="https://dailyflow.fr/download/">Download</a></p></div>
+    <div><h3><span lang="fr">Pro, bientôt</span><span lang="en">Pro, coming soon</span></h3>
+      <p lang="fr">Autant de personnes, d’entreprises et d’associations que vous voulez.</p><p lang="en">As many people, companies and associations as you like.</p>
+      <p class="acts"><a class="btn line" lang="fr" href="https://dailyflow.fr/pro/#fr">Découvrir Pro</a><a class="btn line" lang="en" href="https://dailyflow.fr/pro/#en">See Pro</a></p></div>
+  </div>
+</div></section>
+
 <section id="essai"><div class="wrap">
-  <h2><span lang="fr">Maintenant, un formulaire entier.</span><span lang="en">Now, a whole form.</span></h2>
+  <h2><span lang="fr">Essayez sur un formulaire entier.</span><span lang="en">Try it on a whole form.</span></h2>
   <div class="try">
     <div>
       <div class="win" id="win">
@@ -742,76 +786,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2><span lang="fr">Chacun ses réponses.</span><span lang="en">Everyone has their own answers.</span></h2>
-  <p class="intro" lang="fr">Vous remplissez aussi des formulaires pour les autres. Daily Flow tient un profil pour vous, pour chacun de vos proches, pour votre entreprise, pour votre association. Quand il lit « Passager 3 », il vous demande qui c’est, et ne propose rien avant votre réponse. Chaque suggestion porte ensuite le prénom de la personne choisie.</p>
-  <p class="intro" lang="en">You fill in forms for other people too. Daily Flow keeps a profile for you, each member of your family, your company, your association. When it reads “Passenger 3”, it asks you who that is, and suggests nothing until you answer. Each suggestion then carries the first name of the person chosen.</p>
-  <div class="win trip" id="trip">
-    <div class="url"><i></i><i></i><i></i><span><span lang="fr">trains-du-rhin.example/reservation</span><span lang="en">rhine-trains.example/booking</span></span></div>
-    <div class="dock">
-      <div class="toast" role="status" hidden><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span class="told"></span><button type="button" class="undo"><span lang="fr">Annuler</span><span lang="en">Undo</span></button></div>
-      <button type="button" class="all"><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span></span></button>
-    </div>
-    <div class="site">
-      <h3 class="route"><span lang="fr">Nantes</span><span lang="en">Bristol</span> <i><svg viewBox="0 0 132 20" aria-hidden="true"><path fill="#22313f" d="M4 1h33a4 4 0 0 1 4 4v14H0V5a4 4 0 0 1 4-4zM47 1h33a4 4 0 0 1 4 4v14H43V5a4 4 0 0 1 4-4zM90 1h16c12 0 21 7 25 15 .8 1.600-.2 3-2 3H86V5a4 4 0 0 1 4-4z"/><path fill="#dfe7ec" d="M5 6h7v5H5zM17 6h7v5h-7zM29 6h7v5h-7zM48 6h7v5h-7zM60 6h7v5h-7zM72 6h7v5h-7zM91 6h7v5h-7zM107 6c5 .4 9 2.300 12 5h-12z"/></svg></i> <span lang="fr">Mayence</span><span lang="en">Mainz</span></h3>
-      <p><span lang="fr">Aller simple, 31 décembre, 3 passagers.</span><span lang="en">One way, 31 December, 3 passengers.</span></p>
-      <div class="tickets">
-            <div class="block" data-who="camille"><h4><span lang="fr">Passager 1</span><span lang="en">Passenger 1</span></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Camille</span><span lang="en">Hannah</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">24/02/1988</span><button type="button" class="pill"></button></div></div></div></div>
-            <div class="block" data-who="lou" data-fr="Passager 2" data-en="Passenger 2"><h4><span lang="fr">Passager 2</span><span lang="en">Passenger 2</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Lou</span><span lang="en">Lily</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">02/09/2017</span><button type="button" class="pill"></button></div></div></div></div>
-            <div class="block" data-who="odette" data-fr="Passager 3" data-en="Passenger 3"><h4><span lang="fr">Passager 3</span><span lang="en">Passenger 3</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Odette Moreau</span><span lang="en">Margaret Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Odette</span><span lang="en">Margaret</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">21/06/1951</span><button type="button" class="pill"></button></div></div></div></div>
-      </div>
-      <div class="foot"><button type="button" class="send"><span lang="fr">Réserver</span><span lang="en">Book</span></button><p class="sent" role="status"></p></div>
-    </div>
-    <div class="who" id="who" role="dialog" aria-labelledby="whoq" hidden></div>
-  </div>
-  <p class="under"><span><span lang="fr">Personnes et sites inventés, rien n’est envoyé.</span><span lang="en">Invented people and sites, nothing is sent.</span></span><button type="button" class="again" data-again="trip"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span></p>
-  <div class="roles">
-    <div>
-      <h3><span lang="fr">Inscrire un enfant</span><span lang="en">Enrolling a child</span></h3>
-      <p lang="fr">L’élève, c’est Lou. Les coordonnées sont les vôtres.</p><p lang="en">The pupil is Lily. The contact details are yours.</p>
-      <div class="win school" id="school">
-        <div class="url"><i></i><i></i><i></i><span><span lang="fr">ecole-de-musique.example</span><span lang="en">music-school.example</span></span></div>
-        <div class="site">
-          <h3><span lang="fr">École de musique : inscription</span><span lang="en">Music school: enrolment</span></h3>
-          <div class="block" data-who="lou" data-fr="Enfant" data-en="Child"><h4><span lang="fr">L’élève</span><span lang="en">Pupil</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Lou</span><span lang="en">Lily</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">02/09/2017</span><button type="button" class="pill"></button></div></div><div class="fld" data-k="wish"><b><span lang="fr">Instrument</span><span lang="en">Instrument</span></b><div class="inp"><span class="own"><span lang="fr">À vous de jouer.</span><span lang="en">Your turn to play.</span></span><span class="v"></span><button type="button" class="pill"></button></div></div></div></div>
-          <div class="block" data-who="camille"><h4><span lang="fr">Vos coordonnées</span><span lang="en">Your details</span></h4><div class="answers"><div class="fld" data-k="full" data-v><b><span lang="fr">Nom et prénom</span><span lang="en">Full name</span></b><div class="inp"><span class="v"><span lang="fr">Camille Moreau</span><span lang="en">Hannah Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="phone" data-v><b><span lang="fr">Téléphone</span><span lang="en">Phone</span></b><div class="inp"><span class="v"><span lang="fr">06 39 98 14 27</span><span lang="en">+44 7700 900142</span></span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="mail" data-v><b><span lang="fr">E-mail</span><span lang="en">Email</span></b><div class="inp"><span class="v"><span lang="fr">camille.moreau@courriel.example</span><span lang="en">hannah.thompson@mail.example</span></span><button type="button" class="pill"></button></div></div></div></div>
-        </div>
-      </div>
-      <p class="under"><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span><button type="button" class="again" data-again="school"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button></p>
-    </div>
-    <div>
-      <h3><span lang="fr">Représenter une association</span><span lang="en">Acting for an association</span></h3>
-      <p lang="fr">Choisissez un autre profil : les suggestions changent avec lui.</p><p lang="en">Choose another profile: the suggestions change with it.</p>
-      <div class="win hall" id="hall">
-        <div class="url"><i></i><i></i><i></i><span><span lang="fr">salles-municipales.example</span><span lang="en">hall-booking.example</span></span><b><svg class="bars" aria-hidden="true"><use href="#bars"/></svg></b></div>
-        <div class="two">
-          <div class="cards"><button type="button" class="card person" disabled data-card="camille" aria-pressed="false"><b><span lang="fr">Camille Moreau</span><span lang="en">Hannah Thompson</span></b><span><span lang="fr">44000 Nantes</span><span lang="en">BS6 5MK Bristol</span></span></button><button type="button" class="card person" disabled data-card="lou" aria-pressed="false"><b><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></b><span><span lang="fr">44000 Nantes</span><span lang="en">BS6 5MK Bristol</span></span></button><button type="button" class="card person" disabled data-card="odette" aria-pressed="false"><b><span lang="fr">Odette Moreau</span><span lang="en">Margaret Thompson</span></b><span><span lang="fr">56100 Lorient</span><span lang="en">TR11 3CK Falmouth</span></span></button><button type="button" class="card firm" disabled data-card="atelier" aria-pressed="false"><b><span lang="fr">Atelier Moreau</span><span lang="en">Thompson Studio</span></b><span><span lang="fr">SIRET 12345678900012</span><span lang="en">Company number 00000000</span></span></button><button type="button" class="card firm" disabled data-card="choeur" aria-pressed="true"><b><span lang="fr">Chœur des Lilas</span><span lang="en">Lilac Choir</span></b><span><span lang="fr">RNA W001234567</span><span lang="en">BS1 4MC Bristol</span></span></button></div>
-          <div class="site">
-            <h3><span lang="fr">Réserver une salle</span><span lang="en">Book a hall</span></h3>
-            <div class="block" data-who="choeur"><div class="answers"><div class="fld wide" data-k="org" data-v><b><span lang="fr">Organisation</span><span lang="en">Organisation</span></b><div class="inp"><span class="v"><span lang="fr">Chœur des Lilas</span><span lang="en">Lilac Choir</span></span><button type="button" class="pill ai"></button></div></div><div class="fld wide" lang="fr" data-k="rna" data-v><b><span lang="fr">Numéro RNA (associations)</span><span lang="en">Numéro RNA (associations)</span></b><div class="inp"><span class="v">W001234567</span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="street" data-v><b><span lang="fr">Adresse</span><span lang="en">Address</span></b><div class="inp"><span class="v"><span lang="fr">9 rue du Marché</span><span lang="en">9 Market Street</span></span><button type="button" class="pill"></button></div></div><div class="fld wide" lang="en" data-k="zip" data-v><b><span lang="fr">Postcode</span><span lang="en">Postcode</span></b><div class="inp"><span class="v">BS1 4MC</span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="phone" data-v><b><span lang="fr">Téléphone</span><span lang="en">Phone</span></b><div class="inp"><span class="v"><span lang="fr">02 61 91 04 12</span><span lang="en">+44 117 496 0412</span></span><button type="button" class="pill"></button></div></div><div class="fld wide" data-k="mail" data-v><b><span lang="fr">E-mail</span><span lang="en">Email</span></b><div class="inp"><span class="v"><span lang="fr">contact@choeur.example</span><span lang="en">contact@choir.example</span></span><button type="button" class="pill"></button></div></div></div></div>
-          </div>
-        </div>
-      </div>
-      <p class="under"><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span><button type="button" class="again" data-again="hall"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button></p>
-    </div>
-  </div>
-  <p class="acts more"><a class="pro" lang="fr" href="https://dailyflow.fr/telecharger/#fr">Télécharger Daily Flow</a><a class="pro" lang="en" href="https://dailyflow.fr/download/">Download Daily Flow</a></p>
-</div></section>
-
 <section class="fit" id="machine"><div class="wrap">
   <h2><span lang="fr">Votre machine suffit.</span><span lang="en">Your machine is good enough.</span></h2>
   <ul class="good">
-    <li class="row"><div class="in"><h3><span lang="fr">un Mac M1 de 2020</span><span lang="en">a 2020 Mac, M1 chip</span></h3><b><span lang="fr">oui.</span><span lang="en">yes.</span></b></div>
-      <div class="out"><p lang="fr">La première puce M fait 2 600 milliards d’opérations par seconde, <a href="https://www.apple.com/fr/newsroom/2020/11/apple-unleashes-m1/" rel="noopener">d’après Apple</a>. Une question inhabituelle l’occupe une <span class="nw">demi-seconde</span> environ : c’est la médiane de nos mesures.</p>
-      <p lang="en">The first M chip does 2,600 billion operations per second, <a href="https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/" rel="noopener">according to Apple</a>. An unusual question takes it about half a second: the median of our measurements.</p></div></li>
-    <li class="row"><div class="in"><h3><span lang="fr">un PC à 8 Go de mémoire</span><span lang="en">a PC with 8 GB of memory</span></h3><b><span lang="fr">oui.</span><span lang="en">yes.</span></b></div>
-      <div class="out"><p lang="fr">Le processeur fait le même travail, plus lentement. Un Mac Intel aussi.</p><p lang="en">The processor does the same work, more slowly. So does an Intel Mac.</p></div></li>
     <li class="row"><div class="in"><h3><span lang="fr">un supercalculateur</span><span lang="en">a supercomputer</span></h3><b><span lang="fr">inutile.</span><span lang="en">no need.</span></b></div>
-      <div class="out"><p lang="fr">Les très grands modèles d’IA <a href="https://huggingface.co/moonshotai/Kimi-K2-Base" rel="noopener">dépassent 1 000 milliards</a> de paramètres, les réglages qu’ils ont appris. Celui de Daily Flow en compte 1 milliard.</p>
-      <p lang="en">Very large AI models <a href="https://huggingface.co/moonshotai/Kimi-K2-Base" rel="noopener">exceed 1,000 billion</a> parameters, the settings they have learned. Daily Flow’s has 1 billion.</p></div></li>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4" width="17" height="6.800" rx="1.700"/><rect x="3.500" y="13.200" width="17" height="6.800" rx="1.700"/><path d="M7.300 7.400v.01M7.300 16.600v.01" stroke-width="2.200"/><path d="M11 7.400h6M11 16.600h6"/></svg><span lang="fr">Une IA géante en ligne travaille dans un centre de données.</span><span lang="en">A giant online AI works in a data centre.</span></p>
+      <p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18.500H6.900a4.200 4.200 0 0 1-.6-8.350 5.900 5.900 0 0 1 11.300-.9 4.700 4.700 0 0 1-.5 9.250H16"/><path d="M12 20.500v-7.800M9.200 15.300l2.800-2.800 2.800 2.800"/></svg><span lang="fr"><b>Vos données y partent aussi.</b></span><span lang="en"><b>Your data goes there too.</b></span></p></div></li>
     <li class="row"><div class="in"><h3><span lang="fr">deux petits modèles</span><span lang="en">two small models</span></h3><b><span lang="fr">suffisent.</span><span lang="en">are enough.</span></b></div>
-      <div class="out"><p lang="fr">L’un comprend les questions : un petit modèle de langage (SLM), auquel nous avons ajouté notre propre entraînement sur des formulaires. L’autre lit vos papiers : une reconnaissance de caractères (OCR) que nous avons réglée pour les pièces d’identité.</p>
-      <p lang="en">One understands the questions: a small language model (SLM), to which we added our own training on forms. The other reads your papers: character recognition (OCR) that we tuned for identity documents.</p></div></li>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.700 4.300h14.600a1.700 1.700 0 0 1 1.700 1.700v9.500a1.700 1.700 0 0 1-1.700 1.700h-7.300l-4.300 3.600v-3.600h-3a1.700 1.700 0 0 1-1.700-1.700V6a1.700 1.700 0 0 1 1.700-1.700z"/><path d="M9.900 9a2.150 2.150 0 1 1 3.100 1.900c-.7.350-1 .7-1 1.300M12 14.400v.01"/></svg><span lang="fr"><b>L’un comprend les questions.</b> Un modèle environ 1 000 fois plus petit, que nous avons entraîné sur des formulaires.</span><span lang="en"><b>One understands the questions.</b> A model about 1,000 times smaller, which we trained on forms.</span></p>
+      <p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 8V5.200a1.700 1.700 0 0 1 1.700-1.700H8M16 3.500h2.800a1.700 1.700 0 0 1 1.700 1.700V8M20.500 16v2.800a1.700 1.700 0 0 1-1.700 1.700H16M8 20.500H5.200a1.700 1.700 0 0 1-1.700-1.700V16M7.800 9.300h8.400M7.800 12h8.400M7.800 14.700h5"/></svg><span lang="fr"><b>L’autre lit vos papiers.</b> Une reconnaissance de caractères (OCR), réglée pour les documents administratifs.</span><span lang="en"><b>The other reads your papers.</b> Character recognition (OCR), tuned for official documents.</span></p></div></li>
+    <li class="row"><div class="in"><h3><span lang="fr">un Mac M1 de 2020</span><span lang="en">a 2020 Mac, M1 chip</span></h3><b><span lang="fr">oui.</span><span lang="en">yes.</span></b></div>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.300"/><path d="M12 13.500V9.600M9.700 2.800h4.600M12 2.800v3.400M18.300 6.300l1.400 1.400"/></svg><span lang="fr">Environ une demi-seconde pour une question inhabituelle.</span><span lang="en">About half a second for an unusual question.</span></p></div></li>
+    <li class="row"><div class="in"><h3><span lang="fr">un PC à 8 Go de mémoire</span><span lang="en">a PC with 8 GB of memory</span></h3><b><span lang="fr">oui.</span><span lang="en">yes.</span></b></div>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.500" y="5.500" width="13" height="13" rx="2.500"/><path d="M9 5.500V2.700M15 5.500V2.700M9 21.300v-2.800M15 21.300v-2.800M5.500 9H2.700M5.500 15H2.700M21.300 9h-2.800M21.300 15h-2.800"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/></svg><span lang="fr">Le processeur fait le même travail, plus lentement. Un Mac Intel aussi.</span><span lang="en">The processor does the same work, more slowly. So does an Intel Mac.</span></p></div></li>
     <li class="row mine"><div class="in"><h3><span lang="fr">la vôtre</span><span lang="en">yours</span></h3><b id="verdict"><button type="button" class="btn" id="check"><span lang="fr">Vérifier</span><span lang="en">Check</span></button></b></div>
       <div class="out" id="found" role="status"><p><span lang="fr">Votre navigateur connaît son système, sa puce et sa mémoire. La page les lit ici et ne les envoie nulle part.</span><span lang="en">Your browser knows its system, its chip and its memory. The page reads them here and sends them nowhere.</span></p></div></li>
   </ul>
@@ -839,6 +826,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     <div><h3><span lang="fr">Où vont vos réponses ?</span><span lang="en">Where do your answers go?</span></h3>
     <div>
       <p class="big"><span lang="fr">Nulle part sans votre accord.</span><span lang="en">Nowhere without your approval.</span></p>
+      <p class="det" lang="fr">Votre navigateur peut enregistrer vos informations dans un compte en ligne. Daily Flow les garde sur votre ordinateur.</p><p class="det" lang="en">Your browser may save your details to an online account. Daily Flow keeps them on your computer.</p>
       <div class="cells">
         <div><h4><span lang="fr">Sur votre ordinateur</span><span lang="en">On your computer</span></h4>
           <p lang="fr">Vos profils et ce que Daily Flow lit dans vos documents y restent, dans une base chiffrée. L’IA travaille elle aussi sur votre ordinateur, même hors ligne.</p><p lang="en">Your profiles and what Daily Flow reads in your documents stay there, in an encrypted database. The AI works there too, even offline.</p></div>
@@ -969,7 +957,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     var me = playing = new AbortController(), when = { capture: true, signal: me.signal }, wide = innerWidth;
     var said = document.querySelector('.said[lang="' + root.lang + '"]'), h = hands(said, me.signal);
     var eye = new IntersectionObserver(function (seen) { if (!seen.pop().isIntersecting) me.abort(); });
-    me.signal.addEventListener("abort", function () { eye.disconnect(); h.leave(); });
+    me.signal.addEventListener("abort", function () {
+      eye.disconnect();
+      h.leave();
+      setTimeout(function () { if (playing.signal.aborted) root.dispatchEvent(new Event("quiet")); }, 400); // unless it starts again, in the other language
+    });
     icon.disabled = false;
     icon.removeAttribute("aria-hidden");
     addEventListener("click", function (e) {
@@ -1189,17 +1181,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     takeAll.focus({ preventScroll: true });
   });
   tally();
-  // The reading plays once, when the drawing arrives on screen; whoever asks for less movement finds it done.
-  var enough = innerWidth > 900 ? .55 : .2, drawn = stage.getBoundingClientRect(); // the part of the drawing that must show for it to play
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches && innerHeight - drawn.top < drawn.height * enough) {
+  // The reading plays once, when enough of the drawing is on screen; whoever asks for less movement finds it done. One animation
+  // at a time: where the headline shows too, it goes first, until it ends or the visitor scrolls.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches && stage.getBoundingClientRect().top > 0) {
     var acts = [stage, document.querySelector(".see h2")], acted = function (add, drop) { acts.forEach(function (a) { if (add) a.classList.add(add); a.classList.remove(drop); }); };
-    acted("wait", "play");
-    new IntersectionObserver(function (seen, me) {
-      if (!seen.some(function (s) { return s.isIntersecting; })) return;
-      me.disconnect();
+    var near = false, from = scrollY, eye = new IntersectionObserver(function (seen) { near = seen.pop().isIntersecting; start(); }, { threshold: innerWidth > 900 ? .55 : .2 });
+    var start = function () {
+      if (!near || !playing.signal.aborted && Math.abs(scrollY - from) < 40) return;
+      eye.disconnect();
+      removeEventListener("scroll", start);
+      root.removeEventListener("quiet", start);
       acted("play", "wait");
       setTimeout(rest, 7600);
-    }, { threshold: enough }).observe(stage);
+    };
+    acted("wait", "play");
+    eye.observe(stage);
+    addEventListener("scroll", start, { passive: true });
+    root.addEventListener("quiet", start);
     // A transition still waiting for its turn outlives its class: it is cut first.
     var rest = function () { acted("now", "play"); void stage.offsetWidth; acted("", "now"); };
     stage.addEventListener("pointerdown", rest); // whoever acts before the end finds everything there
@@ -1366,14 +1364,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   // Several people on one form. A block takes its answers from one profile; what that profile lacks stays empty,
   // and another person's block offers nothing until someone is chosen. An accepted answer stays, whoever is chosen next.
   var WHO = {"camille": {"name": "<span lang=\"fr\">Camille Moreau</span><span lang=\"en\">Hannah Thompson</span>", "mark": "<span lang=\"fr\">CM</span><span lang=\"en\">HT</span>", "first": "<span lang=\"fr\">Camille</span><span lang=\"en\">Hannah</span>", "last": "<span lang=\"fr\">Moreau</span><span lang=\"en\">Thompson</span>", "birth": "24/02/1988", "full": "<span lang=\"fr\">Camille Moreau</span><span lang=\"en\">Hannah Thompson</span>", "street": "<span lang=\"fr\">12 rue des Lilas</span><span lang=\"en\">12 Lilac Road</span>", "zip": "BS6 5MK", "phone": "<span lang=\"fr\">06 39 98 14 27</span><span lang=\"en\">+44 7700 900142</span>", "mail": "<span lang=\"fr\">camille.moreau@courriel.example</span><span lang=\"en\">hannah.thompson@mail.example</span>"}, "lou": {"name": "<span lang=\"fr\">Lou Moreau</span><span lang=\"en\">Lily Thompson</span>", "mark": "<span lang=\"fr\">LM</span><span lang=\"en\">LT</span>", "first": "<span lang=\"fr\">Lou</span><span lang=\"en\">Lily</span>", "last": "<span lang=\"fr\">Moreau</span><span lang=\"en\">Thompson</span>", "birth": "02/09/2017", "street": "<span lang=\"fr\">12 rue des Lilas</span><span lang=\"en\">12 Lilac Road</span>", "zip": "BS6 5MK"}, "odette": {"name": "<span lang=\"fr\">Odette Moreau</span><span lang=\"en\">Margaret Thompson</span>", "mark": "<span lang=\"fr\">OM</span><span lang=\"en\">MT</span>", "first": "<span lang=\"fr\">Odette</span><span lang=\"en\">Margaret</span>", "last": "<span lang=\"fr\">Moreau</span><span lang=\"en\">Thompson</span>", "birth": "21/06/1951", "street": "<span lang=\"fr\">4 place du Port</span><span lang=\"en\">4 Harbour Street</span>", "zip": "TR11 3CK", "phone": "<span lang=\"fr\">06 39 98 20 51</span><span lang=\"en\">+44 7700 900651</span>"}, "atelier": {"name": "<span lang=\"fr\">Atelier Moreau</span><span lang=\"en\">Thompson Studio</span>", "org": "<span lang=\"fr\">Atelier Moreau</span><span lang=\"en\">Thompson Studio</span>", "street": "<span lang=\"fr\">27 quai des Forges</span><span lang=\"en\">27 Foundry Lane</span>", "zip": "BS2 0KC", "phone": "<span lang=\"fr\">02 61 91 07 33</span><span lang=\"en\">+44 117 496 0733</span>", "mail": "<span lang=\"fr\">bonjour@atelier-moreau.example</span><span lang=\"en\">hello@thompson-studio.example</span>"}, "choeur": {"name": "<span lang=\"fr\">Chœur des Lilas</span><span lang=\"en\">Lilac Choir</span>", "org": "<span lang=\"fr\">Chœur des Lilas</span><span lang=\"en\">Lilac Choir</span>", "rna": "W001234567", "street": "<span lang=\"fr\">9 rue du Marché</span><span lang=\"en\">9 Market Street</span>", "zip": "BS1 4MC", "phone": "<span lang=\"fr\">02 61 91 04 12</span><span lang=\"en\">+44 117 496 0412</span>", "mail": "<span lang=\"fr\">contact@choeur.example</span><span lang=\"en\">contact@choir.example</span>"}}, list = $("who"), blockAsked = null;
-  var trip = form($("trip"), two("Le train part à votre clic\u00a0: Daily Flow n’appuie jamais sur «\u00a0Réserver\u00a0».", "The train leaves on your click: Daily Flow never presses “Book”.")), school = form($("school")), hall = form($("hall"));
-  function age(birth) {
-    var d = birth.split("/"), now = new Date();
-    return now.getFullYear() - d[2] - (now < new Date(now.getFullYear(), d[1] - 1, d[0]) ? 1 : 0);
-  }
-  function tooOld(block, person) { return block.getAttribute("data-en") === "Child" && age(person.birth) >= 18; }
-  // An adult chosen for a child: the product says the age, in the title's button too.
-  function misfit(block, person) { return tooOld(block, person) ? " <em>· " + two(age(person.birth) + "\u00a0ans", "aged\u00a0" + age(person.birth)) + "</em>" : ""; }
+  var trip = form($("trip"), two("Le train part à votre clic\u00a0: Daily Flow n’appuie jamais sur «\u00a0Réserver\u00a0».", "The train leaves on your click: Daily Flow never presses “Book”.")), hall = form($("hall"));
   function dress(block, who) {
     var key = who === "self" ? "camille" : who, person = WHO[key], pill = block.querySelector(".pp");
     var first = pill && person && who !== "self" ? person.first : "";
@@ -1389,7 +1380,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     if (!pill) return;
     pill.classList.toggle("set", !!who);
     pill.querySelector("span").innerHTML = who === "self" ? two("c’est vous", "that’s you") : who === "empty" ? two("laissé vide", "left empty")
-      : person ? person.name + misfit(block, person) : two("choisir un profil", "choose a profile");
+      : person ? person.name : two("choisir un profil", "choose a profile");
   }
   each(document.querySelectorAll(".block"), function (b) { dress(b, b.getAttribute("data-who")); });
   each(document.querySelectorAll(".pp,.card"), function (b) { b.disabled = false; });
@@ -1404,7 +1395,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     ["lou", "odette"].forEach(function (id) {
       var p = WHO[id], other = some(block.parentNode.querySelectorAll('.block[data-who="' + id + '"][data-fr]')).filter(function (b) { return b !== block; })[0], note = "";
       if (other) note = two("déjà " + other.getAttribute("data-fr"), "already " + other.getAttribute("data-en"));
-      else if (tooOld(block, p)) note = two(age(p.birth) + " ans", "aged " + age(p.birth));
       rows += row(id, p.mark, p.name, note);
     });
     rows += row("self", WHO.camille.mark, two("C’est vous — ", "That’s you — ") + WHO.camille.name)
@@ -1460,7 +1450,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   var again = {
     win: function () { settle(); askBox.close(); pottery.clear(); },
     trip: pose,
-    school: function () { school.clear(); dress($("school").querySelector(".block"), "lou"); },
     hall: function () { hall.clear(); wear("choeur"); }
   };
   each(document.querySelectorAll("[data-again]"), function (b) {
