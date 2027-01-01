@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Flow remplit vos formulaires web, sur votre ordinateur</title>
-<meta name="description" content="Daily Flow garde vos réponses sur votre ordinateur et les propose dans vos formulaires web. Vous validez, vous envoyez. Gratuit, pour Mac et Windows.">
+<meta name="description" content="Daily Flow protège vos données personnelles sur votre ordinateur et remplit vos formulaires web. Vous validez, vous envoyez. Gratuit, pour Mac et Windows.">
 <link rel="canonical" href="https://dailyflow.fr/avant-premiere/">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily Flow">
 <meta property="og:url" content="https://dailyflow.fr/avant-premiere/">
 <meta property="og:title" content="Re-saisissez-vous. Daily Flow remplit vos formulaires web.">
-<meta property="og:description" content="Daily Flow garde vos réponses sur votre ordinateur et les propose dans vos formulaires web. Vous validez, vous envoyez.">
+<meta property="og:description" content="Daily Flow protège vos données personnelles sur votre ordinateur et remplit vos formulaires web. Vous validez, vous envoyez.">
 <meta property="og:image" content="https://dailyflow.fr/og-20261227b.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://dailyflow.fr/#org","name":"Daily Flow","legalName":"Daily Flow SAS","url":"https://dailyflow.fr/avant-premiere/","logo":"https://dailyflow.fr/apple-touch-icon.png","email":"contact@dailyflow.fr","address":{"@type":"PostalAddress","streetAddress":"59 rue de Ponthieu, bureau 326","postalCode":"75008","addressLocality":"Paris","addressCountry":"FR"},"vatID":"FR58108501370"},
 {"@type":"WebSite","@id":"https://dailyflow.fr/#site","url":"https://dailyflow.fr/avant-premiere/","name":"Daily Flow","inLanguage":["fr","en"],"publisher":{"@id":"https://dailyflow.fr/#org"}},
-{"@type":"SoftwareApplication","name":"Daily Flow","url":"https://dailyflow.fr/avant-premiere/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, macOS 14","description":"Daily Flow garde vos réponses sur votre ordinateur et les propose dans vos formulaires web. Rien n’est écrit sans votre validation.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@id":"https://dailyflow.fr/#org"},"inLanguage":["fr","en"]}
+{"@type":"SoftwareApplication","name":"Daily Flow","url":"https://dailyflow.fr/avant-premiere/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, macOS 14","description":"Daily Flow protège vos données personnelles sur votre ordinateur et remplit vos formulaires web. Rien n’est écrit sans votre validation.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@id":"https://dailyflow.fr/#org"},"inLanguage":["fr","en"]}
 ]}
 </script>
 <script>
@@ -42,8 +42,6 @@
 })();
 </script>
 <style>
-/* Three colours, three answers, from the logo to the last line: a place, a name, a date.
-   The dark theme follows the system. */
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
 :root{
   color-scheme:light dark;
@@ -82,7 +80,6 @@ a{color:var(--indigo);text-underline-offset:3px}
 .skip{position:absolute;left:16px;top:-60px;z-index:9;padding:8px 14px;border-radius:8px;background:var(--btn);color:var(--btn-fg)}
 .skip:focus{top:8px}
 section{padding:128px 0 0}
-/* Header */
 .top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:block;padding:8px 0;line-height:0;margin-right:auto}
 .logo svg{height:20px;width:auto;overflow:visible}
@@ -103,16 +100,27 @@ section{padding:128px 0 0}
 .sell .acts{gap:12px 24px;margin-top:0}
 .pro{padding:6px 0;font-weight:600}
 .more{margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted)}
-/* What was answered: a bar of the logo, with the answer in it. */
+:root{--g1:#e3e2de;--g2:#b9b8b4}
+@media (prefers-color-scheme:dark){:root{--g1:#4a4a48;--g2:#6b6b68}}
+.f-h{fill:var(--h)}.f-k{fill:var(--k)}.f-t{fill:var(--t)}.f-a{fill:#e9a52e}.f-o{fill:var(--o,#8f98b2)}.f-g{fill:none;stroke:#4a3a30;stroke-width:.9;stroke-linecap:round}
+.face,.orga{position:relative;display:block;aspect-ratio:1;border-radius:50%;background:#f1dfbd;color:#5d431d}
+.orga{border-radius:24%;background:#cfd5e8;color:#2f3954}
+:is(.face,.orga,.sheet) svg{display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden;fill:currentColor}
+.plus::before{content:"";position:absolute;inset:0;background:linear-gradient(currentColor,currentColor) center/16px 2.500px no-repeat,linear-gradient(currentColor,currentColor) center/2.500px 16px no-repeat}
+.sheet{--o:var(--g2);position:relative;display:flex;flex-direction:column;gap:5px;aspect-ratio:1/1.28;padding:13% 14% 15%;border:1px solid var(--line2);border-radius:7px;background:var(--surface);color:var(--text)}
+.sheet svg{width:62%;height:auto;aspect-ratio:1;margin:0 0 auto calc(var(--in,2)*-2.583%);border-radius:0} 
+.sheet>i{display:block;height:5px;border-radius:5px;transform-origin:left}
+.sheet>i:nth-of-type(1){background:var(--b1)}.sheet>i:nth-of-type(2){width:72%;background:var(--b2)}.sheet>i:nth-of-type(3){width:38%;background:var(--b3)}
+@keyframes come{40%{transform:scale(1.1)}}
 .p1{--c:var(--b1);--on:#fefdfb;--well:var(--w1)}
 .p2{--c:var(--b2);--on:#0d0d0d;--well:var(--w2)}
 .p3{--c:var(--b3);--on:#0d0d0d;--well:var(--w3)}
-/* The hero: the promise from margin to margin, closed by Daily Flow's icon as a field is by its suggestion; under it the joke on the left,
-   what the product does and its button on the right, then one line: what it costs and where it runs. --long: headline, gap, icon, in ems. */
 .hero{padding:28px 0 0}
+@media (min-width:641px){.hero{display:flex;align-items:center;min-height:min(100svh - clamp(218px,130px + 11vw,290px),960px)}.hero>.wrap{width:100%}}
 .hero .wrap,.offer{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:0 clamp(32px,4.5vw,64px)}
+@media (max-width:1200px){.hero .wrap,.offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}} 
 .head{display:contents}
-.title{--long:8.84;position:relative;z-index:1;grid-area:1/1/2/3;margin-bottom:clamp(20px,4svh,40px);font-size:calc(min(1176px,100vw - 64px)/var(--long));font-weight:675;line-height:.96;letter-spacing:-.045em;text-indent:-.065em;white-space:nowrap} /* the R stands on the margin, above the bars */
+.title{--long:8.84;position:relative;z-index:1;grid-area:1/1/2/3;margin-bottom:clamp(20px,4svh,40px);font-size:calc(min(1176px,100vw - 64px)/var(--long));font-weight:675;line-height:.96;letter-spacing:-.045em;text-indent:-.065em;white-space:nowrap} 
 .en .title{--long:11.1}
 h1{font-size:1em;letter-spacing:inherit;text-wrap:wrap}
 .df{position:absolute;right:0;bottom:.08em;width:.75em;height:.75em;padding:0;border:0;border-radius:22%;background:none;font:inherit;text-indent:0;cursor:pointer;filter:drop-shadow(0 .02em .035em rgba(11,13,23,.28));transition:transform 90ms}
@@ -121,16 +129,27 @@ h1{font-size:1em;letter-spacing:inherit;text-wrap:wrap}
 .df.hit{transform:scale(.88)}
 .hero .lead{grid-area:2/1;margin:0;color:var(--text);font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.35}
 .hero .lead span{display:block;text-wrap:balance}
-.sell{grid-area:2/2}
-.does{margin:.2em 0 22px;font-size:18px;line-height:1.5;text-wrap:pretty}
+.sell{grid-area:3/1}
+.does{max-width:31em;margin:20px 0 22px;font-size:18px;line-height:1.5;text-wrap:pretty}
+.home{grid-area:2/2/4/3;align-content:space-between;display:grid;gap:22px;margin:calc(.35*clamp(20px,2.6vw,28px)) 0 -3.5px}
+.desk .sheet{aspect-ratio:1/1.414}
+.kin,.desk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.leaf{position:relative;display:block;transition:transform 680ms cubic-bezier(.22,.8,.24,1) calc(var(--i)*90ms)}
+.leaf>b{display:block;margin-top:7px;color:var(--text);font-size:14px;line-height:1.25;font-weight:600;text-align:center;white-space:nowrap;transition:opacity 260ms calc(420ms + var(--i)*90ms)}
+.desk .sheet>i,.desk .sheet svg{transition:background 260ms,color 260ms,transform 420ms cubic-bezier(.2,.8,.2,1);transition-delay:calc(420ms + var(--i)*90ms)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .desk:not(.ok) .leaf{transform:translate(calc(var(--x)*(100% + 14px)),var(--y));transition-duration:380ms;transition-delay:0ms}
+  .js .desk:not(.ok) .leaf>b{opacity:0;transition-delay:0ms}
+  .js .desk:not(.ok) .sheet svg{color:var(--muted);transition-delay:0ms}
+  .js .desk:not(.ok) .sheet>i{background:var(--g1);transform:scaleX(.55);transition-delay:0ms}
+}
 .offer>div,.offer ul{display:flex;flex-wrap:wrap;gap:6px 1em;margin:0;padding:0;list-style:none}.offer>div{gap:6px 1.5em}
-.offer{grid-area:3/1/4/3;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
-.offer li{white-space:nowrap}
+.offer{grid-area:4/1/5/3;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.offer>ul{margin-left:-.1em}.offer li{white-space:nowrap}
 .offer .big,.offer .os{font-size:inherit;line-height:inherit;letter-spacing:0;font-weight:600;color:var(--text)}
 .offer .ic{color:var(--muted)}
 .ic{display:inline-block;width:1.2em;height:1.2em;margin-right:.42em;vertical-align:-.24em}
-/* The headline taken at its word: a mouse tries to retype it, fails, and clicks Daily Flow's icon (joke() in the script). The headline
-   keeps its place all along, so that nothing else moves: the typing is drawn over it, in its own type. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale} 
 .said{display:block}
 .said.gone{color:transparent}
 .said.back{animation:whole 620ms cubic-bezier(.22,.8,.24,1)}
@@ -148,7 +167,7 @@ h1{font-size:1em;letter-spacing:inherit;text-wrap:wrap}
 .mouse path{transition:transform 80ms}
 .mouse.down path{transform:scale(.84)}
 @media print{.hands{display:none}.said.gone{color:inherit}}
-.hero{overflow-x:clip} /* at the headline's end, the mouse may stand past the window's edge */
+.hero{overflow-x:clip} 
 .lead{margin-top:28px;font-size:20px;line-height:1.5;max-width:26em;text-wrap:pretty}
 .small{margin-top:16px;max-width:27em;font-size:15px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 .bar{position:relative;height:21.56cqw;border-radius:99px;background:var(--well);box-shadow:inset 0 .5cqw 1cqw rgba(13,13,13,.17),inset 0 -1px 0 rgba(255,255,255,.4)}
@@ -157,7 +176,6 @@ h1{font-size:1em;letter-spacing:inherit;text-wrap:wrap}
 @media (prefers-color-scheme:dark){.bar{box-shadow:inset 0 .5cqw 1cqw rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.09)}}
 .fill{position:absolute;inset:0;display:flex;align-items:center;padding:0 4.4cqw 0 6cqw;border-radius:inherit;background:var(--c);color:var(--on);font-size:clamp(16px,5.4cqw,36px);font-weight:600;letter-spacing:-.02em;white-space:nowrap;box-shadow:inset 0 1.5cqw 2cqw -1.1cqw rgba(0,0,0,.3),inset 0 -.55cqw .8cqw -.4cqw rgba(255,255,255,.34);transition:clip-path 620ms cubic-bezier(.22,.8,.24,1);clip-path:inset(0 0 0 0 round 99px)}
 .js .bar:not(.on) .fill{clip-path:inset(0 100% 0 0 round 99px)}
-/* The product's own suggestion, drawn larger. */
 .sug{position:absolute;right:4.6cqw;top:50%;transform:translateY(-50%);max-width:calc(100% - 6cqw);padding:.3em .62em;border:1px solid rgba(26,27,143,.2);border-radius:7px;background:#f4efe3;color:#0d0d0d;font:600 clamp(12px,2.9cqw,19px)/1.3 system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color 140ms,opacity 140ms}
 html:not(.js) .sug,.on .sug{opacity:0;visibility:hidden}
 .say{grid-column:2/-1;align-self:center;padding-left:28px;font-size:clamp(15px,3.1cqw,20px);line-height:1.35;font-weight:600;color:var(--text);display:grid}
@@ -166,95 +184,76 @@ html:not(.js) .sug,.on .sug{opacity:0;visibility:hidden}
 .say a{display:table;padding:4px 0;font-size:.85em}
 html:not(.js) .say,html:not(.js) .again{display:none}
 .again{appearance:none;border:0;padding:2px 0;background:none;color:var(--indigo);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-/* Read, understand, suggest: three lines of the logo's colours leave a photographed document, run through the questions of a web page
-   and stop just before its fields; a click closes the gap. One drawing, 1176 units wide; under 900 px the lines leave by the right edge
-   of the screen and come back by the left one, as a line of text does. */
 .see{overflow-x:clip}
 .three{display:grid;grid-template-columns:486fr 414fr 276fr}
 h2.three{text-wrap:initial}
 h2.three>span{grid-column:auto}
 .stage{container-type:inline-size;margin-top:36px}
-.stage .in{--u:calc(100cqw/1176);--w1:#d8d7e5;--w2:#f8d6d5;--w3:#f8e4bf;position:relative;height:calc(var(--u)*514)} /* paper and page are white in both themes */
+.stage .in{--u:calc(100cqw/1176);position:relative;height:calc(var(--u)*514)}
 .stage .in>*{position:absolute}
-.doc{left:0;top:calc(var(--u)*98);width:calc(var(--u)*430);transform:rotate(-1.6deg);transform-origin:100% 50%;filter:drop-shadow(0 calc(var(--u)*9) calc(var(--u)*14) rgba(11,13,23,.2))}
-.en .doc{top:calc(var(--u)*82)}
+.doc{left:0;top:calc(var(--u)*120);width:calc(var(--u)*430)}
+.en .doc{top:calc(var(--u)*104)}
 .pass{display:block;width:100%;height:auto;fill:none;overflow:visible}
 .pass text{fill:#17181f}
-.pass .paper{fill:#f3ece6}.pass .mrz{fill:#fbf7f2}.pass .photo{fill:#d8d7e5}.pass .sil{fill:#8d8ea8}.pass .sig{stroke:#17181f;stroke-width:1.3}
-.pass .ti{font-size:10.5px;font-weight:650}.pass .cp{font-size:7.6px;font-weight:450}.pass .s{font-size:12px;font-weight:500}.pass .v{font-size:16.5px;font-weight:600;letter-spacing:.01em}
+.pass .paper{fill:#fff;stroke:#b9b8b4}.pass .mrz{fill:#f3f2ee}.pass .photo{fill:#f0dfbe}.pass .sig{stroke:#17181f;stroke-width:1.3}
+.pass .ti{font-size:10.5px;font-weight:650}.pass .cp{font-size:7.6px;font-weight:450;fill:#5b5b58}.pass .s{font-size:12px;font-weight:500}.pass .v{font-size:16.5px;font-weight:650;letter-spacing:.01em}
 .pass .mz{font-size:13.2px;font-weight:450;text-anchor:middle}
-.pass .mk,.flow{fill:var(--c)}
-.pass .p1 .v{fill:var(--on)}.pass .p2 .v,.pass .p3 .v{fill:#0d0d0d}
+.pass .mk,.pass .to,.flow path{fill:none;stroke:var(--c);stroke-width:4.5}
+.pass .mk,.flow path{stroke-linecap:round}
 .page{left:calc(var(--u)*486);right:0;top:0;bottom:0;border:1px solid var(--line2);border-radius:12px;background:#fff;overflow:hidden}
-.page h3{padding:calc(var(--u)*18) calc(var(--u)*24);font:700 max(15px,calc(var(--u)*21))/1.25 Arial,Helvetica,sans-serif;color:#2f4a1c}
-.flow{left:calc(var(--u)*424);top:0;width:calc(var(--u)*442);height:calc(var(--u)*470)}
-.ask1{position:absolute;left:calc(var(--u)*556);right:calc(var(--u)*24);height:calc(var(--u)*80)}
-.ask1:nth-child(1){top:calc(var(--u)*120)}.ask1:nth-child(2){top:calc(var(--u)*228)}.ask1:nth-child(3){top:calc(var(--u)*336)}
+.page h3{padding:calc(var(--u)*20) calc(var(--u)*24) 0 calc(var(--u)*70);font:700 max(15px,calc(var(--u)*21))/1.25 Arial,Helvetica,sans-serif;color:#2f4a1c}
+.flow{left:calc(var(--u)*424);top:0;width:calc(var(--u)*124);height:calc(var(--u)*470);pointer-events:none}
+.ask1{position:absolute;left:calc(var(--u)*556);right:calc(var(--u)*24);height:calc(var(--u)*50)}
+.ask1:nth-child(1){top:calc(var(--u)*135)}.ask1:nth-child(2){top:calc(var(--u)*243)}.ask1:nth-child(3){top:calc(var(--u)*351)}
 .rows{inset:0}
-.q{line-height:calc(var(--u)*80);font-size:max(15px,calc(var(--u)*19));font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:var(--on)}
-.see .bar{position:absolute;right:0;top:0;width:calc(var(--u)*256);height:100%;box-shadow:inset 0 calc(var(--u)*4) calc(var(--u)*8) rgba(13,13,13,.17)}
-.see .bar{--r:0 99px 99px 0}
-.see .fill{left:calc(var(--u)*-74);padding:0 calc(var(--u)*24) 0 calc(var(--u)*96);border-radius:var(--r);font-size:max(15px,calc(var(--u)*19));box-shadow:none;clip-path:inset(0 0 0 0 round var(--r))}
-.js .see .bar:not(.on) .fill{clip-path:inset(0 100% 0 0 round var(--r))}
-.see .sug{right:calc(var(--u)*13);max-width:none;font-size:max(13px,calc(var(--u)*17))}
-/* The date's field is three lists, each with its arrow and its own suggestion beside it. */
-.date{position:absolute;right:0;top:0;display:grid;grid-template-columns:70fr 84fr 94fr;gap:calc(var(--u)*4);width:calc(var(--u)*256);height:100%}
-.date .bar{--r:0;position:relative;width:auto;border-radius:0}
-.date .bar:first-child{border-radius:99px 0 0 99px}.date .bar:last-child{--r:0 99px 99px 0;border-radius:var(--r)}
-.date .bar::after{content:"";position:absolute;right:calc(var(--u)*9);top:50%;width:calc(var(--u)*6);height:calc(var(--u)*6);border:solid #0d0d0d;border-width:0 1.5px 1.5px 0;opacity:.6;transform:translateY(-70%) rotate(45deg)}
-.date .bar:last-child::after{right:calc(var(--u)*13)}
-.date .fill{left:0;justify-content:center;padding:0 calc(var(--u)*16) 0 0}
-.date .bar:first-child .fill{left:calc(var(--u)*-74);padding-left:calc(var(--u)*82)}.date .bar:last-child .fill{padding-right:calc(var(--u)*20)}
-.see .date .sug{right:calc(var(--u)*21);padding:.3em .5em;font-size:max(12px,calc(var(--u)*17))}.see .date .bar:last-child .sug{right:calc(var(--u)*25)}
+.q{font:400 max(15px,calc(var(--u)*18))/calc(var(--u)*50) Arial,Helvetica,sans-serif;white-space:nowrap;color:#1f1f1f}
+.see .bar{position:absolute;right:0;top:0;width:calc(var(--u)*330);height:100%;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #8a8a86} 
+.see .fill{padding:0 .8em;border-radius:3px;background:none;color:#111;font:400 max(15px,calc(var(--u)*18))/1.2 Arial,Helvetica,sans-serif;letter-spacing:0;box-shadow:none;clip-path:inset(0)}
+.js .see .bar:not(.on) .fill{clip-path:inset(0 100% 0 0)}
+.see .sug{right:calc(var(--u)*9);max-width:none;font-size:max(13px,calc(var(--u)*17))}
+.date{position:absolute;right:0;top:0;display:grid;grid-template-columns:96fr 110fr 112fr;gap:calc(var(--u)*6);width:calc(var(--u)*330);height:100%}
+.date .bar{position:relative;width:auto}
+.date .bar::after{content:"";position:absolute;right:calc(var(--u)*12);top:50%;width:calc(var(--u)*7);height:calc(var(--u)*7);border:solid #0d0d0d;border-width:0 1.5px 1.5px 0;opacity:.6;transform:translateY(-70%) rotate(45deg)}
+.see .date .sug{right:calc(var(--u)*28);padding:.3em .5em;font-size:max(12px,calc(var(--u)*17))}
 html:not(.js) .see .sug{opacity:1;visibility:visible;pointer-events:none}html:not(.js) .see .fill{display:none}
-/* Under the questions the line, then side by side the site's own button, which stays and stays the visitor's, and the product's, in its
-   corner of the window. What leaves keeps its place. */
-.finish{position:absolute;left:calc(var(--u)*556);right:calc(var(--u)*24);bottom:calc(var(--u)*14);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.finish{position:absolute;left:calc(var(--u)*556);right:calc(var(--u)*24);bottom:calc(var(--u)*18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .finish .say{flex:0 0 100%}
 .finish .dock{position:static;display:grid;justify-items:end;margin-left:auto}
 .finish .dock>*{grid-area:1/1}
 .finish [hidden]{display:inline-flex!important;visibility:hidden}
 .finish .all,.finish .toast{font-size:max(12px,calc(var(--u)*13.500));font-variant-numeric:tabular-nums;white-space:nowrap}
 .see .say{color:#0d0d0d;padding:0;font-size:max(13px,calc(var(--u)*15.5));white-space:nowrap}
-/* Once, when the drawing comes into view, in three acts, each over before the next: the document is read (0 to 2 s), each question is
-   joined to its answer (2.3 to 5 s), the suggestions come one by one (5.4 to 7 s). Each word of the title lights up with its act. */
+.sitego{position:absolute;left:calc(var(--u)*556);bottom:calc(var(--u)*18);padding:.55em 1.3em;border-radius:4px;background:#2f4a1c;color:#fff;font:700 max(13px,calc(var(--u)*15))/1.35 Arial,Helvetica,sans-serif;pointer-events:none}
 .scan{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--u)*14)}
 .fr .scan{bottom:calc(var(--u)*32)}
-.scan i{position:absolute;left:0;right:0;top:-34%;height:34%;border-bottom:2px solid #6b6aff;background:linear-gradient(rgba(107,106,255,0),rgba(107,106,255,.3))}
-.pass .mk{transform-box:fill-box;transform-origin:0 50%}
-.wait .mk{transform:scaleX(0)}.wait .pass .v{fill:#17181f}.wait .q{color:#1f1f1f}.wait .flow{clip-path:inset(0 100% 0 0)}.wait .sug,.wait .finish{opacity:0;transition:none}
-.flow{clip-path:inset(0 0 0 0)}
-/* Before all this the page is a plain form: the site's own type, boxes with a border, its button. Each row leaves it when its answer arrives. */
-.see .bar::before{content:"";position:absolute;inset:calc(var(--u)*17) 0;border:1px solid #767676;border-radius:4px;background:#fff;opacity:0;pointer-events:none}
-.see .wait .bar{background-color:transparent;box-shadow:none}.wait .bar::before{opacity:1}
-.wait .q{animation:plain 1s infinite}.play .q{animation:plain 2580ms}.play .p3 .q{animation-duration:3480ms}.play .p1 .q{animation-duration:4380ms}
-@keyframes plain{from,to{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:0}}
-.sitego{position:absolute;left:calc(var(--u)*556);bottom:calc(var(--u)*14);padding:.55em 1.3em;border-radius:4px;background:#2f4a1c;color:#fff;font:700 max(13px,calc(var(--u)*15))/1.35 Arial,Helvetica,sans-serif;pointer-events:none}
+.scan i{position:absolute;left:0;right:0;top:-3px;height:2px;background:var(--b1);opacity:0}
+.pass .mk,.pass .to{transform-box:fill-box;transform-origin:0 50%}
+.flow{clip-path:inset(0)}
+.wait .mk,.wait .to{transform:scaleX(0);opacity:0}.wait .flow{clip-path:inset(0 100% 0 0)}.wait .sug,.wait .finish{opacity:0;transition:none}.wait .q::before{opacity:0}
 .play .scan i{animation:sweep 1800ms linear}
-@keyframes sweep{to{top:100%}}
-.play .mk,.play .pass .v{transition:transform 420ms cubic-bezier(.3,.7,.3,1),fill 120ms}
-.play .p2 .mk,.play .p2 .v{transition-delay:560ms}.play .p2 .mk~.mk,.play .p2 .v~.v{transition-delay:780ms}.play .p3 .mk,.play .p3 .v{transition-delay:1080ms}.play .p1 .mk,.play .p1 .v{transition-delay:1300ms}
-.play .flow{transition:clip-path 700ms cubic-bezier(.45,.05,.25,1) 2300ms}.play .flow.p3{transition-delay:3200ms}.play .flow.p1{transition-delay:4100ms}
-.play .q{transition:color 160ms 2580ms,background-color 160ms 2580ms}.play .p3 .q{transition-delay:3480ms}.play .p1 .q{transition-delay:4380ms}
-.play .bar{transition:background-color 420ms 2580ms,box-shadow 420ms 2580ms}.play .p3 .bar{transition-delay:3480ms}.play .p1 .bar{transition-delay:4380ms}
-.play .bar::before{transition:opacity 420ms 2580ms}.play .p3 .bar::before{transition-delay:3480ms}.play .p1 .bar::before{transition-delay:4380ms}
+@keyframes sweep{from{opacity:1}to{top:100%;opacity:1}}
+.play .mk{transition:transform 420ms cubic-bezier(.3,.7,.3,1),opacity 1ms}
+.play .p2 .mk{transition-delay:560ms}.play .p2 .v~.mk{transition-delay:780ms}.play .p3 .mk{transition-delay:1080ms}.play .p1 .mk{transition-delay:1300ms}
+.play .to{transition:transform 460ms linear 2300ms,opacity 1ms 2300ms}.play .p3 .to{transition-delay:3200ms}.play .p1 .to{transition-delay:4100ms}
+.play .flow{transition:clip-path 420ms cubic-bezier(.2,.5,.3,1) 2720ms}.play .flow.p3{transition-delay:3620ms}.play .flow.p1{transition-delay:4520ms}
+.play .q::before{transition:opacity 300ms 2720ms}.play .p3 .q::before{transition-delay:3620ms}.play .p1 .q::before{transition-delay:4520ms}
 .play .sug{transition:opacity 260ms 5300ms}.play .p3 .sug{transition-delay:5800ms}.play .p3 .bar:nth-child(2) .sug{transition-delay:5950ms}.play .p3 .bar:nth-child(3) .sug{transition-delay:6100ms}.play .p1 .sug{transition-delay:6600ms}
 .play .finish{transition:opacity 260ms 7200ms}
 h2.wait .c2,h2.wait .c3{opacity:.16}
 .now,.now *,.now *::before,.now *::after{transition:none!important;animation:none!important}
 h2.play .c2{transition:opacity 260ms 2200ms}h2.play .c3{transition:opacity 260ms 5200ms}
-@media (min-width:901px){.wait .q{transform:translateX(calc(var(--u)*-46))}.play .q{transition:color 160ms 2580ms,transform 420ms cubic-bezier(.3,.7,.3,1) 2400ms}.play .p3 .q{transition-delay:3480ms,3300ms}.play .p1 .q{transition-delay:4380ms,4200ms}}
 .what{margin-top:30px}
 .what p{padding-right:44px;text-wrap:pretty}.what .c3 p{padding-right:0}
 .what b{font-weight:650;color:var(--text)}
-/* Your machine: a line for each, its verdict in indigo, the reason beside it. The last line is the visitor's own, read on a click; its room is kept, so nothing moves. */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:clamp(380px,42vw,520px);list-style:none;font-size:16px;font-weight:600;line-height:1.3;text-wrap:balance}
+.tri svg{display:block;width:100%;height:auto;margin-bottom:9px}
 .good{margin:44px 0 0;padding:0;list-style:none}
 .good li{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 56px;align-items:baseline;padding:22px 0 24px;border-top:1px solid var(--line)}
 .good li:last-child{border-bottom:1px solid var(--line)}
 .good .in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1em}
 .good h3,.good .in>b{font-size:clamp(27px,3.3vw,44px);line-height:1.15;font-weight:675;letter-spacing:-.035em;color:var(--text)}
 .good .in>b{margin-left:auto;color:var(--indigo)}
-.good .in>b:focus{outline:0}
+.good .in>b:focus{outline:0}.good .last-word .in>b{margin-left:0}
 .good .btn{letter-spacing:0;vertical-align:.18em}
 .good .out p{text-wrap:pretty}
 .good .out a{color:var(--text)}
@@ -268,7 +267,6 @@ html:not(.js) .mine{display:none!important}
 h2 .c1{grid-column:2}
 .src{margin-top:10px;font-size:14px;color:var(--muted)}
 .src a{color:inherit}
-/* A site's window, its form, and the product over it. */
 .win{position:relative;border:1px solid var(--line2);border-radius:12px;background:#fff;color:#1d2b2a;font:400 14px/1.4 Arial,Helvetica,sans-serif;overflow:hidden}
 .url{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:var(--raised);border-bottom:1px solid var(--line)}
 .url i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
@@ -278,7 +276,7 @@ h2 .c1{grid-column:2}
 .site>p{margin:4px 0 16px;color:#4b5a59}
 .fld{grid-column:span 2;min-width:0}
 .fld b{display:block;margin-bottom:4px;font-size:13px;font-weight:400;color:#243433}
-.inp{position:relative;display:flex;align-items:center;height:34px;padding:0 9px;border:1px solid #9fb0ae;border-radius:3px;background:#fff;color:#111}
+.inp{position:relative;display:flex;align-items:center;height:34px;padding:0 10px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1px #9fb0ae;color:#111} 
 .js .fld[data-v]:not(.on) .inp{cursor:pointer}
 .js .fld[data-v]:not(.on) .inp:hover .pill{border-color:#1a1b8f}
 .inp .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -286,7 +284,6 @@ h2 .c1{grid-column:2}
 .on .ph,html:not(.js) .ph{display:none}
 .js .fld:not(.on) .v{opacity:0}
 .inp .pill{position:absolute;right:7px;top:50%;transform:translateY(-50%);max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 7px;border:1px solid rgba(26,27,143,.2);border-radius:6px;background:#f4efe3;color:#0d0d0d;font:600 13px/1.35 system-ui,sans-serif;cursor:pointer;transition:border-color 140ms}
-/* As in the product, a suggestion that comes from the AI has a dashed outline; a screen reader hears it said. */
 .inp .ai,.sug.ai,.fr .ai-fr,.en .ai-en{border-style:dashed;border-color:#1a1b8f;color:#1a1b8f}
 .inp .ai::after,.sug.ai::after,.fr .ai-fr::after{content:"" / ", trouvé par l’IA"}
 .en .ai::after,.en .ai-en::after{content:"" / ", found by the AI"}
@@ -301,11 +298,19 @@ h2 .c1{grid-column:2}
 [hidden]{display:none!important}
 .under{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted)}
 .intro{margin-top:24px;max-width:38em;font-size:19px;line-height:1.5;text-wrap:pretty}
-/* Several people on one form: a ticket each, and on its title the product's own pill, list and name tag. */
+.cast{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px clamp(32px,4.5vw,64px)}
+.riders{display:grid;grid-template-columns:repeat(3,clamp(96px,10.6vw,132px));gap:22px}
+.rider{position:relative;display:block;color:var(--text);font-size:16px;font-weight:675;line-height:1.3;text-align:center}
+.rider .face{margin-bottom:10px}
+.rider .face svg{animation:come 420ms ease-out}
+.rider .face::after{content:"";position:absolute;top:0;right:0;width:27%;height:27%;border:3px solid var(--bg);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15.5l4.200 4.200L21.500 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,var(--b1);transform:scale(0);transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+.rider.in .face::after{transform:none}
+.rider.none{color:var(--muted)}
+.rider.none .face{--t:var(--g2);--k:var(--g1);background:none}
+.rider.none .face::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--line2);border-radius:50%}
 .trip{margin-top:40px;color:#22313f}
 .trip .site{padding:26px 28px 26px;background:#dfe7ec}
 .site .route{display:flex;align-items:center;gap:18px;font-size:27px;color:#22313f}
-/* The line, its two stations, and a train that leaves when the visitor books. */
 .route i{position:relative;flex:1;height:2px;background:currentColor}
 .route i::before,.route i::after{content:"";position:absolute;top:-5px;width:12px;height:12px;border:2px solid currentColor;border-radius:50%;background:#dfe7ec}
 .route i::before{left:-6px}.route i::after{right:-6px}
@@ -347,26 +352,48 @@ button.pick:hover{background:rgba(26,27,143,.08)}
 @keyframes come{from{opacity:0;transform:translate(8px,-50%)}}
 .new .pill{animation:come 260ms cubic-bezier(.22,.8,.24,1) backwards}
 .new .fld:nth-child(2) .pill{animation-delay:70ms}.new .fld:nth-child(3) .pill{animation-delay:140ms}
-/* Two other cases: you, in another capacity. The caption beside its picture. */
 .roles{margin-top:64px}
-.roles>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:28px}
+.trip .site{padding-top:14px}
+.trip .site .route{--w:360px;--h:46px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0;font-size:15px;line-height:1.3;color:#3f5160}
+.trip .route h3{grid-area:1/2;place-self:start center;font-size:22px;line-height:1.2;color:#22313f}
+.trip .route img{display:block;grid-area:1/1;width:auto;height:80px}
+.trip .route img.end{grid-area:1/3}
+.trip .route i{grid-column:1/-1;color:#22313f}
+.trip .route .train{left:calc(50% - var(--w)/2);bottom:0;width:var(--w);height:var(--h)}
+.trip.gone .route .train{left:calc(100% - var(--w) - 14px)}
+.trip .route p{grid-row:3;padding-top:8px}
+.trip .route b{font-size:24px;color:#22313f}
+.trip .route .from{grid-column:1}.trip .route .end{grid-column:3;text-align:right}
+.trip .route .when{grid-column:2;align-self:end;padding-bottom:3px;text-align:center}
+.code{flex:none;width:44px;height:18px;margin-left:auto;fill:#22313f}
+@media (min-width:861px) and (max-width:1100px){.code{display:none}} 
+.who .free{background:rgba(26,27,143,.06);font-weight:600}.who .free:hover{background:rgba(26,27,143,.12)}
+@media (prefers-reduced-motion:no-preference){.who .free{animation:call 2.4s ease-out 1s 3}.who .free:is(:hover,:focus-visible){animation:none}}
+@keyframes call{0%{box-shadow:0 0 0 0 rgba(26,27,143,.3)}45%,100%{box-shadow:0 0 0 7px rgba(26,27,143,0)}}
+.roles>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:28px}
 .roles .under{grid-column:2;margin-top:10px}
+.hat{position:relative;align-self:start;display:block;width:156px;margin:28px 0 0}
+.hat .orga{position:absolute;right:-30px;bottom:-8px;width:50%;border:5px solid var(--bg);transition:transform 260ms cubic-bezier(.2,.8,.2,1)}
+.hat svg{animation:come 420ms ease-out}
+.hat.alone .orga{transform:scale(0)}
 .hall .two{flex:1}
 .hall{display:flex;flex-direction:column}
 .kept,.roles .again{visibility:hidden}
 .wrap:has(#trip .on)>.under .kept,.roles>div:has(.on) .kept,.roles>div:has(.on) .again{visibility:visible}
 .roles>div>h3{font-size:22px;font-weight:675;letter-spacing:-.02em;line-height:1.3;color:var(--text)}
-.roles .win{grid-area:1/2/3/3}
+.roles .win{grid-area:1/2/4/3}
 .roles .site{padding:20px 24px 26px}
 .hall .site h3{color:#7a3b12}
 .answers .wide{grid-column:1/-1}
-/* Free and Pro, where the number of profiles makes the difference. */
 .offers{display:grid;grid-template-columns:1fr 1fr;margin-top:56px;border:1px solid var(--line2);border-radius:12px}
 .offers>div{display:flex;flex-direction:column;padding:24px 28px 28px}.offers>div+div{border-left:1px solid var(--line2)}
+.band{display:flex;align-items:center;height:112px;margin-bottom:22px;padding:0 20px;border-radius:10px;background:var(--raised)}
+.band>*{flex:0 1 58px;min-width:0}
+.band .face{margin-right:-9px;box-shadow:0 0 0 2px var(--raised)}
+.band>:last-child{margin-right:0}
+.band .orga{flex-basis:54px;margin-left:8px}.band .face+.orga{margin-left:29px}
 .offers h3{font-size:22px;font-weight:675;letter-spacing:-.02em;line-height:1.3;color:var(--text)}
 .offers p{text-wrap:pretty}.offers .acts{margin-top:auto;padding-top:18px}
-/* The extension's window hangs from its button in the toolbar. In it, as in the product, the profile in use stands first, larger;
-   people in bronze, companies and associations in slate. */
 .url b{display:grid;place-items:center;width:30px;height:27px;margin:0 -4px 0 auto;border-radius:7px;background:rgba(128,128,128,.28)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:start}
 .two .site{grid-area:1/1}
@@ -377,16 +404,15 @@ button.pick:hover{background:rgba(26,27,143,.08)}
 .card>span{color:#292929;white-space:nowrap}
 .card[aria-pressed=true]{order:0;margin-bottom:16px;padding:14px 11px 15px;background:none}
 .card[aria-pressed=true] b{margin-bottom:3px;font-size:19px;letter-spacing:-.025em;line-height:23.750px}
-.en .card b{white-space:nowrap}.en .card[aria-pressed=true] b{font-size:16.500px} /* longer names, same height */
+.en .card b{white-space:nowrap}.en .card[aria-pressed=true] b{font-size:16.500px} 
 .hall .site h3{margin-bottom:12px}
 .hall .answers{gap:10px}
-/* Daily Flow beside the general assistants: a plain table, our column on paper. On a phone, a block for each question. */
 .versus table{width:100%;margin-top:48px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:18px;line-height:1.42}
 .versus th,.versus td{padding:22px 24px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;text-wrap:pretty}
 .versus thead td,.versus thead th{padding-top:20px;padding-bottom:18px;border-top:0;color:var(--text);font-size:22px;font-weight:675;letter-spacing:-.02em}
 .versus tbody th{padding-left:0;color:var(--text);font-weight:600}
 .versus .us{border-left:1px solid var(--line2);border-right:1px solid var(--line2);background:var(--surface);color:var(--text)}
-.versus tbody .us{font-weight:600}
+.versus tbody .us b{font-weight:650}
 .versus thead .us{border-top:1px solid var(--line2);border-radius:18px 18px 0 0}
 .versus tr:last-child td.us{border-bottom:1px solid var(--line2);border-radius:0 0 18px 18px}
 .versus thead td{width:28%}.versus .n{display:none}
@@ -401,7 +427,6 @@ button.pick:hover{background:rgba(26,27,143,.08)}
   .versus tbody td.us,.versus tr:last-child td.us{border:1px solid var(--line2);border-radius:14px}
   .versus .n{display:block;color:var(--muted);font-size:14px;font-weight:600}
 }
-/* Our answers: the question on the left, the answer beside it, a line between each. */
 .ours{margin-top:44px}
 .ours>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:14px 56px;padding:34px 0 40px;border-top:1px solid var(--line)}
 .ours>div:last-child{border-bottom:1px solid var(--line)}
@@ -420,28 +445,40 @@ button.pick:hover{background:rgba(26,27,143,.08)}
 .need dt{font-weight:600;color:var(--text)}
 .need dd{max-width:16em}
 .need .web{max-width:12em}
-/* Our question, their answer: a fourth bar, in ink like their machine above. Its blanks keep the three colours: who, what, from where to where.
-   Ink on paper or paper on ink, its indigo and its pale wells are those of the other theme. */
 .aim{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;margin-top:28px;font-size:19px;line-height:1.5;text-wrap:pretty}
 .aim p:first-child{max-width:20em;font-size:clamp(24px,2.55vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.028em;color:var(--text);text-wrap:balance}
 .aim p+p{padding-top:.25em}
 .wish{margin:64px 0 12px;font-size:22px;line-height:1.3;font-weight:675;letter-spacing:-.02em;color:var(--text);text-wrap:balance}
-.reply{--in:#0d0d0d;--ink:#f5f5f3;--b1:#5c5fe2;--b2:#ff5a5f;--b3:#ffb01f;--w1:#2b2b58;--w2:#4b2c2f;--w3:#463a1c;--hint:#d7d7d7;--rim:rgba(245,245,243,.3);padding:42px 48px 44px;border-radius:44px;background:var(--in);color:var(--ink)}
-@media (prefers-color-scheme:dark){.reply{--in:#f5f5f3;--ink:#0d0d0d;--b1:#1a1b8f;--w1:#d8d7e5;--w2:#f8d6d5;--w3:#f8e4bf;--hint:#454545;--rim:rgba(13,13,13,.26)}}
+.reply{--in:#0d0d0d;--ink:#f5f5f3;--b1:#5c5fe2;--b2:#ff5a5f;--b3:#ffb01f;--hint:#bdbdba;--rule:#8b8b88;--field:rgba(245,245,243,.1);padding:42px 48px 44px;border-radius:28px;background:var(--in);color:var(--ink)}
+@media (prefers-color-scheme:dark){.reply{--in:#f5f5f3;--ink:#0d0d0d;--b1:#1a1b8f;--hint:#5c5c59;--rule:#7c7c78;--field:rgba(13,13,13,.06)}}
 .letter{font-size:clamp(25px,3.35vw,44px);line-height:1.52;font-weight:600;letter-spacing:-.032em}
-.blank{display:inline-block;max-width:calc(100% - .4em);min-width:1.6em;padding:.05em .52em .1em;border:1px solid var(--rim);border-radius:.68em;background:linear-gradient(var(--c),var(--c)) 0 0/0 100% no-repeat border-box,var(--well);color:var(--hint);line-height:1.2;white-space:normal;overflow-wrap:anywhere;cursor:text;box-shadow:inset 0 .06em .14em rgba(0,0,0,.4)}
-.blank:empty::before{content:attr(data-ask);font-weight:500}.blank[data-show]:empty::before{content:attr(data-show)}
 .letter{transition:opacity 200ms}.letter.turn{opacity:0}
-.blank.on{border-color:transparent;background-size:100% 100%,auto;color:var(--on);animation:pour 620ms cubic-bezier(.22,.8,.24,1) backwards;animation-delay:var(--wait,0ms)}
-@keyframes pour{from{background-size:0 100%,auto}}
-.eg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:26px;font-size:16px;line-height:1.35}
-.eg span{margin-right:4px}
-.eg button{padding:.32em .7em;border:1px solid rgba(26,27,143,.2);border-radius:7px;background:#f4efe3;color:#0d0d0d;font:600 16px/1.3 system-ui,sans-serif;cursor:pointer;transition:border-color 140ms}
-.eg button:hover{border-color:#1a1b8f}.eg button.shown{box-shadow:0 0 0 3px var(--b1)}
+.blank{position:relative;display:inline-block;max-width:calc(100% - .4em);min-width:1.6em;margin-left:-.06em;padding:0 .07em .12em .12em;border-radius:.14em .14em 0 0;background:var(--field);line-height:1.2;white-space:normal;overflow-wrap:anywhere;cursor:text}
+.blank:focus-visible{outline-offset:2px;border-radius:.14em}
+.blank:hover{background:rgba(128,128,126,.32)}
+.blank:empty::before{content:attr(data-ask);margin-left:-.07em;padding-left:.07em;color:var(--hint);font-weight:500}.blank[data-show]:empty::before{content:attr(data-show)}
+.blank::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(3px,.09em);border-radius:9px;background:linear-gradient(var(--c),var(--c)) 0 0/0 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 0 100%/100% 2px no-repeat}
+.blank.on:not(:focus,:hover){background:none}
+.blank.on::after{background-size:100% 100%,0 0;transition:background-size 520ms cubic-bezier(.22,.8,.24,1) var(--wait,0ms)}
+.letter:not(:focus-within) .next:empty::before{background:linear-gradient(var(--ink),var(--ink)) 0 55%/max(2px,.05em) 1em no-repeat}
+.seen .letter:not(:focus-within) .next:empty::before{animation:wink 1.06s steps(1) infinite}
+@keyframes wink{50%{background-size:0 0}}
+.noted{position:relative;display:inline-block;width:0;padding-bottom:.12em;line-height:1.2}.noted::before{content:"\200b"} 
+.noted svg{position:absolute;right:-.06em;bottom:calc(max(3px,.09em)/2 - var(--d)/2);--d:max(13px,.42em);width:var(--d);height:var(--d);border-radius:50%;background:var(--c);fill:none;stroke:var(--on);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:scale(0)}
+.letter:not(.try) .blank.on:not(:focus)+.noted svg{transform:none;transition:transform 260ms cubic-bezier(.2,.8,.2,1) calc(var(--wait,0ms) + 300ms)}
+.eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:14px 16px;margin-top:30px;font-size:16px;line-height:1.35}
+.eg span{grid-column:1/-1}
+.eg button{padding:0;border:0;border-radius:12px;background:none;color:inherit;font:600 16px/1.3 "IBM Plex Sans",sans-serif;text-align:left;cursor:pointer}
+.eg svg{display:block;width:100%;height:auto;aspect-ratio:240/132;border-radius:12px;transition:box-shadow 160ms}
+.eg b{display:block;padding:9px 2px 2px;font-weight:600}
+.eg button:hover svg{box-shadow:0 0 0 2px var(--ink)}.eg button.shown svg,.eg button.picked svg{box-shadow:0 0 0 2px var(--in),0 0 0 5px var(--b1)}
 html:not(.js) .eg{display:none}
 .post{display:flex;align-items:center;gap:14px 24px;margin-top:34px;font-size:16px;line-height:1.45}
 .post .btn{flex:none;padding:14px 26px;background:var(--ink);border-color:var(--ink);color:var(--in);font-size:17px}
 .post .btn:hover{opacity:.88}
+.post .btn{position:relative}
+.post .btn::after{content:"";position:absolute;top:-11px;right:-11px;width:28px;height:28px;border:3px solid var(--in);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15.5l4.200 4.200L21.500 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat,#5c5fe2;transform:scale(0)}
+.letter:not(:focus-within)~.post .ready::after{transform:none;transition:transform 260ms cubic-bezier(.2,.8,.2,1) 700ms}
 .post span{max-width:40em;text-wrap:pretty}
 .yours{padding-bottom:104px}
 footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color:var(--muted)}
@@ -452,49 +489,59 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 @media (max-width:1180px){
   .cells{gap:24px}
 }
-@media (max-width:1015px) and (min-width:901px){.stage .in{height:calc(var(--u)*428 + 84px)}} /* the line and the button, one under the other */
+@media (max-width:1015px) and (min-width:901px){.stage .in{height:calc(var(--u)*428 + 84px)}} 
 @media (max-width:1100px){
   .tickets .ph{display:none}
 }
 @media (max-width:980px){
-  .pick .less{display:none} /* a shorter list, which stays above the product's button */
+  .pick .less{display:none} 
+}
+@media (max-width:1015px){ 
+  .hero .wrap,.offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}
+  .home{gap:18px}.kin,.desk{gap:10px}
+  .leaf>b{margin-left:-6px;margin-right:-6px;font-size:12px}
+  .sheet{gap:4px;border-radius:5px}.sheet>i{height:4px}
 }
 @media (max-width:860px){
-  .tickets{grid-template-columns:minmax(0,1fr);gap:14px} /* a passenger's three questions on one line */
+  .cast{grid-template-columns:minmax(0,1fr)}
+  .tri{width:100%;max-width:560px}
+  .riders{grid-template-columns:repeat(3,112px)}
+  .hat{width:120px;margin:20px 0 26px}.hat .orga{right:-24px}
+  .tickets{grid-template-columns:minmax(0,1fr);gap:14px} 
   .tickets .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
   .roles>div{display:block}
   .roles .under{margin-top:12px}
   .roles .win{margin-top:16px}
-  .trip .site{padding-bottom:124px} /* the list opens lower than its ticket */
+  .trip .site{padding-bottom:124px} 
+  .trip .site .route{--w:242px;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)} 
+  .trip .route img{width:100%;object-fit:cover;object-position:0 100%;-webkit-mask-image:linear-gradient(90deg,#000 58%,transparent 97%);mask-image:linear-gradient(90deg,#000 58%,transparent 97%)} 
+  .trip .route img.end{object-position:100% 100%;-webkit-mask-image:linear-gradient(270deg,#000 58%,transparent 97%);mask-image:linear-gradient(270deg,#000 58%,transparent 97%)}
+  .trip .route b{display:block;font-size:20px;line-height:1.15}
 }
 @media (max-width:900px){
   .see{overflow-x:clip}
   .three{display:block}
   h2.three .c1::after,h2.three .c2::after{content:" "}
   .stage{margin-top:24px}
-  .stage .in{--u:calc(min(100cqw + 32px,600px)/430);height:auto}
+  .stage .in{--u:calc(min(100cqw,560px)/430);height:auto}
   .stage .in>*,.en .doc{position:static;top:auto}
-  .doc,.en .doc{position:relative;width:calc(var(--u)*430);margin:0 -32px 0 auto;transform:none}
+  .doc,.en .doc{position:relative;width:calc(var(--u)*430)}
   .fr .doc{margin-bottom:calc(var(--u)*-32)}
-  .flow{display:none}
-  .page{margin-top:26px;border-bottom:0;border-radius:12px 12px 0 0}
+  .flow,.pass .to{display:none}
+  .page{margin-top:22px;border-bottom:0;border-radius:12px 12px 0 0}
   .page h3{padding:16px 16px 2px;font-size:19px}
   .rows{position:relative!important;margin-top:-1px;padding:0 16px 18px;border:1px solid var(--line2);border-top:0;border-radius:0 0 12px 12px;background:#fff}
-  .ask1,.ask1:nth-child(n){position:relative;inset:auto;height:auto;padding-top:14px}
-  .q{width:max-content;max-width:calc(100% + 33px);margin-left:-49px;padding:0 26px 0 49px;border-radius:0 99px 99px 0;background:var(--c);font-size:17px;line-height:50px}
-  .wait .q{background:none}
-  .see .bar{position:relative;width:auto;height:54px;margin-top:7px;box-shadow:inset 0 3px 6px rgba(13,13,13,.17)}
-  .see .bar{--r:99px}
-  .see .bar::before{inset:3px 0}
+  .ask1,.ask1:nth-child(n){position:relative;inset:auto;height:auto;padding-top:18px}
+  .q{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.3}
+  .q::before{content:"";flex:none;width:22px;height:5px;border-radius:3px;background:var(--c)}
+  .see .bar{position:relative;width:auto;height:46px;margin-top:8px}
   .sitego{position:static;display:block;width:max-content;margin-top:22px}
-  .see .fill{left:0;padding:0 20px;font-size:17px}
-  .date{position:relative;grid-template-columns:30fr 33fr 37fr;gap:3px;width:auto;height:54px;margin-top:7px}
+  .see .fill{font-size:16px}
+  .date{position:relative;grid-template-columns:30fr 34fr 36fr;gap:6px;width:auto;height:46px;margin-top:8px}
   .see .date .bar{height:100%;margin:0}
-  .see .date .bar:first-child{--r:99px 0 0 99px}.see .date .bar:nth-child(2){--r:0}.see .date .bar:last-child{--r:0 99px 99px 0}
-  .see .date .bar .fill{left:0;padding:0 14px 0 0}
-  .date .bar::after{right:min(13px,3.3vw);width:7px;height:7px}.see .date .bar:last-child::after{right:min(18px,4.6vw)}
-  .see .date .sug{right:min(27px,7vw);font-size:min(16px,4.4vw)}.see .date .bar:last-child .sug{right:min(33px,8.5vw)}
-  .see .sug{right:12px;font-size:16px}
+  .date .bar::after{right:min(13px,3.3vw);width:7px;height:7px}
+  .see .date .sug{right:min(27px,7vw);font-size:min(16px,4.2vw)}
+  .see .sug{right:7px;font-size:16px}
   .finish{position:static;margin-top:20px}.finish .all,.finish .toast{font-size:min(13px,3.45vw)}
   .see .say{font-size:16px}
   .what,.trio{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
@@ -514,6 +561,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 @media (max-width:700px){
   .hero .wrap{display:block}
   .hero .title{margin-bottom:18px}
+  .home{margin-top:36px}
   .does{margin-top:12px}
   .offer{display:block;margin-top:28px;font-size:15px}.offer>ul{margin-top:8px}
 }
@@ -524,30 +572,34 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .top .wrap{gap:14px;height:56px}
   .top nav{display:none}
   .hero{padding-top:16px}
-  .title{font-size:14.6vw;white-space:normal}.en .title{font-size:13vw} /* too small on one line: it breaks after « saisissez- », after "Retyping?" */
+  .title{font-size:14.6vw;white-space:normal}.en .title{font-size:13vw} 
   .lead{margin-top:16px;font-size:18px;line-height:1.45}
   .acts{margin-top:22px}
   .say{padding-left:14px}
   .site{padding:18px 14px 76px}
   .ph{display:none}
   .good{margin-top:24px}.good li{display:block;padding:16px 0 20px}.good h3,.good .in>b{font-size:min(7vw,34px)}.good .out,.good #found{padding-top:8px}.good #found{min-height:7.5em}
-  .doc,.en .doc{margin-right:-20px}
-  .stage .in{--u:calc((100cqw + 20px)/430)}
-  .q{margin-left:-37px;padding-left:37px;max-width:calc(100% + 21px)}
   .sent{min-height:40px}
   .intro{margin-top:16px;font-size:17px}
+  .tri{gap:10px;font-size:min(14px,3.7vw)}
+  .riders{grid-template-columns:repeat(3,minmax(0,92px));gap:16px}.rider{font-size:15px}
   .trip{margin-top:28px}
   .trip .site{padding:18px 14px 74px}
-  .site .route{gap:14px;font-size:20px}
-  .route svg{left:9px;width:86px;height:13px}
-  .gone .route svg{left:calc(100% - 95px)}
+  .trip .site .route{--w:189px;--h:36px;grid-template-columns:1fr 1fr;font-size:14px}
+  .trip .route h3{grid-area:1/1/2/3;justify-self:start;margin-bottom:8px;font-size:20px}
+  .trip .route img{grid-area:2/1;height:56px;margin-bottom:26px}.trip .route img.end{grid-area:2/2}
+  .trip .route .train{left:14px}
+  .trip .route p{grid-row:4}
+  .trip .route .end{grid-column:2}.trip .route .when{grid-area:5/1/6/3;padding:6px 0 0;text-align:left}
+  .code{display:none}
   .tickets .block{padding:0 14px 16px}
   .tickets h4{margin:0 -14px 12px;padding:0 14px}
   .tickets .answers{grid-template-columns:1fr 1fr;gap:10px 12px}
-  .foot{display:block;margin-top:72px} /* the open list stops above the site's button */
+  .foot{display:block;margin-top:72px} 
   .foot .sent{margin-top:10px;min-height:40px}
-  .tag{display:none} /* as in the product: under 170 px a field shows the value alone, and the title's pill says whose it is */
+  .tag{display:none} 
   .roles{margin-top:52px}
+  .band{height:96px;padding:0 16px}.band .face:nth-child(2):has(~.orga),.band .face:nth-child(4):has(~.orga){display:none} 
   .roles>div>h3{font-size:19px}
   .offers{grid-template-columns:minmax(0,1fr);margin-top:44px}.offers>div{padding:20px 20px 22px}.offers>div+div{border-left:0;border-top:1px solid var(--line2)}.offers h3{font-size:19px}
   .roles .site{padding:18px 14px 20px}
@@ -567,7 +619,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .need>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
   .aim{margin-top:16px;font-size:17px}
   .wish{margin:44px 0 10px;font-size:19px}
-  .reply{padding:26px 22px 28px;border-radius:30px}
+  .reply{padding:26px 22px 28px;border-radius:22px}
+  .eg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.eg button{font-size:15px}
   .post{display:block;margin-top:28px}.post span{display:block;margin-top:14px}
   .yours{padding-bottom:64px}
 }
@@ -575,10 +628,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   .cards{grid-template-columns:minmax(0,1fr)}.en .card[aria-pressed=false] b{font-size:14px}
   .inp .v{letter-spacing:-.025em}
   .foot{margin-top:116px}
-  .site .route{gap:12px;font-size:18px}
-  .route svg{width:60px;height:9px}
-  .gone .route svg{left:calc(100% - 69px)}
-  .q{font-size:16px}
   .url i{display:none}
   .url>span{margin-left:0}
 }
@@ -590,13 +639,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 </head>
 <body>
 <span id="en"></span>
-<svg hidden aria-hidden="true"><symbol id="bars" viewBox="0 0 94.7 81"><rect y="4.4" width="94.7" height="20.4" rx="10.2" fill="#5C5FE2"/><rect y="32.5" width="66" height="20.4" rx="10.2" fill="#FF5A5F"/><rect y="60.6" width="31.2" height="20.4" rx="10.2" fill="#FFB01F"/></symbol></svg>
+<svg hidden aria-hidden="true"><symbol id="f-camille" viewBox="0 0 40 40" style="--h:#5d3a1e;--k:#f3c9a0;--t:#5b5fc7"><path class="f-h" d="M10.8 17.500C10.8 11 14.5 7 20 7s9.2 4 9.2 10.500V29c0 1.7-1.2 3-3 3H13.800c-1.8 0-3-1.3-3-3z"/><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><path class="f-h" d="M12.8 18.500C12 11.5 15.2 8.5 20 8.500s8 3 7.2 10c-3.3-.7-6.2-2.6-8-5.7-1.2 2.7-3.3 4.9-6.4 5.700z"/><path d="M15.300 30.400q4.700 7.600 9.400 0" fill="none" stroke="#f2b632" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="34.9" r="1.1" fill="#f2b632"/></symbol><symbol id="f-ami" viewBox="0 0 40 40" style="--h:#2f241c;--k:#c98d5e;--t:#e5675f"><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><circle class="f-k" cx="13" cy="18.5" r="1.9"/><circle class="f-k" cx="27" cy="18.5" r="1.9"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><path class="f-h" d="M12.7 17.500c-1.5-6.8 2-10.7 7.7-10.7 5.2 0 8.1 3.9 6.9 10.7-1-1.2-1.6-2.6-1.8-4.2-3.5.7-7.3.3-10-1-.6 1.9-1.5 3.7-2.8 5.200z"/><path d="M16.500 29.400L20 33.900l-3.300 3.100-3.300-6.200z" fill="#c94b45"/><path d="M23.500 29.400L20 33.900l3.300 3.100 3.300-6.200z" fill="#c94b45"/></symbol><symbol id="f-lou" viewBox="0 0 40 40" style="--h:#3a2517;--k:#dca676;--t:#5b5fc7"><circle class="f-h" cx="10.300" cy="22.500" r="3.700"/><circle class="f-h" cx="29.700" cy="22.500" r="3.700"/><circle class="f-h" cx="20" cy="21.300" r="8.100"/><path class="f-t" d="M9 43c0-6.300 3.800-9.300 11-9.300s11 3 11 9.300z"/><path class="f-k" d="M17.500 29h5v5c0 1.500-1.100 2.500-2.500 2.500s-2.500-1-2.500-2.500z"/><path class="f-a" d="M14.200 34.400l2.400-.6v3.600h6.800v-3.600l2.400.6V43H14.200z"/><circle class="f-k" cx="20" cy="23.600" r="7.400"/><path class="f-h" d="M12.200 22.900c-.5-6.200 3.100-9.600 7.800-9.600s8.300 3.400 7.800 9.600c-1.300-.6-2.300-1.500-2.800-2.800-3 1.300-7 1.300-10 0-.5 1.300-1.500 2.200-2.800 2.800z"/><circle class="f-a" cx="12.700" cy="20.700" r="1.300"/><circle class="f-a" cx="27.300" cy="20.700" r="1.300"/><g transform="translate(25.3 14.6) rotate(28) scale(0.85)"><path d="M0 0L-4-2.300q-.8 2.300 0 4.600zM0 0l4-2.300q.8 2.300 0 4.600z" fill="#e5675f"/><circle cx="0" cy="0" r="1.1" fill="#b94a44"/></g></symbol><symbol id="f-odette" viewBox="0 0 40 40" style="--h:#c9c5c0;--k:#f0cba8;--t:#8a6bb0"><circle class="f-h" cx="20" cy="13.5" r="8.6"/><circle class="f-h" cx="12.2" cy="18.8" r="3.5"/><circle class="f-h" cx="27.8" cy="18.8" r="3.5"/><circle class="f-h" cx="12.5" cy="13.3" r="3.7"/><circle class="f-h" cx="27.5" cy="13.3" r="3.7"/><circle class="f-h" cx="16.3" cy="8.7" r="3.9"/><circle class="f-h" cx="23.7" cy="8.7" r="3.9"/><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><path class="f-h" d="M12.9 16C13 11.5 16 9.5 20 9.500s7 2 7.1 6.500c-2.2.2-3.9-.6-4.9-2.2-2 1.9-6 2.7-9.3 2.200z"/><g class="f-g"><circle cx="16.7" cy="18" r="2.5"/><circle cx="23.3" cy="18" r="2.5"/><path d="M19.2 17.700h1.600M14.2 17.500l-1.3-.5M25.8 17.500l1.3-.5"/></g><circle cx="15.2" cy="31.2" r="0.95" fill="#fff"/><circle cx="16.4" cy="33" r="0.95" fill="#fff"/><circle cx="18.1" cy="34.2" r="0.95" fill="#fff"/><circle cx="20" cy="34.6" r="0.95" fill="#fff"/><circle cx="21.9" cy="34.2" r="0.95" fill="#fff"/><circle cx="23.6" cy="33" r="0.95" fill="#fff"/><circle cx="24.8" cy="31.2" r="0.95" fill="#fff"/></symbol><symbol id="f-papi" viewBox="0 0 40 40" style="--h:#bdb8b2;--k:#e2ab80;--t:#3f6f73"><circle class="f-h" cx="13.2" cy="15.8" r="2.9"/><circle class="f-h" cx="26.8" cy="15.8" r="2.9"/><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><circle class="f-k" cx="13" cy="18.5" r="1.9"/><circle class="f-k" cx="27" cy="18.5" r="1.9"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><path class="f-h" d="M20 21.300c1.6-.9 4.2-.5 4.9 1.7-1.6.9-3.7.8-4.9-.2-1.2 1-3.3 1.1-4.9.2.7-2.2 3.3-2.6 4.9-1.700z"/><g class="f-g"><circle cx="16.7" cy="18" r="2.5"/><circle cx="23.3" cy="18" r="2.5"/><path d="M19.2 17.700h1.600M14.2 17.500l-1.3-.5M25.8 17.500l1.3-.5"/></g><path d="M16.500 29.400L20 33.900l-3.300 3.100-3.300-6.200z" fill="#fdf6ea"/><path d="M23.500 29.400L20 33.900l3.300 3.100 3.300-6.200z" fill="#fdf6ea"/><g transform="translate(20 34.3) rotate(0) scale(1)"><path d="M0 0L-4-2.300q-.8 2.300 0 4.600zM0 0l4-2.300q.8 2.300 0 4.600z" fill="#e5675f"/><circle cx="0" cy="0" r="1.1" fill="#b94a44"/></g></symbol><symbol id="f-amie" viewBox="0 0 40 40" style="--h:#3a2517;--k:#8f5b38;--t:#e9a52e"><circle class="f-h" cx="20" cy="14.5" r="9"/><circle class="f-h" cx="11.5" cy="19" r="4"/><circle class="f-h" cx="28.5" cy="19" r="4"/><circle class="f-h" cx="12" cy="12.5" r="4.2"/><circle class="f-h" cx="28" cy="12.5" r="4.2"/><circle class="f-h" cx="16" cy="7.8" r="4.2"/><circle class="f-h" cx="24" cy="7.8" r="4.2"/><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><circle class="f-h" cx="15.3" cy="11.3" r="2.9"/><circle class="f-h" cx="20" cy="10.2" r="3"/><circle class="f-h" cx="24.7" cy="11.3" r="2.9"/><path d="M11.800 12.900Q20 4.700 28.200 12.900" fill="none" stroke="#e5675f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.500 20.900a1.400 1.400 0 1 0 .1 0M27.500 20.900a1.400 1.400 0 1 0 .1 0" fill="none" stroke="#f2b632" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="f-vide" viewBox="0 0 40 40" style=""><path class="f-t" d="M4.500 43c0-8.500 6-13 15.500-13s15.500 4.500 15.500 13z"/><path class="f-k" d="M16.800 22h6.400v8.200c0 1.900-1.400 3.200-3.200 3.200s-3.200-1.300-3.200-3.200z"/><ellipse class="f-k" cx="20" cy="17.500" rx="7" ry="8"/></symbol><symbol id="f-atelier" viewBox="0 0 40 40"><path class="f-o" d="M10 19h20v12.500H10z"/><path d="M10.5 9h19l2.5 8a3 3 0 0 1-6 .6 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6-.6z"/><path d="M21 23h5v8.500h-5zM13 23h5v4.500h-5z"/></symbol><symbol id="f-choeur" viewBox="0 0 40 40"><path d="M15.5 11l14-3v4l-14 3z"/><path d="M15.5 11H18v16.500h-2.500zM27 8.500h2.500V25H27z"/><ellipse class="f-o" cx="14" cy="28" rx="4.2" ry="3.3"/><ellipse class="f-o" cx="25.5" cy="25.5" rx="4.2" ry="3.3"/></symbol><symbol id="f-identite" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path class="f-o" d="M3 22c0-6 4-8.5 9-8.500s9 2.5 9 8.500z"/></symbol><symbol id="f-permis" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.5 5.500h13l2.5 6 1 1.500v5.500H2V13l1-1.500zM7.2 8l-1.4 3.500h12.400L16.8 8z"/><path class="f-o" d="M3.5 18.500H8V21H3.500zM16 18.500h4.500V21H16z"/></symbol><symbol id="f-facture" viewBox="0 0 24 24"><path class="f-o" d="M12 2c4 5 7 8.3 7 12.500a7 7 0 0 1-14 0C5 10.3 8 7 12 2z"/><path d="M12 2c4 5 7 8.3 7 12.500a7 7 0 0 1-7 7z"/></symbol><symbol id="f-rib" viewBox="0 0 24 24"><path d="M12 2l10 5.500V9H2V7.500zM2 19.500h20V22H2z"/><path class="f-o" d="M4 10.500h3v7.500H4zM10.5 10.500h3v7.500h-3zM17 10.500h3v7.500h-3z"/></symbol><symbol id="f-train" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 1.500h8a4 4 0 0 1 4 4V15a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V5.500a4 4 0 0 1 4-4zM6.500 6v5h4.700V6zM12.800 6v5h4.700V6zM6.700 15a1.400 1.400 0 1 0 2.800 0 1.400 1.400 0 1 0-2.800 0zM14.500 15a1.400 1.400 0 1 0 2.800 0 1.400 1.400 0 1 0-2.800 0z"/><path class="f-o" d="M5.900 19.500h2.800l-2.200 3.200H3.500zM18.100 19.500h-2.800l2.200 3.200h3z"/></symbol><symbol id="f-passeport" viewBox="0 0 24 24"><circle class="f-o" cx="12" cy="12" r="10"/><path fill-rule="evenodd" d="M12 2c3.3 2.5 5 6 5 10s-1.7 7.5-5 10c-3.3-2.5-5-6-5-10s1.7-7.5 5-10zm0 2.700C10 6.7 9 9.2 9 12s1 5.3 3 7.300c2-2 3-4.5 3-7.300s-1-5.3-3-7.300z"/><path d="M2.1 11h19.800v2H2.100z"/></symbol><symbol id="t-mairie" viewBox="0 0 240 132"><rect x="0" y="0" width="240" height="132" fill="#d5deea"/><rect x="66" y="14" width="22" height="22" fill="#fbf3e2"/><path d="M62 15l15-12 15 12z" fill="#5d6f8f"/><circle cx="77" cy="24" r="7.5" fill="#fff"/><path d="M76.200 18.500h1.600v5.200l3.600 2.100-.8 1.400-4.400-2.600z" fill="#22263a"/><path d="M14 52l14-17h98l14 17z" fill="#5d6f8f"/><rect x="20" y="51" width="114" height="81" fill="#fbf3e2"/><rect x="12" y="48.5" width="130" height="5.5" rx="1" fill="#e6d9bf"/><rect x="20" y="88" width="114" height="4" fill="#e6d9bf"/><path d="M30 83v-17a6 6 0 0 1 12 0v17z" fill="#8fa6c4"/><path d="M50 83v-17a6 6 0 0 1 12 0v17z" fill="#8fa6c4"/><path d="M92 83v-17a6 6 0 0 1 12 0v17z" fill="#8fa6c4"/><path d="M112 83v-17a6 6 0 0 1 12 0v17z" fill="#8fa6c4"/><path d="M71 83v-17a6 6 0 0 1 12 0v17z" fill="#8fa6c4"/><path d="M30 123v-19a6 6 0 0 1 12 0v19z" fill="#8fa6c4"/><path d="M112 123v-19a6 6 0 0 1 12 0v19z" fill="#8fa6c4"/><path d="M50 123v-19a6 6 0 0 1 12 0v19z" fill="#8fa6c4"/><path d="M92 123v-19a6 6 0 0 1 12 0v19z" fill="#8fa6c4"/><path d="M68 126v-20a9 9 0 0 1 18 0v20z" fill="#1a1b8f"/><rect x="60" y="125" width="34" height="4" fill="#e6d9bf"/><rect x="54" y="128.5" width="46" height="4" fill="#d8c9a9"/><g transform="translate(128 21) scale(2.78)"><path d="M4.500 43c0-8.500 6-13 15.500-13s15.500 4.500 15.500 13z" fill="#3f6f73"/><path d="M16.800 22h6.400v8.200c0 1.900-1.400 3.200-3.200 3.200s-3.200-1.300-3.200-3.200z" fill="#e2ab80"/><ellipse cx="20" cy="17.500" rx="7" ry="8" fill="#e2ab80"/><circle cx="13" cy="18.5" r="1.9" fill="#e2ab80"/><circle cx="27" cy="18.5" r="1.9" fill="#e2ab80"/><path d="M12.700 17.500c-1.500-6.800 2-10.700 7.700-10.700 5.200 0 8.100 3.900 6.900 10.700-1-1.200-1.600-2.600-1.800-4.200-3.500.7-7.300.3-10-1-.6 1.900-1.500 3.700-2.800 5.200z" fill="#4a2f1d"/><path d="M12.900 18c0 6.500 2.900 10 7.100 10s7.100-3.500 7.100-10c-.9 1.900-2 2.900-3.300 3.100-2.300-.9-5.300-.9-7.600 0-1.300-.2-2.400-1.200-3.300-3.100z" fill="#4a2f1d"/><path d="M16.500 29.400L20 33.900l-3.300 3.100-3.300-6.200z" fill="#fdf6ea"/><path d="M23.500 29.400L20 33.900l3.300 3.100 3.300-6.200z" fill="#fdf6ea"/><path d="M20 33.800l1.700 1.700-1 1.700 1.200 6h-3.800l1.200-6-1-1.700z" fill="#1a1b8f"/></g><rect x="124" y="78" width="38" height="50" rx="4" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><rect x="130" y="84" width="16" height="11" rx="1.5" fill="#8fa6c4"/><path d="M130 84.800l8 5.700 8-5.700v2.200l-8 5.700-8-5.700z" fill="#22263a"/><rect x="130" y="108.0" width="26" height="3" rx="1.5" fill="#1a1b8f"/><rect x="130" y="113.5" width="18.2" height="3" rx="1.5" fill="#ff5a5f"/><rect x="130" y="119.0" width="9.36" height="3" rx="1.5" fill="#ffb01f"/></symbol><symbol id="t-magasin" viewBox="0 0 240 132"><rect x="0" y="0" width="240" height="132" fill="#f0dfbe"/><rect x="16" y="22" width="120" height="110" fill="#c8794f"/><rect x="16" y="16" width="120" height="8" rx="1" fill="#a75f3a"/><rect x="26" y="28" width="100" height="14" rx="2" fill="#fbf3e2"/><rect x="52" y="33" width="22" height="4" rx="2" fill="#22263a"/><rect x="78" y="33" width="26" height="4" rx="2" fill="#22263a"/><rect x="26" y="58" width="62" height="58" fill="#bcd3dc"/><rect x="96" y="58" width="30" height="74" fill="#22263a"/><rect x="100" y="63" width="22" height="42" fill="#bcd3dc"/><rect x="26" y="116" width="62" height="16" fill="#8d4c2d"/><rect x="32" y="96" width="20" height="20" rx="1.5" fill="#5b5fc7"/><rect x="56" y="88" width="12" height="28" rx="1.5" fill="#ffb01f"/><circle cx="78" cy="108" r="8" fill="#ff5a5f"/><path d="M14.0 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#ff5a5f"/><path d="M29.5 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#fff"/><path d="M45.0 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#ff5a5f"/><path d="M60.5 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#fff"/><path d="M76.0 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#ff5a5f"/><path d="M91.5 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#fff"/><path d="M107.0 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#ff5a5f"/><path d="M122.5 46h15.500v14a7.750 7 0 0 1-15.500 0z" fill="#fff"/><g transform="translate(128 21) scale(2.78)"><path d="M4.500 43c0-8.500 6-13 15.500-13s15.500 4.500 15.500 13z" fill="#fbf3e2"/><path d="M16.800 22h6.400v8.200c0 1.900-1.400 3.200-3.200 3.200s-3.200-1.300-3.200-3.200z" fill="#f3c9a0"/><ellipse cx="20" cy="17.500" rx="7" ry="8" fill="#f3c9a0"/><path d="M14 31.500l2.600-1v4.500h6.800v-4.500l2.600 1V43H14z" fill="#3f7d5b"/><circle cx="13" cy="18.5" r="1.9" fill="#f3c9a0"/><circle cx="27" cy="18.5" r="1.9" fill="#f3c9a0"/><path d="M12.500 16.500C11.600 10.500 14.800 7 20.300 7c5 0 8 3.200 7.200 9.500-1.300-.8-2.100-2-2.400-3.600-4.200 1.200-7.900.9-10.400-.7-.3 1.800-1 3.200-2.200 4.300z" fill="#c98f3a"/><path d="M17.300 37v3M19.200 37.800v2.200" fill="none" stroke="#f2b632" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="124" y="78" width="38" height="50" rx="4" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><path d="M130 86l8-3.500 8 3.500v9l-8 3.500-8-3.500z" fill="#c99a5b"/><path d="M130 86l8 3.500 8-3.500-2.500-1.100-5.500 2.400-5.500-2.400z" fill="#8d6430"/><rect x="137.2" y="89.5" width="1.6" height="9" fill="#8d6430"/><rect x="130" y="108.0" width="26" height="3" rx="1.5" fill="#1a1b8f"/><rect x="130" y="113.5" width="18.2" height="3" rx="1.5" fill="#ff5a5f"/><rect x="130" y="119.0" width="9.36" height="3" rx="1.5" fill="#ffb01f"/></symbol><symbol id="t-sante" viewBox="0 0 240 132"><rect x="0" y="0" width="240" height="132" fill="#dbe8dd"/><rect x="26" y="40" width="110" height="92" fill="#f3f6f2"/><rect x="20" y="34" width="122" height="8" rx="1.5" fill="#3f7d6c"/><rect x="36" y="52" width="22" height="20" rx="1.5" fill="#a9cbd3"/><rect x="64" y="52" width="22" height="20" rx="1.5" fill="#a9cbd3"/><rect x="92" y="52" width="34" height="20" rx="1.5" fill="#a9cbd3"/><rect x="26" y="80" width="110" height="4" fill="#d9e4dd"/><rect x="36" y="94" width="24" height="38" rx="1.5" fill="#3f7d6c"/><rect x="39" y="98" width="8" height="34" fill="#a9cbd3"/><rect x="49" y="98" width="8" height="34" fill="#a9cbd3"/><rect x="70" y="94" width="24" height="22" rx="1.5" fill="#a9cbd3"/><rect x="102" y="94" width="24" height="22" rx="1.5" fill="#a9cbd3"/><rect x="58" y="8" width="4" height="28" fill="#8fa39b"/><circle cx="60" cy="18" r="13" fill="#fff"/><path d="M60 26c-5.500-4-8-6.700-8-10a4 4 0 0 1 8-1.500 4 4 0 0 1 8 1.500c0 3.300-2.500 6-8 10z" fill="#ff5a5f"/><rect x="13" y="96" width="4" height="36" fill="#7a5a3c"/><circle cx="15" cy="88" r="13" fill="#5f9a72"/><circle cx="9" cy="98" r="8" fill="#5f9a72"/><circle cx="22" cy="98" r="8" fill="#4c8a63"/><g transform="translate(128 21) scale(2.78)"><circle cx="20" cy="6.5" r="4" fill="#251a14"/><path d="M4.500 43c0-8.500 6-13 15.500-13s15.500 4.500 15.500 13z" fill="#fff"/><path d="M16.800 22h6.400v8.200c0 1.900-1.400 3.200-3.200 3.200s-3.200-1.300-3.200-3.200z" fill="#8f5b38"/><ellipse cx="20" cy="17.500" rx="7" ry="8" fill="#8f5b38"/><path d="M16.500 30.300l3.500 4.400 3.500-4.400V43h-7z" fill="#5fa3b5"/><circle cx="13" cy="18.5" r="1.9" fill="#8f5b38"/><circle cx="27" cy="18.5" r="1.9" fill="#8f5b38"/><path d="M12.500 17.500C11.700 11 15 7.500 20 7.500s8.300 3.500 7.500 10c-1.600-1-2.600-2.700-3-4.800-2.900 1-6.100 1-9 0-.4 2.100-1.400 3.800-3 4.800z" fill="#251a14"/><path d="M14.300 30.800c-.4 4-.2 7 .2 12M25.700 30.800c.3 2.600-.1 4.400-1 5.700" fill="none" stroke="#22263a" stroke-width="1.100" stroke-linecap="round"/><circle cx="24.3" cy="37.9" r="1.7" fill="#22263a"/><path d="M17.800 9.200h4.400" fill="none" stroke="#e5675f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="118" y="84" width="46" height="42" rx="4" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><circle cx="128" cy="95" r="4" fill="#5f9a72"/><rect x="136" y="92" width="14" height="2.5" rx="1.2" fill="#8fb7a4"/><rect x="136" y="96.5" width="9" height="2.5" rx="1.2" fill="#8fb7a4"/><rect x="124" y="106.0" width="34" height="3" rx="1.5" fill="#1a1b8f"/><rect x="124" y="111.5" width="23.799999999999997" height="3" rx="1.5" fill="#ff5a5f"/><rect x="124" y="117.0" width="12.24" height="3" rx="1.5" fill="#ffb01f"/></symbol><symbol id="t-personnel" viewBox="0 0 240 132"><rect x="0" y="0" width="240" height="132" fill="#e3dcee"/><rect x="16" y="14" width="122" height="118" rx="2" fill="#c39a6b"/><rect x="21" y="20" width="112" height="32" fill="#e9d7bb"/><rect x="21" y="57" width="112" height="32" fill="#e9d7bb"/><rect x="21" y="94" width="112" height="32" fill="#e9d7bb"/><rect x="24" y="26" width="9" height="26" rx="1" fill="#1a1b8f"/><rect x="26" y="31" width="5" height="7" rx="1" fill="#fff"/><rect x="34" y="26" width="9" height="26" rx="1" fill="#1a1b8f"/><rect x="36" y="31" width="5" height="7" rx="1" fill="#fff"/><rect x="44" y="26" width="9" height="26" rx="1" fill="#ff5a5f"/><rect x="46" y="31" width="5" height="7" rx="1" fill="#fff"/><rect x="54" y="26" width="9" height="26" rx="1" fill="#ffb01f"/><rect x="56" y="31" width="5" height="7" rx="1" fill="#fff"/><rect x="64" y="26" width="9" height="26" rx="1" fill="#5b5fc7"/><rect x="66" y="31" width="5" height="7" rx="1" fill="#fff"/><rect x="74" y="26" width="9" height="26" rx="1" fill="#5b5fc7"/><rect x="76" y="31" width="5" height="7" rx="1" fill="#fff"/><rect x="84" y="26" width="9" height="26" rx="1" fill="#3f6f73"/><rect x="86" y="31" width="5" height="7" rx="1" fill="#fff"/><path d="M108 52h16l-2-12h-12z" fill="#ff5a5f"/><path d="M116 41c-9 0-12-6-11-13 7 0 11 4 11 13zM116 41c0-11 4-16 12-17 1 9-3 16-12 17z" fill="#5f9a72"/><rect x="24" y="63" width="9" height="26" rx="1" fill="#3f6f73"/><rect x="26" y="68" width="5" height="7" rx="1" fill="#fff"/><rect x="34" y="63" width="9" height="26" rx="1" fill="#ffb01f"/><rect x="36" y="68" width="5" height="7" rx="1" fill="#fff"/><rect x="44" y="63" width="9" height="26" rx="1" fill="#ffb01f"/><rect x="46" y="68" width="5" height="7" rx="1" fill="#fff"/><rect x="54" y="63" width="9" height="26" rx="1" fill="#1a1b8f"/><rect x="56" y="68" width="5" height="7" rx="1" fill="#fff"/><rect x="70" y="75" width="42" height="5" rx="1" fill="#8a6bb0"/><rect x="73" y="80" width="36" height="5" rx="1" fill="#fbf3e2"/><rect x="68" y="85" width="46" height="4" rx="1" fill="#ff5a5f"/><rect x="24" y="100" width="9" height="26" rx="1" fill="#8a6bb0"/><rect x="26" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="34" y="100" width="9" height="26" rx="1" fill="#8a6bb0"/><rect x="36" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="44" y="100" width="9" height="26" rx="1" fill="#ff5a5f"/><rect x="46" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="54" y="100" width="9" height="26" rx="1" fill="#ff5a5f"/><rect x="56" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="64" y="100" width="9" height="26" rx="1" fill="#3f6f73"/><rect x="66" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="74" y="100" width="9" height="26" rx="1" fill="#1a1b8f"/><rect x="76" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="84" y="100" width="9" height="26" rx="1" fill="#ffb01f"/><rect x="86" y="105" width="5" height="7" rx="1" fill="#fff"/><rect x="94" y="100" width="9" height="26" rx="1" fill="#ffb01f"/><rect x="96" y="105" width="5" height="7" rx="1" fill="#fff"/><g transform="translate(128 21) scale(2.78)"><circle cx="20" cy="5.6" r="3.8" fill="#a8562c"/><path d="M4.500 43c0-8.500 6-13 15.500-13s15.500 4.500 15.500 13z" fill="#5a4a8a"/><path d="M16.800 22h6.400v8.200c0 1.900-1.400 3.200-3.200 3.200s-3.200-1.300-3.200-3.200z" fill="#f7d3b0"/><ellipse cx="20" cy="17.500" rx="7" ry="8" fill="#f7d3b0"/><path d="M16 30.500l4 5.500 4-5.500V29h-8z" fill="#fbf3e2"/><path d="M16.800 22h6.400v8.200c0 1.900-1.400 3.200-3.200 3.200s-3.200-1.300-3.200-3.200z" fill="#f7d3b0"/><ellipse cx="20" cy="17.500" rx="7" ry="8" fill="#f7d3b0"/><circle cx="13" cy="18.5" r="1.9" fill="#f7d3b0"/><circle cx="27" cy="18.5" r="1.9" fill="#f7d3b0"/><path d="M12.500 18C11.700 11.300 15 7.800 20 7.800s8.300 3.500 7.500 10.200c-3.300-.7-6-2.800-7.500-5.800-1.500 3-4.200 5.100-7.500 5.800z" fill="#a8562c"/><g fill="none" stroke="#3a2f2a" stroke-width=".9" stroke-linecap="round"><circle cx="16.700" cy="18" r="2.500"/><circle cx="23.300" cy="18" r="2.500"/><path d="M19.200 17.700h1.600M14.200 17.500l-1.300-.5M25.800 17.500l1.300-.5"/></g><circle cx="28" cy="35.6" r="1.8" fill="#fdf6ea"/><path d="M28 36.70c-.85-.65-1.250-1.050-1.250-1.600a.63.63 0 0 1 1.250-.2.63.63 0 0 1 1.250.2c0 .55-.4.95-1.250 1.600z" fill="#e5675f"/></g><rect x="124" y="78" width="38" height="50" rx="4" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><path d="M131 95c3-9 6-10 6-4s2 5 4 0 3 4 5 2" fill="none" stroke="#22263a" stroke-width="1.500" stroke-linecap="round"/><rect x="130" y="108.0" width="26" height="3" rx="1.5" fill="#1a1b8f"/><rect x="130" y="113.5" width="18.2" height="3" rx="1.5" fill="#ff5a5f"/><rect x="130" y="119.0" width="9.36" height="3" rx="1.5" fill="#ffb01f"/></symbol><symbol id="code" viewBox="0 0 44 20"><path d="M0 0h2v20h-2zM3 0h1v20h-1zM6 0h3v20h-3zM10 0h1v20h-1zM12 0h1v20h-1zM15 0h2v20h-2zM18 0h1v20h-1zM21 0h3v20h-3zM25 0h1v20h-1zM27 0h2v20h-2zM31 0h1v20h-1zM33 0h1v20h-1zM36 0h3v20h-3zM40 0h1v20h-1zM42 0h2v20h-2z"/></symbol><symbol id="bars" viewBox="0 0 94.7 81"><rect y="4.4" width="94.7" height="20.4" rx="10.2" fill="#5C5FE2"/><rect y="32.5" width="66" height="20.4" rx="10.2" fill="#FF5A5F"/><rect y="60.6" width="31.2" height="20.4" rx="10.2" fill="#FFB01F"/></symbol></svg>
 <a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 <header class="top"><div class="wrap">
   <a class="logo" id="logo" href="https://dailyflow.fr/avant-premiere/"><svg class="lockup" viewBox="0 0 644.3 86" role="img" aria-label="Daily Flow"><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" class="b1"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" class="b2"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" class="b3"/><g class="w"><path d="M125.7 81V4.4H153.6Q163.6 4.4 171 8.7Q178.4 13 182.5 21.5Q186.6 30 186.6 42.7Q186.6 55.5 182.5 64Q178.4 72.5 171 76.7Q163.6 81 153.6 81ZM140.2 68.2H153.6Q158.9 68.2 162.9 66Q166.9 63.9 169.1 59.5Q171.2 55.2 171.2 48.7V36.7Q171.2 30.1 169.1 25.8Q166.9 21.6 162.9 19.4Q158.9 17.3 153.6 17.3H140.2Z"/><path d="M250.3 81H242.5Q239.3 81 236.9 79.5Q234.4 78 233.1 75.2Q232.2 73.4 231.9 71.1H231.2Q229.8 76.6 225.4 79.5Q220.9 82.3 214.6 82.3Q205.8 82.3 201.1 77.7Q196.4 73 196.4 65.4Q196.4 59.5 199.3 55.7Q202.2 51.8 207.6 49.8Q213.1 47.9 220.8 47.9H230.6V43.7Q230.6 39 228.1 36.3Q225.5 33.6 219.9 33.6Q215 33.6 212 35.8Q209 37.9 206.9 40.9L198.5 33.4Q201.7 28.5 207 25.4Q212.3 22.4 220.9 22.4Q232.4 22.4 238.5 27.7Q244.6 33.1 244.6 42.8V69.8H250.3ZM230.6 56.3H221.6Q216.1 56.3 213.4 58.1Q210.6 59.9 210.6 63.3V65.2Q210.6 68.6 212.9 70.4Q215.2 72.1 219.3 72.1Q222.5 72.1 225 71.2Q227.5 70.3 229 68.4Q230.6 66.5 230.6 63.9Z"/><path d="M275.7 81H261.7V23.7H275.7Z"/><path d="M313.5 81H306Q298.8 81 295.3 77.4Q291.9 73.8 291.9 67.2V-0.2H305.9V69.8H313.5Z"/><path d="M348.4 54 358.4 23.7H371.7L348.6 91.1Q347.2 95.2 345.2 97.9Q343.2 100.5 340.1 101.7Q337 102.9 332.2 102.9H323.8V91.8H334.1L336.7 83.7L316.3 23.7H330.2L340.2 54L343.9 68.5H344.5Z"/><path d="M422 81H407.6V4.4H456.8V17.3H422V35.9H452.3V48.7H422Z"/><path d="M491.6 81H484.1Q476.9 81 473.4 77.4Q470 73.8 470 67.2V-0.2H484V69.8H491.6Z"/><path d="M525 82.3Q516.8 82.3 510.9 78.6Q504.9 75 501.7 68.2Q498.5 61.5 498.5 52.3Q498.5 43.1 501.7 36.4Q504.9 29.7 510.9 26.1Q516.8 22.4 525 22.4Q533.2 22.4 539.2 26.1Q545.1 29.7 548.3 36.4Q551.6 43.1 551.6 52.3Q551.6 61.5 548.3 68.2Q545.1 75 539.2 78.6Q533.2 82.3 525 82.3ZM525 71Q530.5 71 533.7 67.6Q536.9 64.1 536.9 57.7V47Q536.9 40.5 533.7 37.1Q530.5 33.7 525 33.7Q519.6 33.7 516.4 37.1Q513.1 40.5 513.1 47V57.7Q513.1 64.1 516.4 67.6Q519.6 71 525 71Z"/><path d="M573.2 81 557.4 23.7H571L576.7 47.3L581.3 67H581.6L586.9 47.3L593.7 23.7H606.4L613.3 47.3L618.7 67H619L623.5 47.3L629.3 23.7H642.3L626.7 81H611.5L604.2 55.8L599.9 40.2H599.6L595.4 55.8L588.1 81Z"/></g><circle cx="268.71" cy="10.44" r="8.19" class="b2"/><linearGradient id="logo-inset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.103"/><stop offset="0.05" stop-color="#000000" stop-opacity="0.064"/><stop offset="0.105" stop-color="#000000" stop-opacity="0.019"/><stop offset="0.21" stop-color="#000000" stop-opacity="0"/><stop offset="0.89" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.947" stop-color="#FFFFFF" stop-opacity="0.016"/><stop offset="0.975" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.081"/></linearGradient><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" fill="url(#logo-inset)"/><circle cx="268.71" cy="10.44" r="8.19" fill="url(#logo-inset)"/></svg></a>
   <nav aria-label="Pages">
     <a lang="fr" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a lang="en" href="https://dailyflow.fr/download/">Download</a>
-    <a lang="fr" href="https://dailyflow.fr/pro/#fr">Pro</a><a lang="en" href="https://dailyflow.fr/pro/#en">Pro</a>
+    <a lang="fr" href="https://dailyflow.fr/pro/#fr">Version Plus</a><a lang="en" href="https://dailyflow.fr/pro/#en">Plus version</a>
   </nav>
   <div class="lang"><a href="#fr" hreflang="fr" aria-label="Français">FR</a><a href="#en" hreflang="en" aria-label="English">EN</a></div>
 </div></header>
@@ -612,13 +661,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <div class="sell">
     <p class="does" lang="fr">Daily Flow protège vos données personnelles sur votre ordinateur et remplit vos formulaires web.</p>
     <p class="does" lang="en">Daily Flow protects your personal data on your computer and fills in your web forms.</p>
-    <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="pro" href="https://dailyflow.fr/pro/#fr">Pro, bientôt</a></p>
-    <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="pro" href="https://dailyflow.fr/pro/#en">Pro, coming soon</a></p>
+    <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="pro" href="https://dailyflow.fr/pro/#fr">Version Plus, bientôt</a></p>
+    <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="pro" href="https://dailyflow.fr/pro/#en">Plus version, coming soon</a></p>
+  </div>
+  <div class="home" aria-hidden="true">
+    <div class="kin"><span class="face"><svg><use href="#f-camille"/></svg></span><span class="face"><svg><use href="#f-ami"/></svg></span><span class="face"><svg><use href="#f-lou"/></svg></span><span class="face"><svg><use href="#f-odette"/></svg></span><span class="face"><svg><use href="#f-papi"/></svg></span></div>
+    <div class="desk" id="desk"><span class="leaf" lang="fr" style="--i:0;--x:1.15;--y:14px"><span class="sheet"><svg style="--in:3"><use href="#f-identite"/></svg><i></i><i></i><i></i></span><b>Identité</b></span><span class="leaf" lang="en" style="--i:0;--x:1.15;--y:14px"><span class="sheet"><svg><use href="#f-permis"/></svg><i></i><i></i><i></i></span><b>Licence</b></span><span class="leaf" style="--i:1;--x:0.62;--y:-13px"><span class="sheet"><svg style="--in:5"><use href="#f-facture"/></svg><i></i><i></i><i></i></span><b><span lang="fr">Facture</span><span lang="en">Bill</span></b></span><span class="leaf" style="--i:2;--x:0.1;--y:6px"><span class="sheet"><svg style="--in:3.5"><use href="#f-train"/></svg><i></i><i></i><i></i></span><b><span lang="fr">Réservation</span><span lang="en">Booking</span></b></span><span class="leaf" style="--i:3;--x:-0.62;--y:-5px"><span class="sheet"><svg><use href="#f-rib"/></svg><i></i><i></i><i></i></span><b><span lang="fr">RIB</span><span lang="en">Bank</span></b></span><span class="leaf" style="--i:4;--x:-1.2;--y:12px"><span class="sheet"><svg><use href="#f-passeport"/></svg><i></i><i></i><i></i></span><b><span lang="fr">Passeport</span><span lang="en">Passport</span></b></span></div>
   </div>
   <div class="offer">
     <div><p class="big"><span lang="fr">Gratuit, <span class="nw">sans compte à créer.</span></span><span lang="en">Free. <span class="nw">No account needed.</span></span></p>
       <ul class="os"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="10.4" rx="1.6"/><path d="M2.500 18.8h19"/></svg>Mac</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3.5 3.5h7.8v7.8H3.5zM12.7 3.5h7.8v7.8h-7.8zM3.5 12.7h7.8v7.8H3.5zM12.7 12.7h7.8v7.8h-7.8z"/></svg>Windows</li></ul></div>
-    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.8"/><path d="M12.0 8.2L20.4 8.2M15.3 13.9L11.1 21.2M8.7 13.9L4.5 6.6"/></svg>Chrome</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke-width="1" d="M16.6 7.400l-3 6.200-6.200 3 3-6.200z"/></svg>Safari</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.4C3.2 7.4 7 2.9 12.2 2.9c5 0 8.8 3.5 8.8 7.600 0 2.8-2 4.5-4.4 4.5-1.8 0-2.8-.8-2.4-2 .7-2-.8-4.100-3.5-4.100-3.300 0-5.5 2.700-5.2 6 .4 3.600 3.4 6.2 7 6.2 2.700 0 5-1.100 6.4-2.9"/></svg><span lang="fr">Edge sur Windows</span><span lang="en">Edge on Windows</span></li></ul>
+    <ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.8"/><path d="M12.0 8.2L20.4 8.2M15.3 13.9L11.1 21.2M8.7 13.9L4.5 6.6"/></svg>Chrome</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke-width="1" d="M16.6 7.400l-3 6.200-6.200 3 3-6.200z"/></svg>Safari</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M3 14.200C3.700 10 6.900 7.500 10.600 7.500c3.300 0 5.300 1.900 4.900 4.400-.3 1.900.8 3.200 2.700 3.200 1 0 1.900-.3 2.700-.9"/><path fill="currentColor" stroke="none" d="M10.600 7.500C7.900 8.700 6.600 11 7 13.700c.6 4 5 6.400 11.600 4.700A9.200 9.200 0 0 1 3 14.200C3.700 10 6.900 7.500 10.600 7.500z"/></svg><span lang="fr">Edge sur Windows</span><span lang="en">Edge on Windows</span></li></ul>
   </div>
 </div></section>
 
@@ -626,12 +679,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <h2 class="three"><span class="c1"><span lang="fr">Lire,</span><span lang="en">Read,</span></span> <span class="c2"><span lang="fr">comprendre,</span><span lang="en">understand,</span></span> <span class="c3"><span lang="fr">proposer.</span><span lang="en">suggest.</span></span></h2>
   <div class="stage"><div class="in" id="stage">
     <p class="vh"><span lang="fr">Dessin : la carte d’identité de Camille Moreau, en photo, et un formulaire web. Le nom, la date et le lieu lus sur la carte sont proposés dans le formulaire, la date en trois listes.</span><span lang="en">Drawing: a photo of Hannah Thompson’s passport, and a web form. The name, date and place read on the passport are suggested in the form, the date in three lists.</span></p>
-    <div class="doc"><svg class="pass" viewBox="0 0 430 303" aria-hidden="true"><defs><pattern id="pw" width="86" height="15" patternUnits="userSpaceOnUse"><path d="M0 5c14.300-6 28.700-6 43 0s28.700 6 43 0" stroke="#1a1b8f" stroke-opacity=".13"/><path d="M0 11c14.300 6 28.700 6 43 0s28.700-6 43 0" stroke="#ff5a5f" stroke-opacity=".2"/></pattern><clipPath id="pc"><rect x="18" y="42" width="102" height="136" rx="3"/></clipPath></defs><g lang="fr"><rect class="paper" width="430" height="271" rx="14"/><rect width="430" height="271" rx="14" fill="url(#pw)"/><rect class="photo" x="18" y="42" width="102" height="136" rx="3"/><g clip-path="url(#pc)" class="sil"><path d="M69 64c15 0 23 11 23 27 0 9-3 17-8 23v9c17 4 31 12 34 31v26H20v-26c3-19 17-27 34-31v-9c-5-6-8-14-8-23 0-16 8-27 23-27z"/></g><text class="ti" x="18" y="19">RÉPUBLIQUE FRANÇAISE</text><text class="ti" x="18" y="32">CARTE NATIONALE D’IDENTITÉ / IDENTITY CARD</text><text class="cp" x="138" y="49">NOM / Surname</text><text class="cp" x="138" y="84">Prénoms / Given names</text><text class="cp" x="138" y="119">SEXE / Sex</text><text class="s" x="138" y="137">F</text><text class="cp" x="182" y="119">NATIONALITÉ / Nationality</text><text class="s" x="182" y="137">FRA</text><text class="cp" x="290" y="119">DATE DE NAISS. / Date of birth</text><text class="cp" x="138" y="154">LIEU DE NAISSANCE / Place of birth</text><text class="cp" x="138" y="196">N° DU DOCUMENT / Document No</text><text class="s" x="138" y="211">000000000</text><text class="cp" x="290" y="196">DATE D’EXPIR. / Expiry date</text><text class="s" x="290" y="211">13 03 2030</text><path class="sig" d="M190 250c12-26 20-28 21-16 1 10-12 13-8 5 5-12 17-10 20-3 3 8 8-2 12-7 4-4 5 11 10 6 6-6 5-28 12-25 5 3-8 29-1 27 8-1 11-13 20-14"/><g class="p2"><path class="mk" d="M431 52.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="67.5">MOREAU</text><path class="mk" d="M431 87.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="102.5">Camille</text></g><g class="p3"><path class="mk" d="M431 122.0H287a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="290" y="137.5">24 02 1988</text></g><g class="p1"><path class="mk" d="M431 157.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="172.5">NANTES</text></g></g><g lang="en"><rect class="paper" width="430" height="303" rx="14"/><rect width="430" height="303" rx="14" fill="url(#pw)"/><path class="mrz" d="M0 246h430v43a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z"/><rect class="photo" x="18" y="42" width="102" height="136" rx="3"/><g clip-path="url(#pc)" class="sil"><path d="M69 64c15 0 23 11 23 27 0 9-3 17-8 23v9c17 4 31 12 34 31v26H20v-26c3-19 17-27 34-31v-9c-5-6-8-14-8-23 0-16 8-27 23-27z"/></g><text class="ti" x="18" y="30">PASSPORT</text><text class="cp" x="18" y="17">UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND</text><text class="cp" x="270" y="17">Passport No./Passeport No.</text><text class="s" x="270" y="30">000000000</text><text class="cp" x="138" y="49">Surname/Nom (1)</text><text class="cp" x="138" y="84">Given names/Prénoms (2)</text><text class="cp" x="138" y="121">Nationality/Nationalité (3)</text><text class="s" x="138" y="134">BRITISH CITIZEN</text><text class="cp" x="300" y="121">Sex/Sexe (5)</text><text class="s" x="300" y="134">F</text><text class="cp" x="138" y="152">Date of birth/Date de naissance (4)</text><text class="cp" x="138" y="188">Place of birth/Lieu de naissance (6)</text><text class="cp" x="138" y="224">Date of expiry/Date d’expiration (8)</text><text class="s" x="138" y="237">13 MAR /MARS 30</text><g class="p2"><path class="mk" d="M431 52.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="67.5">THOMPSON</text><path class="mk" d="M431 87.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="102.5">HANNAH</text></g><g class="p3"><path class="mk" d="M431 155.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="170.5">24 FEB /FEV 88</text></g><g class="p1"><path class="mk" d="M431 191.0H135a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4H431z"/><text class="v" x="138" y="206.5">BRISTOL</text></g><text class="mz" y="264" x="24.4 33.3 42.1 51.0 59.9 68.8 77.7 86.5 95.4 104.3 113.2 122.0 130.9 139.8 148.7 157.5 166.4 175.3 184.2 193.0 201.9 210.8 219.7 228.5 237.4 246.3 255.2 264.0 272.9 281.8 290.6 299.5 308.4 317.3 326.1 335.0 343.9 352.8 361.6 370.5 379.4 388.3 397.1 406.0">P&lt;GBRTHOMPSON&lt;&lt;HANNAH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text><text class="mz" y="285" x="24.4 33.3 42.1 51.0 59.9 68.8 77.7 86.5 95.4 104.3 113.2 122.0 130.9 139.8 148.7 157.5 166.4 175.3 184.2 193.0 201.9 210.8 219.7 228.5 237.4 246.3 255.2 264.0 272.9 281.8 290.6 299.5 308.4 317.3 326.1 335.0 343.9 352.8 361.6 370.5 379.4 388.3 397.1 406.0">0000000000GBR8802244F3003138&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;00</text></g></svg><i class="scan"><i></i></i></div>
+    <div class="doc"><svg class="pass" viewBox="0 0 430 303" aria-hidden="true"><g lang="fr"><rect class="paper" x=".5" y=".5" width="429" height="270" rx="14"/><rect class="photo" x="18" y="42" width="102" height="136" rx="6"/><svg x="18" y="42" width="102" height="136" viewBox="4.500 0 31 41.300"><use href="#f-camille" width="40" height="40" y="1.300"/></svg><text class="ti" x="18" y="19">RÉPUBLIQUE FRANÇAISE</text><text class="ti" x="18" y="32">CARTE NATIONALE D’IDENTITÉ / IDENTITY CARD</text><text class="cp" x="138" y="49">NOM / Surname</text><text class="cp" x="138" y="84">Prénoms / Given names</text><text class="cp" x="138" y="119">SEXE / Sex</text><text class="s" x="138" y="137">F</text><text class="cp" x="182" y="119">NATIONALITÉ / Nationality</text><text class="s" x="182" y="137">FRA</text><text class="cp" x="290" y="119">DATE DE NAISS. / Date of birth</text><text class="cp" x="138" y="154">LIEU DE NAISSANCE / Place of birth</text><text class="cp" x="138" y="196">N° DU DOCUMENT / Document No</text><text class="s" x="138" y="211">000000000</text><text class="cp" x="290" y="196">DATE D’EXPIR. / Expiry date</text><text class="s" x="290" y="211">13 03 2030</text><path class="sig" d="M190 250c12-26 20-28 21-16 1 10-12 13-8 5 5-12 17-10 20-3 3 8 8-2 12-7 4-4 5 11 10 6 6-6 5-28 12-25 5 3-8 29-1 27 8-1 11-13 20-14"/><g class="p2"><path class="mk" d="M138 74.0h69.2"/><path class="to" d="M207.2 74.0H430"/><text class="v" x="138" y="67.5">MOREAU</text><path class="mk" d="M138 109.0h59.0"/><path class="to" d="M197.0 109.0H430"/><text class="v" x="138" y="102.5">Camille</text></g><g class="p3"><path class="mk" d="M290 144.0h88.6"/><path class="to" d="M378.6 144.0H430"/><text class="v" x="290" y="137.5">24 02 1988</text></g><g class="p1"><path class="mk" d="M138 179.0h65.4"/><path class="to" d="M203.4 179.0H430"/><text class="v" x="138" y="172.5">NANTES</text></g></g><g lang="en"><rect class="paper" x=".5" y=".5" width="429" height="302" rx="14"/><path class="mrz" d="M1 246h428v43a13 13 0 0 1-13 13H14a13 13 0 0 1-13-13z"/><rect class="photo" x="18" y="42" width="102" height="136" rx="6"/><svg x="18" y="42" width="102" height="136" viewBox="4.500 0 31 41.300"><use href="#f-camille" width="40" height="40" y="1.300"/></svg><text class="ti" x="18" y="30">PASSPORT</text><text class="cp" x="18" y="17">UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND</text><text class="cp" x="270" y="17">Passport No./Passeport No.</text><text class="s" x="270" y="30">000000000</text><text class="cp" x="138" y="49">Surname/Nom (1)</text><text class="cp" x="138" y="84">Given names/Prénoms (2)</text><text class="cp" x="138" y="121">Nationality/Nationalité (3)</text><text class="s" x="138" y="134">BRITISH CITIZEN</text><text class="cp" x="300" y="121">Sex/Sexe (5)</text><text class="s" x="300" y="134">F</text><text class="cp" x="138" y="152">Date of birth/Date de naissance (4)</text><text class="cp" x="138" y="188">Place of birth/Lieu de naissance (6)</text><text class="cp" x="138" y="224">Date of expiry/Date d’expiration (8)</text><text class="s" x="138" y="237">13 MAR /MARS 30</text><g class="p2"><path class="mk" d="M138 74.0h92.2"/><path class="to" d="M230.2 74.0H430"/><text class="v" x="138" y="67.5">THOMPSON</text><path class="mk" d="M138 109.0h70.6"/><path class="to" d="M208.6 109.0H430"/><text class="v" x="138" y="102.5">HANNAH</text></g><g class="p3"><path class="mk" d="M138 177.0h121.1"/><path class="to" d="M259.1 177.0H430"/><text class="v" x="138" y="170.5">24 FEB /FEV 88</text></g><g class="p1"><path class="mk" d="M138 213.0h69.3"/><path class="to" d="M207.3 213.0H430"/><text class="v" x="138" y="206.5">BRISTOL</text></g><text class="mz" y="264" x="24.4 33.3 42.1 51.0 59.9 68.8 77.7 86.5 95.4 104.3 113.2 122.0 130.9 139.8 148.7 157.5 166.4 175.3 184.2 193.0 201.9 210.8 219.7 228.5 237.4 246.3 255.2 264.0 272.9 281.8 290.6 299.5 308.4 317.3 326.1 335.0 343.9 352.8 361.6 370.5 379.4 388.3 397.1 406.0">P&lt;GBRTHOMPSON&lt;&lt;HANNAH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text><text class="mz" y="285" x="24.4 33.3 42.1 51.0 59.9 68.8 77.7 86.5 95.4 104.3 113.2 122.0 130.9 139.8 148.7 157.5 166.4 175.3 184.2 193.0 201.9 210.8 219.7 228.5 237.4 246.3 255.2 264.0 272.9 281.8 290.6 299.5 308.4 317.3 326.1 335.0 343.9 352.8 361.6 370.5 379.4 388.3 397.1 406.0">0000000000GBR8802244F3003138&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;00</text></g></svg><i class="scan"><i></i></i></div>
     <div class="page">
       <div class="url"><i></i><i></i><i></i><span><span lang="fr">examen-de-langue.example/inscription</span><span lang="en">language-exam.example/register</span></span></div>
       <h3><span lang="fr">Examen de langue : inscription</span><span lang="en">Language exam: registration</span></h3>
     </div>
-    <svg class="flow p2" viewBox="424 0 442 470" aria-hidden="true"><path lang="fr" d="M424 150H438C496 150 498 120.0 556 120.0V160.5C498 160.5 496 171 438 171H424zM424 185H438C496 185 498 159.5 556 159.5V200.0C498 200.0 496 206 438 206H424zM555.500 120H826a40 40 0 0 1 0 80H555.500z"/><path lang="en" d="M424 134H438C496 134 498 120.0 556 120.0V160.5C498 160.5 496 155 438 155H424zM424 169H438C496 169 498 159.5 556 159.5V200.0C498 200.0 496 190 438 190H424zM555.500 120H826a40 40 0 0 1 0 80H555.500z"/></svg><svg class="flow p3" viewBox="424 0 442 470" aria-hidden="true"><path lang="fr" d="M424 220H438C496 220 498 228.0 556 228.0V308.0C498 308.0 496 241 438 241H424zM555.500 228H826a40 40 0 0 1 0 80H555.500z"/><path lang="en" d="M424 237H438C496 237 498 228.0 556 228.0V308.0C498 308.0 496 258 438 258H424zM555.500 228H826a40 40 0 0 1 0 80H555.500z"/></svg><svg class="flow p1" viewBox="424 0 442 470" aria-hidden="true"><path lang="fr" d="M424 255H438C496 255 498 336.0 556 336.0V416.0C498 416.0 496 276 438 276H424zM555.500 336H826a40 40 0 0 1 0 80H555.500z"/><path lang="en" d="M424 273H438C496 273 498 336.0 556 336.0V416.0C498 416.0 496 294 438 294H424zM555.500 336H826a40 40 0 0 1 0 80H555.500z"/></svg>
+    <svg class="flow p2" viewBox="424 0 124 470" aria-hidden="true"><path lang="fr" d="M429 194.0C492 194.0 478 160 544 160M429 229.0C492 229.0 478 160 544 160"/><path lang="en" d="M429 178.0C492 178.0 478 160 544 160M429 213.0C492 213.0 478 160 544 160"/></svg><svg class="flow p3" viewBox="424 0 124 470" aria-hidden="true"><path lang="fr" d="M429 264.0C492 264.0 478 268 544 268"/><path lang="en" d="M429 281.0C492 281.0 478 268 544 268"/></svg><svg class="flow p1" viewBox="424 0 124 470" aria-hidden="true"><path lang="fr" d="M429 299.0C492 299.0 478 376 544 376"/><path lang="en" d="M429 317.0C492 317.0 478 376 544 376"/></svg>
     <div class="rows">
         <div class="ask1 p2"><p class="q"><span lang="fr">Votre nom complet</span><span lang="en">Your full name</span></p><div class="bar"><span class="fill"><span lang="fr">Camille MOREAU</span><span lang="en">HANNAH THOMPSON</span></span><button type="button" class="sug ai-fr"><span class="vh"><span lang="fr">Remplir : </span><span lang="en">Fill in: </span></span><span lang="fr">Camille MOREAU</span><span lang="en">HANNAH THOMPSON</span></button></div></div>
         <div class="ask1 p3"><p class="q"><span lang="fr">Votre date de naissance</span><span lang="en">Your date of birth</span></p><div class="date"><div class="bar"><span class="fill">24</span><button type="button" class="sug"><span class="vh"><span lang="fr">Remplir le jour : </span><span lang="en">Fill in the day: </span></span>24</button></div><div class="bar"><span class="fill"><span lang="fr">févr.</span><span lang="en">Feb</span></span><button type="button" class="sug"><span class="vh"><span lang="fr">Remplir le mois : </span><span lang="en">Fill in the month: </span></span><span lang="fr">févr.</span><span lang="en">Feb</span></button></div><div class="bar"><span class="fill">1988</span><button type="button" class="sug"><span class="vh"><span lang="fr">Remplir l’année : </span><span lang="en">Fill in the year: </span></span>1988</button></div></div></div>
@@ -650,42 +703,51 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     </div>
   </div></div>
   <div class="three what">
-    <div class="c1"><p lang="fr"><b>Vos papiers</b>, en photo, en scan ou en PDF : Daily Flow en lit le texte (OCR, la reconnaissance de caractères) et vous montre ce qu’il a lu. <b>La page ouverte</b> : il y repère les questions.</p>
-      <p lang="en"><b>Your papers</b>, as a photo, a scan or a PDF: Daily Flow reads the text (OCR, optical character recognition) and shows you what it has read. <b>The open page</b>: it finds the questions in it.</p></div>
-    <div class="c2"><p lang="fr"><b>Ce que la question demande</b>, et de qui elle parle. Quand un site emploie ses propres mots, une IA, sur votre ordinateur, en retrouve le sens.</p>
-      <p lang="en"><b>What the question asks</b>, and who it is about. When a site uses words of its own, an AI, on your computer, works out what they mean.</p></div>
-    <div class="c3"><p lang="fr"><b>La réponse</b>, au format demandé : ici, une date coupée en trois. Daily Flow s’arrête juste avant le champ. <b>Vous décidez</b> : accepter, corriger ou ignorer.</p>
-      <p lang="en"><b>The answer</b>, in the format asked for: here, a date cut in three. Daily Flow stops just short of the field. <b>You decide</b>: accept, correct or ignore.</p></div>
+    <div class="c1"><p lang="fr"><b>Vos papiers</b>, en photo, en scan ou en PDF : Daily Flow en lit le texte (OCR, la reconnaissance de caractères) et vous montre ce qu’il a lu. <b>La page ouverte</b> : il y repère les champs.</p>
+      <p lang="en"><b>Your papers</b>, as a photo, a scan or a PDF: Daily Flow reads the text (OCR, optical character recognition) and shows you what it has read. <b>The open page</b>: it finds the fields in it.</p></div>
+    <div class="c2"><p lang="fr"><b>Ce que le champ demande</b>, et de qui il parle. Quand un site emploie ses propres mots, une IA, sur votre ordinateur, en retrouve le sens.</p>
+      <p lang="en"><b>What the field asks for</b>, and who it is about. When a site uses words of its own, an AI, on your computer, works out what they mean.</p></div>
+    <div class="c3"><p lang="fr"><b>La valeur</b>, au format demandé : ici, une date coupée en trois. Daily Flow s’arrête juste avant le champ. <b>Vous décidez</b> : accepter, corriger ou ignorer.</p>
+      <p lang="en"><b>The value</b>, in the format asked for: here, a date cut in three. Daily Flow stops just short of the field. <b>You decide</b>: accept, correct or ignore.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2><span lang="fr">Chacun ses réponses.</span><span lang="en">Everyone has their own answers.</span></h2>
+  <div class="cast"><div>
+  <h2><span lang="fr">Chacun son profil.</span><span lang="en">A profile for everyone.</span></h2>
   <p class="intro" lang="fr">Un navigateur retient surtout des adresses, des cartes et des mots de passe. Daily Flow tient un profil pour chacun : vous, vos proches, votre association, votre entreprise.</p>
   <p class="intro" lang="en">A browser mostly remembers addresses, cards and passwords. Daily Flow keeps a profile for everyone: you, your family, your association, your company.</p>
+  </div><div class="riders" id="riders" aria-hidden="true"><span class="rider"><span class="face"><svg><use href="#f-camille"/></svg></span><b><span lang="fr">Camille</span><span lang="en">Hannah</span></b></span><span class="rider"><span class="face"><svg><use href="#f-lou"/></svg></span><b><span lang="fr">Lou</span><span lang="en">Lily</span></b></span><span class="rider"><span class="face"><svg><use href="#f-odette"/></svg></span><b><span lang="fr">Odette</span><span lang="en">Margaret</span></b></span></div></div>
   <div class="win trip" id="trip">
-    <div class="url"><i></i><i></i><i></i><span><span lang="fr">trains-du-rhin.example/reservation</span><span lang="en">rhine-trains.example/booking</span></span></div>
+    <div class="url"><i></i><i></i><i></i><span><span lang="fr">trains-du-matin.example/reservation</span><span lang="en">morning-trains.example/booking</span></span></div>
     <div class="dock">
       <div class="toast" role="status" hidden><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span class="told"></span><button type="button" class="undo"><span lang="fr">Annuler</span><span lang="en">Undo</span></button></div>
       <button type="button" class="all"><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span></span></button>
     </div>
     <div class="site">
-      <h3 class="route"><span lang="fr">Nantes</span><span lang="en">Bristol</span> <i><svg viewBox="0 0 132 20" aria-hidden="true"><path fill="#22313f" d="M4 1h33a4 4 0 0 1 4 4v14H0V5a4 4 0 0 1 4-4zM47 1h33a4 4 0 0 1 4 4v14H43V5a4 4 0 0 1 4-4zM90 1h16c12 0 21 7 25 15 .8 1.600-.2 3-2 3H86V5a4 4 0 0 1 4-4z"/><path fill="#dfe7ec" d="M5 6h7v5H5zM17 6h7v5h-7zM29 6h7v5h-7zM48 6h7v5h-7zM60 6h7v5h-7zM72 6h7v5h-7zM91 6h7v5h-7zM107 6c5 .4 9 2.300 12 5h-12z"/></svg></i> <span lang="fr">Mayence</span><span lang="en">Mainz</span></h3>
-      <p><span lang="fr">Aller simple, 31 décembre, 3 passagers.</span><span lang="en">One way, 31 December, 3 passengers.</span></p>
+      <div class="route">
+        <h3><span lang="fr">Billets de train</span><span lang="en">Train tickets</span></h3>
+        <img lang="fr" src="cities/nantes.webp" width="460" height="150" alt="" loading="lazy"><img lang="en" src="cities/bristol.webp" width="460" height="150" alt="" loading="lazy"><img class="end" src="cities/paris.webp" width="460" height="150" alt="" loading="lazy">
+        <i><svg class="train" viewBox="0 0 360 46" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="12" y="38" width="334" height="3" rx="1.5" fill="#5d6f8f"/><circle cx="20" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="20" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="34" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="34" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="84" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="84" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="98" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="98" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="138" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="138" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="152" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="152" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="204" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="204" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="218" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="218" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="258" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="258" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="272" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="272" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="322" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="322" cy="41.500" r="1.700" fill="#fdf6ea"/><circle cx="336" cy="41.500" r="4.500" fill="#5d6f8f"/><circle cx="336" cy="41.500" r="1.700" fill="#fdf6ea"/><rect x="114" y="12" width="8" height="23" fill="#5d6f8f"/><rect x="234" y="12" width="8" height="23" fill="#5d6f8f"/><path d="M8 2h100a8 8 0 0 1 8 8H0a8 8 0 0 1 8-8z" fill="#5d6f8f"/><path d="M0 6.500h116V31H0z" fill="#fdf6ea"/><path d="M0 31h116v4a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#5b5fc7"/><rect x="0" y="29.5" width="116" height="2" fill="#e5675f"/><path d="M128 2h100a8 8 0 0 1 8 8H120a8 8 0 0 1 8-8z" fill="#5d6f8f"/><path d="M120 6.500h116V31H120z" fill="#fdf6ea"/><path d="M120 31h116v4a4 4 0 0 1-4 4H124a4 4 0 0 1-4-4z" fill="#5b5fc7"/><rect x="120" y="29.5" width="116" height="2" fill="#e5675f"/><clipPath id="nose"><path d="M248 2h54c20 0 40 13 53.500 29l1.500 2c2 2.600.4 6-3 6H244a4 4 0 0 1-4-4V10a8 8 0 0 1 8-8z"/></clipPath><path d="M248 2h54c20 0 40 13 53.500 29l1.500 2c2 2.600.4 6-3 6H244a4 4 0 0 1-4-4V10a8 8 0 0 1 8-8z" fill="#fdf6ea"/><g clip-path="url(#nose)"><path d="M240 2h62c9 0 18 2.600 26.500 7l-2 2.200C319 8 311 6.500 303 6.500h-63z" fill="#5d6f8f"/><rect x="240" y="31" width="120" height="8" fill="#5b5fc7"/><rect x="240" y="29.5" width="120" height="2" fill="#e5675f"/></g><path d="M307 11c10 1.200 19.500 6 27.500 12.500h-24.500a5 5 0 0 1-5-5v-5.700c0-1.100.9-1.900 2-1.800z" fill="#5d6f8f"/><rect x="343.5" y="32.8" width="6.5" height="3" rx="1.5" fill="#ffb01f"/><rect x="10" y="11" width="16" height="13" rx="3" fill="#a9c6d3"/><rect x="31" y="11" width="16" height="13" rx="3" fill="#a9c6d3"/><rect x="52" y="11" width="16" height="13" rx="3" fill="#a9c6d3"/><rect x="73" y="11" width="16" height="13" rx="3" fill="#a9c6d3"/><rect x="248" y="11" width="16" height="13" rx="3" fill="#a9c6d3"/><rect x="269" y="11" width="16" height="13" rx="3" fill="#a9c6d3"/><rect x="97" y="10" width="11" height="25" rx="2.5" fill="#eadfc9"/><rect x="99.5" y="12.5" width="6" height="9" rx="1.5" fill="#a9c6d3"/><rect x="288.5" y="10" width="11" height="25" rx="2.5" fill="#eadfc9"/><rect x="291.0" y="12.5" width="6" height="9" rx="1.5" fill="#a9c6d3"/><clipPath id="panes"><rect x="127" y="9" width="30" height="18.500" rx="5"/><rect x="163" y="9" width="30" height="18.500" rx="5"/><rect x="199" y="9" width="30" height="18.500" rx="5"/></clipPath><g fill="#f5d08c"><rect x="127" y="9" width="30" height="18.500" rx="5"/><rect x="163" y="9" width="30" height="18.500" rx="5"/><rect x="199" y="9" width="30" height="18.500" rx="5"/></g><g clip-path="url(#panes)"><use class="seat" x="129.5" y="7.500" width="25" height="25" href="#f-camille"/><use class="seat" x="165.5" y="7.500" width="25" height="25" href="#f-lou"/><use class="seat" x="201.5" y="7.500" width="25" height="25" href="#f-odette"/></g></svg></i>
+        <p class="from"><b><span lang="fr">Nantes</span><span lang="en">Bristol</span></b> <span lang="fr">départ 08:04</span><span lang="en">departs 08:04</span></p>
+        <p class="end"><b>Paris</b> <span lang="fr">arrivée 10:12</span><span lang="en">arrives 14:57</span></p>
+        <p class="when"><span lang="fr">Aller simple, <span data-day="fr-FR">demain</span>, 3 passagers.</span><span lang="en">One way, <span data-day="en-GB">tomorrow</span>, 3 passengers.</span></p>
+      </div>
       <div class="tickets">
-            <div class="block" data-who="camille"><h4><span lang="fr">Passager 1</span><span lang="en">Passenger 1</span></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Camille</span><span lang="en">Hannah</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">24/02/1988</span><button type="button" class="pill"></button></div></div></div></div>
-            <div class="block" data-who="lou" data-fr="Passager 2" data-en="Passenger 2"><h4><span lang="fr">Passager 2</span><span lang="en">Passenger 2</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Lou</span><span lang="en">Lily</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">02/09/2017</span><button type="button" class="pill"></button></div></div></div></div>
-            <div class="block" data-who="odette" data-fr="Passager 3" data-en="Passenger 3"><h4><span lang="fr">Passager 3</span><span lang="en">Passenger 3</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Odette Moreau</span><span lang="en">Margaret Thompson</span></span><i aria-hidden="true">▾</i></button></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Odette</span><span lang="en">Margaret</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">21/06/1951</span><button type="button" class="pill"></button></div></div></div></div>
+            <div class="block" data-who="camille"><h4><span lang="fr">Passager 1</span><span lang="en">Passenger 1</span><svg class="code" aria-hidden="true"><use href="#code"/></svg></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Camille</span><span lang="en">Hannah</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">24/02/1988</span><button type="button" class="pill"></button></div></div></div></div>
+            <div class="block" data-who="lou" data-fr="Passager 2" data-en="Passenger 2"><h4><span lang="fr">Passager 2</span><span lang="en">Passenger 2</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Lou Moreau</span><span lang="en">Lily Thompson</span></span><i aria-hidden="true">▾</i></button><svg class="code" aria-hidden="true"><use href="#code"/></svg></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Lou</span><span lang="en">Lily</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">02/09/2017</span><button type="button" class="pill"></button></div></div></div></div>
+            <div class="block" data-who="odette" data-fr="Passager 3" data-en="Passenger 3"><h4><span lang="fr">Passager 3</span><span lang="en">Passenger 3</span><button type="button" class="pp set" aria-haspopup="dialog" disabled><svg class="bars" aria-hidden="true"><use href="#bars"/></svg><span><span lang="fr">Odette Moreau</span><span lang="en">Margaret Thompson</span></span><i aria-hidden="true">▾</i></button><svg class="code" aria-hidden="true"><use href="#code"/></svg></h4><div class="answers"><div class="fld" data-k="first" data-v><b><span lang="fr">Prénom</span><span lang="en">First name</span></b><div class="inp"><span class="v"><span lang="fr">Odette</span><span lang="en">Margaret</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="last" data-v><b><span lang="fr">Nom</span><span lang="en">Last name</span></b><div class="inp"><span class="v"><span lang="fr">Moreau</span><span lang="en">Thompson</span></span><button type="button" class="pill"></button></div></div><div class="fld" data-k="birth" data-v><b><span lang="fr">Date de naissance</span><span lang="en">Date of birth</span></b><div class="inp"><span class="ph" aria-hidden="true"><span lang="fr">jj/mm/aaaa</span><span lang="en">dd/mm/yyyy</span></span><span class="v">21/06/1951</span><button type="button" class="pill"></button></div></div></div></div>
       </div>
       <div class="foot"><button type="button" class="send"><span lang="fr">Réserver</span><span lang="en">Book</span></button><p class="sent" role="status"></p></div>
     </div>
     <div class="who" id="who" role="dialog" aria-labelledby="whoq" hidden></div>
   </div>
-  <p class="under"><span><span lang="fr">Personnes et sites inventés, rien n’est envoyé.</span><span lang="en">Invented people and sites, nothing is sent.</span></span><button type="button" class="again" data-again="trip"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span></p>
+  <p class="under"><button type="button" class="again" data-again="trip"><span lang="fr">Recommencer</span><span lang="en">Start again</span></button><span class="kept"><span lang="fr">Ce que vous avez accepté reste, même si vous changez de profil.</span><span lang="en">What you have accepted stays, even if you change profile.</span></span></p>
   <div class="roles">
     <div>
       <h3><span lang="fr">Représenter une entreprise ou une association</span><span lang="en">Acting for a company or association</span></h3>
       <p lang="fr">Choisissez un autre profil : les suggestions changent avec lui.</p><p lang="en">Choose another profile: the suggestions change with it.</p>
+      <span class="hat" id="hat" aria-hidden="true"><span class="face"><svg><use href="#f-camille"/></svg></span><span class="orga"><svg><use href="#f-choeur"/></svg></span></span>
       <div class="win hall" id="hall">
         <div class="url"><i></i><i></i><i></i><span><span lang="fr">salles-municipales.example</span><span lang="en">hall-booking.example</span></span><b><svg class="bars" aria-hidden="true"><use href="#bars"/></svg></b></div>
         <div class="two">
@@ -700,30 +762,34 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     </div>
   </div>
   <div class="offers">
-    <div><h3><span lang="fr">Gratuit</span><span lang="en">Free</span></h3>
+    <div><div class="band" aria-hidden="true"><span class="face"><svg><use href="#f-camille"/></svg></span><span class="face"><svg><use href="#f-ami"/></svg></span><span class="face"><svg><use href="#f-lou"/></svg></span><span class="face"><svg><use href="#f-odette"/></svg></span><span class="face"><svg><use href="#f-papi"/></svg></span></div><h3><span lang="fr">Gratuit</span><span lang="en">Free</span></h3>
       <p lang="fr">5 personnes, 1 entreprise, 1 association.</p><p lang="en">5 people, 1 company, 1 association.</p>
       <p class="acts"><a class="btn" lang="fr" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="btn" lang="en" href="https://dailyflow.fr/download/">Download</a></p></div>
-    <div><h3><span lang="fr">Pro, bientôt</span><span lang="en">Pro, coming soon</span></h3>
+    <div><div class="band" aria-hidden="true"><span class="face"><svg><use href="#f-odette"/></svg></span><span class="face"><svg><use href="#f-papi"/></svg></span><span class="face"><svg><use href="#f-amie"/></svg></span><span class="face"><svg><use href="#f-lou"/></svg></span><span class="face plus"></span><span class="orga"><svg><use href="#f-atelier"/></svg></span><span class="orga"><svg><use href="#f-choeur"/></svg></span><span class="orga plus"></span></div><h3><span lang="fr">Version Plus, bientôt</span><span lang="en">Plus version, coming soon</span></h3>
       <p lang="fr">Autant de personnes, d’entreprises et d’associations que vous voulez.</p><p lang="en">As many people, companies and associations as you like.</p>
-      <p class="acts"><a class="btn line" lang="fr" href="https://dailyflow.fr/pro/#fr">Découvrir Pro</a><a class="btn line" lang="en" href="https://dailyflow.fr/pro/#en">See Pro</a></p></div>
+      <p class="acts"><a class="btn line" lang="fr" href="https://dailyflow.fr/pro/#fr">Découvrir la version Plus</a><a class="btn line" lang="en" href="https://dailyflow.fr/pro/#en">See the Plus version</a></p></div>
   </div>
 </div></section>
 
 <section class="fit" id="machine"><div class="wrap">
+  <div class="cast"><div>
   <h2><span lang="fr">Votre machine suffit.</span><span lang="en">Your machine is good enough.</span></h2>
+  <p class="intro" lang="fr">Daily Flow installe deux petits modèles d’IA sur votre ordinateur : vos données n’ont pas à en sortir. Voici ce que fait chacun, les machines qui conviennent, et ce dont vous n’avez pas besoin.</p>
+  <p class="intro" lang="en">Daily Flow installs two small AI models on your computer, so your data has no need to leave it. Here is what each one does, which machines will do, and what you can do without.</p>
+  </div><ul class="tri"><li><svg viewBox="0 0 132 112" aria-hidden="true"><rect width="132" height="112" rx="10" fill="#d5deea"/><g style="--g1:#fff"><g transform="translate(72 6) scale(0.5)"><circle cx="30" cy="42" r="22" fill="var(--g1)"/><circle cx="58" cy="30" r="28" fill="var(--g1)"/><circle cx="84" cy="44" r="20" fill="var(--g1)"/><rect x="20" y="40" width="72" height="24" rx="12" fill="var(--g1)"/></g></g><path d="M87 38L114 13" fill="none" stroke="#ff5a5f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="36" width="80" height="56" rx="6" fill="#0d0d0d"/><rect x="31" y="41" width="70" height="46" rx="2.5" fill="#fdf0e6"/><rect x="35" y="45" width="27" height="37" rx="3.500" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><svg x="42" y="50" width="13" height="13" viewBox="0 0 24 24" fill="#5b5fc7" style="--o:#5b5fc788"><circle cx="12" cy="7.5" r="4.5"/><path class="f-o" d="M3 22c0-6 4-8.5 9-8.500s9 2.5 9 8.500z"/></svg><rect x="41" y="67.0" width="15" height="2.6" rx="1.3" fill="#1a1b8f"/><rect x="41" y="71.6" width="10.5" height="2.6" rx="1.3" fill="#ff5a5f"/><rect x="41" y="76.2" width="5.3999999999999995" height="2.6" rx="1.3" fill="#ffb01f"/><rect x="69" y="45" width="27" height="37" rx="3.500" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><svg x="76" y="50" width="13" height="13" viewBox="0 0 24 24" fill="#3f86b8" style="--o:#3f86b888"><path class="f-o" d="M12 2c4 5 7 8.3 7 12.500a7 7 0 0 1-14 0C5 10.3 8 7 12 2z"/><path d="M12 2c4 5 7 8.3 7 12.500a7 7 0 0 1-7 7z"/></svg><rect x="75" y="67.0" width="15" height="2.6" rx="1.3" fill="#1a1b8f"/><rect x="75" y="71.6" width="10.5" height="2.6" rx="1.3" fill="#ff5a5f"/><rect x="75" y="76.2" width="5.3999999999999995" height="2.6" rx="1.3" fill="#ffb01f"/><path d="M22 92h88l10 9a2.400 2.400 0 0 1-1.600 4H13.6a2.400 2.400 0 0 1-1.600-4z" fill="#a9adb8"/><circle cx="104" cy="86" r="14" fill="#1a1b8f"/><g transform="translate(95.5 74) scale(0.78)"><path d="M5 11V8a6 6 0 0 1 12 0v3" fill="none" stroke="#ffb01f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="10" width="20" height="15" rx="3" fill="#ffb01f"/><circle cx="11" cy="16" r="2.2" fill="#22263a"/><rect x="10" y="16.5" width="2" height="4.6" rx="1" fill="#22263a"/></g></svg><span lang="fr">Vos données restent ici.</span><span lang="en">Your data stays here.</span></li><li><svg viewBox="0 0 132 112" aria-hidden="true"><rect width="132" height="112" rx="10" fill="#f3dfbd"/><path d="M36 68L17 72 15 46" fill="none" stroke="#5b5fc7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="27" cy="63" rx="9.500" ry="7" fill="#5b5fc7"/><rect x="7" y="41" width="16" height="9" rx="4" fill="#ffb01f"/><rect x="7" y="33" width="16" height="12" rx="5" fill="#ffb01f"/><g transform="translate(132 0) scale(-1 1)"><path d="M36 68L17 72 15 46" fill="none" stroke="#5b5fc7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="27" cy="63" rx="9.500" ry="7" fill="#5b5fc7"/><rect x="7" y="41" width="16" height="9" rx="4" fill="#ffb01f"/><rect x="7" y="33" width="16" height="12" rx="5" fill="#ffb01f"/></g><rect x="32" y="34" width="68" height="58" rx="6" fill="#0d0d0d"/><rect x="37" y="39" width="58" height="48" rx="2.5" fill="#fdf0e6"/><path d="M28 92h76l10 9a2.400 2.400 0 0 1-1.600 4H19.6a2.400 2.400 0 0 1-1.600-4z" fill="#a9adb8"/><g style="--g2:#8f98b2"><rect x="58.0" y="44" width="3" height="36" rx="1.5" fill="var(--g2)"/><rect x="48" y="54.0" width="36" height="3" rx="1.5" fill="var(--g2)"/><rect x="64.5" y="44" width="3" height="36" rx="1.5" fill="var(--g2)"/><rect x="48" y="60.5" width="36" height="3" rx="1.5" fill="var(--g2)"/><rect x="71.0" y="44" width="3" height="36" rx="1.5" fill="var(--g2)"/><rect x="48" y="67.0" width="36" height="3" rx="1.5" fill="var(--g2)"/><rect x="53" y="49" width="26" height="26" rx="5" fill="#22313f"/><path transform="translate(66.0 62.0) scale(0.7647058823529411)" fill="#ffb01f" d="M3-13L-9 3h7l-3 11L8-3H1z"/></g></svg><span lang="fr">Votre ordinateur est assez puissant.</span><span lang="en">Your computer is powerful enough.</span></li><li><svg viewBox="0 0 132 112" aria-hidden="true"><rect width="132" height="112" rx="10" fill="#dcdcf3"/><use href="#f-camille" x="8" y="24" width="88" height="88"/><circle cx="101" cy="44" r="17" fill="#1a1b8f"/><path d="M93.35 44.34l5.44 5.78 9.86-11.56" fill="none" stroke="#fff" stroke-width="4.42" stroke-linecap="round" stroke-linejoin="round"/><circle cx="101" cy="84" r="15.500" fill="#fff" stroke="#8f98b2" stroke-width="2"/><path d="M95.500 78.500l11 11M106.500 78.500l-11 11" fill="none" stroke="#6b7280" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0v15.600l3.700-3.300 2.400 5.700 2.800-1.200-2.400-5.600h5z" transform="translate(107 48) scale(1.25)" fill="#0d0d0d" stroke="#fff" stroke-width="1.300"/></svg><span lang="fr">Vous gardez la main.</span><span lang="en">You stay in control.</span></li></ul></div>
   <ul class="good">
-    <li class="row"><div class="in"><h3><span lang="fr">un supercalculateur</span><span lang="en">a supercomputer</span></h3><b><span lang="fr">inutile.</span><span lang="en">no need.</span></b></div>
-      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4" width="17" height="6.800" rx="1.700"/><rect x="3.500" y="13.200" width="17" height="6.800" rx="1.700"/><path d="M7.300 7.400v.01M7.300 16.600v.01" stroke-width="2.200"/><path d="M11 7.400h6M11 16.600h6"/></svg><span lang="fr">Une IA géante en ligne travaille dans un centre de données.</span><span lang="en">A giant online AI works in a data centre.</span></p>
-      <p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18.500H6.900a4.200 4.200 0 0 1-.6-8.350 5.900 5.900 0 0 1 11.300-.9 4.700 4.700 0 0 1-.5 9.250H16"/><path d="M12 20.500v-7.800M9.200 15.300l2.800-2.800 2.800 2.800"/></svg><span lang="fr"><b>Vos données y partent aussi.</b></span><span lang="en"><b>Your data goes there too.</b></span></p></div></li>
     <li class="row"><div class="in"><h3><span lang="fr">deux petits modèles</span><span lang="en">two small models</span></h3><b><span lang="fr">suffisent.</span><span lang="en">are enough.</span></b></div>
-      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.700 4.300h14.600a1.700 1.700 0 0 1 1.700 1.700v9.500a1.700 1.700 0 0 1-1.700 1.700h-7.300l-4.300 3.600v-3.600h-3a1.700 1.700 0 0 1-1.700-1.700V6a1.700 1.700 0 0 1 1.700-1.700z"/><path d="M9.900 9a2.150 2.150 0 1 1 3.100 1.900c-.7.350-1 .7-1 1.300M12 14.400v.01"/></svg><span lang="fr"><b>L’un comprend les questions.</b> Un modèle environ 1 000 fois plus petit, que nous avons entraîné sur des formulaires.</span><span lang="en"><b>One understands the questions.</b> A model about 1,000 times smaller, which we trained on forms.</span></p>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.700 4.300h14.600a1.700 1.700 0 0 1 1.700 1.700v9.500a1.700 1.700 0 0 1-1.700 1.700h-7.300l-4.300 3.600v-3.600h-3a1.700 1.700 0 0 1-1.700-1.700V6a1.700 1.700 0 0 1 1.700-1.700z"/><path d="M9.900 9a2.150 2.150 0 1 1 3.100 1.900c-.7.350-1 .7-1 1.300M12 14.400v.01"/></svg><span lang="fr"><b>L’un comprend les champs.</b> Un modèle environ 1 000 fois plus petit qu’une IA géante en ligne, que nous avons entraîné sur des formulaires.</span><span lang="en"><b>One understands the fields.</b> A model about 1,000 times smaller than a giant online AI, which we trained on forms.</span></p>
       <p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 8V5.200a1.700 1.700 0 0 1 1.700-1.700H8M16 3.500h2.800a1.700 1.700 0 0 1 1.700 1.700V8M20.500 16v2.800a1.700 1.700 0 0 1-1.700 1.700H16M8 20.500H5.200a1.700 1.700 0 0 1-1.700-1.700V16M7.800 9.300h8.400M7.800 12h8.400M7.800 14.700h5"/></svg><span lang="fr"><b>L’autre lit vos papiers.</b> Une reconnaissance de caractères (OCR), réglée pour les documents administratifs.</span><span lang="en"><b>The other reads your papers.</b> Character recognition (OCR), tuned for official documents.</span></p></div></li>
     <li class="row"><div class="in"><h3><span lang="fr">un Mac M1 de 2020</span><span lang="en">a 2020 Mac, M1 chip</span></h3><b><span lang="fr">oui.</span><span lang="en">yes.</span></b></div>
-      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.300"/><path d="M12 13.500V9.600M9.700 2.800h4.600M12 2.800v3.400M18.300 6.300l1.400 1.400"/></svg><span lang="fr">Environ une demi-seconde pour une question inhabituelle.</span><span lang="en">About half a second for an unusual question.</span></p></div></li>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.300"/><path d="M12 13.500V9.600M9.700 2.800h4.600M12 2.800v3.400M18.300 6.300l1.400 1.400"/></svg><span lang="fr">Environ une demi-seconde pour un champ inhabituel.</span><span lang="en">About half a second for an unusual field.</span></p></div></li>
     <li class="row"><div class="in"><h3><span lang="fr">un PC à 8 Go de mémoire</span><span lang="en">a PC with 8 GB of memory</span></h3><b><span lang="fr">oui.</span><span lang="en">yes.</span></b></div>
       <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.500" y="5.500" width="13" height="13" rx="2.500"/><path d="M9 5.500V2.700M15 5.500V2.700M9 21.300v-2.800M15 21.300v-2.800M5.500 9H2.700M5.500 15H2.700M21.300 9h-2.800M21.300 15h-2.800"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/></svg><span lang="fr">Le processeur fait le même travail, plus lentement. Un Mac Intel aussi.</span><span lang="en">The processor does the same work, more slowly. So does an Intel Mac.</span></p></div></li>
     <li class="row mine"><div class="in"><h3><span lang="fr">la vôtre</span><span lang="en">yours</span></h3><b id="verdict"><button type="button" class="btn" id="check"><span lang="fr">Vérifier</span><span lang="en">Check</span></button></b></div>
       <div class="out" id="found" role="status"><p><span lang="fr">Votre navigateur connaît son système, sa puce et sa mémoire. La page les lit ici et ne les envoie nulle part.</span><span lang="en">Your browser knows its system, its chip and its memory. The page reads them here and sends them nowhere.</span></p></div></li>
+    <li class="row last-word"><div class="in"><b><span lang="fr">inutile :</span><span lang="en">not needed:</span></b><h3><span lang="fr">un supercalculateur.</span><span lang="en">a supercomputer.</span></h3></div>
+      <div class="out"><p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4" width="17" height="6.800" rx="1.700"/><rect x="3.500" y="13.200" width="17" height="6.800" rx="1.700"/><path d="M7.300 7.400v.01M7.300 16.600v.01" stroke-width="2.200"/><path d="M11 7.400h6M11 16.600h6"/></svg><span lang="fr">Une IA géante en ligne travaille dans un centre de données.</span><span lang="en">A giant online AI works in a data centre.</span></p>
+      <p class="duo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18.500H6.900a4.200 4.200 0 0 1-.6-8.350 5.900 5.900 0 0 1 11.300-.9 4.700 4.700 0 0 1-.5 9.250H16"/><path d="M12 20.500v-7.800M9.200 15.300l2.800-2.800 2.800 2.800"/></svg><span lang="fr"><b>Vos données y partent aussi.</b></span><span lang="en"><b>Your data goes there too.</b></span></p></div></li>
   </ul>
 </div></section>
 
@@ -733,11 +799,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <table role="table">
     <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col" class="us">Daily Flow</th><th role="columnheader" scope="col"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></th></tr></thead>
     <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Où travaille l’IA ?</span><span lang="en">Where does the AI work?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Sur votre ordinateur, même hors ligne.</span><span lang="en">On your computer, even offline.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Dans le cloud.</span><span lang="en">In the cloud.</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Que <span class="nw">voit-elle</span> ?</span><span lang="en">What does it see?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">La page que vous ouvrez. Ce qu’elle y lit ne quitte pas l’ordinateur.</span><span lang="en">The page you open. What it reads there does not leave the computer.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Les pages où elle travaille. Elles passent par le cloud.</span><span lang="en">The pages it works in. They go through the cloud.</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Qui valide ?</span><span lang="en">Who approves?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Vous, chaque valeur. L’envoi vous appartient, toujours.</span><span lang="en">You, every value. The sending is always yours.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Cela dépend du service et du mode choisi.</span><span lang="en">It depends on the service and the mode chosen.</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Combien pour remplir un formulaire en ligne ?</span><span lang="en">What does filling in an online form cost?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Rien : la version gratuite en remplit autant que vous voulez.</span><span lang="en">Nothing: the free edition fills in as many as you like.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Souvent un abonnement payant.</span><span lang="en">Often a paid plan.</span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Et à part les formulaires ?</span><span lang="en">And besides forms?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Les démarches administratives (bêta), et des <a href="#metier">compétences métier</a>.</span><span lang="en">French paperwork (beta), and <a href="#metier">professional skills</a>.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Écrire, chercher, analyser, coder.</span><span lang="en">Write, research, analyse, code.</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Où travaille l’IA ?</span><span lang="en">Where does the AI work?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr"><b>Sur votre ordinateur</b>, même hors ligne.</span><span lang="en"><b>On your computer</b>, even offline.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Dans le cloud.</span><span lang="en">In the cloud.</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Que <span class="nw">voit-elle</span> ?</span><span lang="en">What does it see?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">La page que vous ouvrez. Ce qu’elle y lit <b>ne quitte pas l’ordinateur</b>.</span><span lang="en">The page you open. What it reads there <b>does not leave the computer</b>.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Les pages où elle travaille. Elles passent par le cloud.</span><span lang="en">The pages it works in. They go through the cloud.</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Qui valide ?</span><span lang="en">Who approves?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr"><b>Vous</b>, chaque valeur. L’envoi vous appartient, toujours.</span><span lang="en"><b>You</b>, every value. The sending is always yours.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Cela dépend du service et du mode choisi.</span><span lang="en">It depends on the service and the mode chosen.</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Combien pour remplir un formulaire en ligne ?</span><span lang="en">What does filling in an online form cost?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr"><b>Rien</b> : la version gratuite en remplit autant que vous voulez.</span><span lang="en"><b>Nothing</b>: the free edition fills in as many as you like.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Souvent un abonnement payant.</span><span lang="en">Often a paid plan.</span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><span lang="fr">Et à part les formulaires ?</span><span lang="en">And besides forms?</span></th><td role="cell" class="us"><span class="n" aria-hidden="true">Daily Flow</span><span lang="fr">Les <b>démarches administratives</b> (bêta), et des <a href="#metier">compétences métier</a>.</span><span lang="en"><b>French paperwork</b> (beta), and <a href="#metier">professional skills</a>.</span></td><td role="cell"><span class="n" aria-hidden="true"><span lang="fr">Un assistant d’IA en ligne</span><span lang="en">An online AI assistant</span></span><span lang="fr">Écrire, chercher, analyser, coder.</span><span lang="en">Write, research, analyse, code.</span></td></tr>
     </tbody>
   </table>
   <p class="src"><span lang="fr">Assistant d’IA en ligne : un service généraliste, capable d’agir dans un navigateur. D’après l’aide publique de deux de ces services, consultée le 24 décembre 2026.</span><span lang="en">Online AI assistant: a general service that can act in a browser. From the public help pages of two such services, read on 24 December 2026.</span></p>
@@ -746,7 +812,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
 <section class="end"><div class="wrap">
   <h2><span lang="fr">À nous de répondre.</span><span lang="en">Our turn to answer.</span></h2>
   <div class="ours">
-    <div><h3><span lang="fr">Où vont vos réponses ?</span><span lang="en">Where do your answers go?</span></h3>
+    <div><h3><span lang="fr">Où vont vos informations ?</span><span lang="en">Where does your information go?</span></h3>
     <div>
       <p class="big"><span lang="fr">Nulle part sans votre accord.</span><span lang="en">Nowhere without your approval.</span></p>
       <p class="det" lang="fr">Votre navigateur peut enregistrer vos informations dans un compte en ligne. Daily Flow les garde sur votre ordinateur.</p><p class="det" lang="en">Your browser may save your details to an online account. Daily Flow keeps them on your computer.</p>
@@ -756,7 +822,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
         <div><h4><span lang="fr">L’extension</span><span lang="en">The extension</span></h4>
           <p lang="fr">Elle lit les pages que vous ouvrez pour y reconnaître les formulaires. Ce qu’elle lit ne quitte pas l’ordinateur.</p><p lang="en">It reads the pages you open to recognise forms in them. What it reads does not leave the computer.</p></div>
         <div><h4><span lang="fr">Les connexions</span><span lang="en">The connections</span></h4>
-          <p lang="fr">Télécharger l’IA, chercher une mise à jour, vérifier une licence Pro et, à votre demande, consulter l’annuaire public des entreprises. <a href="https://dailyflow.fr/confidentialite/#fr">Le détail</a></p><p lang="en">Downloading the AI, checking for an update, checking a Pro licence and, when you ask, looking a company up in the public register. <a href="https://dailyflow.fr/confidentialite/#en">The details</a></p></div>
+          <p lang="fr">Télécharger l’IA, chercher une mise à jour, vérifier une licence Plus et, à votre demande, consulter l’annuaire public des entreprises. <a href="https://dailyflow.fr/confidentialite/#fr">Le détail</a></p><p lang="en">Downloading the AI, checking for an update, checking a Plus licence and, when you ask, looking a company up in the public register. <a href="https://dailyflow.fr/confidentialite/#en">The details</a></p></div>
       </div>
     </div></div>
     <div><h3><span lang="fr">Et s’il se trompe ?</span><span lang="en">What if it is wrong?</span></h3>
@@ -767,18 +833,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     <div><h3><span lang="fr">Pour qui ?</span><span lang="en">For whom?</span></h3>
     <div>
       <p class="big"><span lang="fr">Vous, vos proches, votre entreprise, votre association.</span><span lang="en">You, your family, your company, your association.</span></p>
-      <p class="det" lang="fr">Version gratuite : 5 personnes, 1 entreprise, 1 association. Pro, bientôt, lèvera ces limites.</p><p class="det" lang="en">Free edition: 5 people, 1 company, 1 association. Pro, coming soon, will lift these limits.</p>
+      <p class="det" lang="fr">Version gratuite : 5 personnes, 1 entreprise, 1 association. La version Plus, bientôt, lèvera ces limites.</p><p class="det" lang="en">Free edition: 5 people, 1 company, 1 association. The Plus version, coming soon, will lift these limits.</p>
     </div></div>
     <div><h3><span lang="fr">Gratuit jusqu’à quand ?</span><span lang="en">Free until when?</span></h3>
     <div>
       <p class="big"><span lang="fr">Sans date de fin.</span><span lang="en">No end date.</span></p>
-      <p class="det" lang="fr">Autant de formulaires que vous voulez ; 5 scans ou photos lus tous les 30 jours, une limite que Pro lèvera.</p><p class="det" lang="en">As many forms as you like; 5 scans or photos read every 30 days, a limit Pro will lift.</p>
+      <p class="det" lang="fr">Autant de formulaires que vous voulez ; 5 scans ou photos lus tous les 30 jours, une limite que la version Plus lèvera.</p><p class="det" lang="en">As many forms as you like; 5 scans or photos read every 30 days, a limit the Plus version will lift.</p>
     </div></div>
   </div>
     <div class="last">
       <h2><span lang="fr">Le dernier clic est le vôtre.</span><span lang="en">The last click is yours.</span></h2>
-      <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="btn line" href="https://dailyflow.fr/pro/#fr">Pro, bientôt</a></p>
-      <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="btn line" href="https://dailyflow.fr/pro/#en">Pro, coming soon</a></p>
+      <p class="acts" lang="fr"><a class="btn" href="https://dailyflow.fr/telecharger/#fr">Télécharger</a><a class="btn line" href="https://dailyflow.fr/pro/#fr">Version Plus, bientôt</a></p>
+      <p class="acts" lang="en"><a class="btn" href="https://dailyflow.fr/download/">Download</a><a class="btn line" href="https://dailyflow.fr/pro/#en">Plus version, coming soon</a></p>
     </div>
   <dl class="need">
     <div><dt>Mac</dt><dd><span lang="fr">Puce Apple ou Intel, macOS 14 ou plus récent</span><span lang="en">Apple silicon or Intel, macOS 14 or later</span></dd></div>
@@ -807,13 +873,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <h3 class="wish"><span lang="fr">Dites-nous comment vous l’utiliseriez avec vos données professionnelles.</span><span lang="en">Tell us how you would use it with your professional data.</span></h3>
   <div class="reply" lang="fr" data-subject="Daily Flow avec nos données professionnelles" data-hello="Bonjour,">
     <p class="letter">Nous sommes <span class="nw"><span class="blank p2" data-ask="votre organisation" data-name="Votre organisation"></span>.</span> Chaque semaine, nous retapons <span class="nw"><span class="blank p3" data-ask="une donnée" data-name="Ce que vous retapez"></span>,</span> depuis <span class="nw"><span class="blank p1" data-ask="un document" data-name="Depuis quel document"></span>,</span> dans <span class="nw"><span class="blank p1" data-ask="un logiciel" data-name="Dans quel logiciel"></span>.</span></p>
-    <p class="eg"><span>Par exemple :</span><button type="button" data-eg="une mairie|des adresses|des courriers|notre registre">une mairie</button><button type="button" data-eg="un magasin|des références|des bons de livraison|notre logiciel de stock">un magasin</button><button type="button" data-eg="un centre de santé|des numéros|des cartes de mutuelle|un portail web">un centre de santé</button><button type="button" data-eg="un service du personnel|des dates d’entrée|des contrats|trois logiciels">un service du personnel</button></p>
+    <p class="eg"><span>Par exemple :</span><button type="button" data-eg="un magasin|des références|des bons de livraison|notre logiciel de stock"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-magasin"/></svg><b>un magasin</b></button><button type="button" data-eg="un service du personnel|des dates d’entrée|des contrats|trois logiciels"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-personnel"/></svg><b>un service du personnel</b></button><button type="button" data-eg="un centre de santé|des numéros|des cartes de mutuelle|un portail web"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-sante"/></svg><b>un centre de santé</b></button><button type="button" data-eg="une mairie|des adresses|des courriers|notre registre"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-mairie"/></svg><b>une mairie</b></button></p>
     <p class="post"><a class="btn" href="mailto:contact@dailyflow.fr?subject=Daily%20Flow%20avec%20nos%20donn%C3%A9es%20professionnelles&amp;body=Bonjour%2C%0D%0A%0D%0ANous%20sommes%20%5Bvotre%20organisation%5D.%20Chaque%20semaine%2C%20nous%20retapons%20%5Bune%20donn%C3%A9e%5D%2C%20depuis%20%5Bun%20document%5D%2C%20dans%20%5Bun%20logiciel%5D.%0D%0A">Nous l’écrire</a><span>Votre messagerie s’ouvre avec ce texte, et c’est vous qui l’envoyez. Ou écrivez à contact@dailyflow.fr. Décrivez vos données, sans les joindre.</span></p>
     <span class="vh" role="status"></span>
   </div>
   <div class="reply" lang="en" data-subject="Daily Flow with our professional data" data-hello="Hello,">
     <p class="letter">We are <span class="nw"><span class="blank p2" data-ask="your organisation" data-name="Your organisation"></span>.</span> Every week, we retype <span class="nw"><span class="blank p3" data-ask="some data" data-name="What you retype"></span>,</span> from <span class="nw"><span class="blank p1" data-ask="a document" data-name="From which document"></span>,</span> into <span class="nw"><span class="blank p1" data-ask="a program" data-name="Into which program"></span>.</span></p>
-    <p class="eg"><span>For example:</span><button type="button" data-eg="a town hall|addresses|letters|our register">a town hall</button><button type="button" data-eg="a shop|item codes|delivery notes|our stock software">a shop</button><button type="button" data-eg="a health centre|numbers|insurance cards|a portal">a health centre</button><button type="button" data-eg="an HR department|start dates|contracts|three programs">an HR department</button></p>
+    <p class="eg"><span>For example:</span><button type="button" data-eg="a shop|item codes|delivery notes|our stock software"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-magasin"/></svg><b>a shop</b></button><button type="button" data-eg="an HR department|start dates|contracts|three programs"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-personnel"/></svg><b>an HR department</b></button><button type="button" data-eg="a health centre|numbers|insurance cards|a portal"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-sante"/></svg><b>a health centre</b></button><button type="button" data-eg="a town hall|addresses|letters|our register"><svg viewBox="0 0 240 132" aria-hidden="true"><use href="#t-mairie"/></svg><b>a town hall</b></button></p>
     <p class="post"><a class="btn" href="mailto:contact@dailyflow.fr?subject=Daily%20Flow%20with%20our%20professional%20data&amp;body=Hello%2C%0D%0A%0D%0AWe%20are%20%5Byour%20organisation%5D.%20Every%20week%2C%20we%20retype%20%5Bsome%20data%5D%2C%20from%20%5Ba%20document%5D%2C%20into%20%5Ba%20program%5D.%0D%0A">Write to us</a><span>Your mail app opens with this text, and you send it yourself. Or write to contact@dailyflow.fr. Describe your data; please do not attach it.</span></p>
     <span class="vh" role="status"></span>
   </div>
@@ -825,7 +891,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   <div class="links">
     <a lang="fr" href="https://dailyflow.fr/aide/#fr">Aide</a><a lang="en" href="https://dailyflow.fr/aide/#en">Help</a>
     <a href="mailto:contact@dailyflow.fr">contact@dailyflow.fr</a>
-    <a href="https://www.linkedin.com/in/yoni-malka-61aa6463/" rel="noopener"><span lang="fr">Yoni Malka sur LinkedIn</span><span lang="en">Yoni Malka on LinkedIn</span></a>
+    <a href="https://www.linkedin.com/company/daily-flow" rel="noopener"><span lang="fr">Daily Flow sur LinkedIn</span><span lang="en">Daily Flow on LinkedIn</span></a>
     <a lang="fr" href="https://dailyflow.fr/confidentialite/#fr">Confidentialité</a><a lang="en" href="https://dailyflow.fr/confidentialite/#en">Privacy</a>
     <a lang="fr" href="https://dailyflow.fr/conditions/#fr">Conditions d’utilisation</a><a lang="en" href="https://dailyflow.fr/conditions/#en">Terms of use</a>
     <a lang="fr" href="https://dailyflow.fr/mentions-legales/#fr">Mentions légales</a><a lang="en" href="https://dailyflow.fr/mentions-legales/#en">Legal notice</a>
@@ -842,7 +908,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   var about = document.querySelector('meta[name="description"]');
   var WORDS = {
     fr: { title: document.title, about: about.content },
-    en: { title: "Daily Flow fills in your web forms, on your computer", about: "Daily Flow keeps your answers on your computer and suggests them in your web forms. You accept, you send. Free, for Mac and Windows." }
+    en: { title: "Daily Flow fills in your web forms, on your computer", about: "Daily Flow protects your personal data on your computer and fills in your web forms. You accept, you send. Free, for Mac and Windows." }
   };
 
   function setLang(lang) {
@@ -880,15 +946,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   var MISTAKES = /(saissisez|saisisser)(?=-)|(Unecessary|Unneccesary)(?=\.)/g, playing = new AbortController(), icon = $("df");
   icon.addEventListener("click", function () { joke(250); });
 
+  // Beside it, the household's papers: a heap until the mouse clicks the icon, or until the headline is left alone and they are in sight.
+  var desk = $("desk"), sorted = true, sight = false;
+  function sort() { if (sorted && sight) desk.classList.add("ok"); }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (seen) { sight = seen.pop().isIntersecting; sort(); }, { threshold: .6 }).observe(desk);
+
   function joke(wait) {
     playing.abort();
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce),(forced-colors:active)").matches) return;
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce),(forced-colors:active)").matches) return desk.classList.add("ok");
+    sorted = false;
+    desk.classList.remove("ok");
     var me = playing = new AbortController(), when = { capture: true, signal: me.signal }, wide = innerWidth;
     var said = document.querySelector('.said[lang="' + root.lang + '"]'), h = hands(said, me.signal);
     var eye = new IntersectionObserver(function (seen) { if (!seen.pop().isIntersecting) me.abort(); });
     me.signal.addEventListener("abort", function () {
       eye.disconnect();
       h.leave();
+      sorted = true;
+      sort();
       setTimeout(function () { if (playing.signal.aborted) root.dispatchEvent(new Event("quiet")); }, 400); // unless it starts again, in the other language
     });
     icon.disabled = false;
@@ -943,6 +1018,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     await h.during(300);
     await h.press(icon);
     h.fill();
+    sorted = true;
+    sort();
     await h.during(1000);
     h.hide();
     await h.during(250);
@@ -1110,23 +1187,29 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     takeAll.focus({ preventScroll: true });
   });
   tally();
-  // The reading plays once, when enough of the drawing is on screen; whoever asks for less movement finds it done. One animation
-  // at a time: where the headline shows too, it goes first, until it ends or the visitor scrolls.
+  // The reading plays once, when nearly all of the drawing is on screen (or most of the screen is the drawing) and the page has stopped
+  // moving: never while the visitor is still on the way to it. Whoever asks for less movement finds it done. One animation at a time:
+  // where the headline shows too, it goes first, until it ends or the visitor scrolls.
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches && stage.getBoundingClientRect().top > 0) {
     var acts = [stage, document.querySelector(".see h2")], acted = function (add, drop) { acts.forEach(function (a) { if (add) a.classList.add(add); a.classList.remove(drop); }); };
-    var near = false, from = scrollY, eye = new IntersectionObserver(function (seen) { near = seen.pop().isIntersecting; start(); }, { threshold: innerWidth > 900 ? .55 : .2 });
+    var near = false, from = scrollY, still = 0, eye = new IntersectionObserver(function (seen) {
+      var s = seen.pop();
+      near = s.intersectionRatio >= .8 || s.intersectionRect.height >= innerHeight * .6;
+      settle();
+    }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] });
+    var settle = function () { clearTimeout(still); if (near) still = setTimeout(start, 700); };
     var start = function () {
       if (!near || !playing.signal.aborted && Math.abs(scrollY - from) < 40) return;
       eye.disconnect();
-      removeEventListener("scroll", start);
-      root.removeEventListener("quiet", start);
+      removeEventListener("scroll", settle);
+      root.removeEventListener("quiet", settle);
       acted("play", "wait");
       setTimeout(rest, 7600);
     };
     acted("wait", "play");
     eye.observe(stage);
-    addEventListener("scroll", start, { passive: true });
-    root.addEventListener("quiet", start);
+    addEventListener("scroll", settle, { passive: true });
+    root.addEventListener("quiet", settle);
     // A transition still waiting for its turn outlives its class: it is cut first.
     var rest = function () { acted("now", "play"); void stage.offsetWidth; acted("", "now"); };
     stage.addEventListener("pointerdown", rest); // whoever acts before the end finds everything there
@@ -1183,7 +1266,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   function two(fr, en) { return '<span lang="fr">' + fr + '</span><span lang="en">' + en + "</span>"; }
 
   // One form: a suggestion waits for a click, or for « Valider les n suggestions ». thanks: what the site's own button answers.
-  function form(win, thanks) {
+  // then: what else on the page follows.
+  function form(win, thanks, then) {
     var at = function (c) { return win.querySelector(c); }, last = [], me = {};
     function offered() { return some(win.querySelectorAll(".fld[data-v]")); }
     function left() { return offered().filter(function (f) { return !isOn(f); }); }
@@ -1192,6 +1276,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
       offer(win, left().length);
       at(".sent").textContent = "";
       win.classList.remove("gone");
+      then();
     };
     me.say = function () {
       var n = offered().filter(isOn).length;
@@ -1256,7 +1341,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
   // Several people on one form. A block takes its answers from one profile; what that profile lacks stays empty,
   // and another person's block offers nothing until someone is chosen. An accepted answer stays, whoever is chosen next.
   var WHO = {"camille": {"name": "<span lang=\"fr\">Camille Moreau</span><span lang=\"en\">Hannah Thompson</span>", "mark": "<span lang=\"fr\">CM</span><span lang=\"en\">HT</span>", "first": "<span lang=\"fr\">Camille</span><span lang=\"en\">Hannah</span>", "last": "<span lang=\"fr\">Moreau</span><span lang=\"en\">Thompson</span>", "birth": "24/02/1988", "full": "<span lang=\"fr\">Camille Moreau</span><span lang=\"en\">Hannah Thompson</span>", "street": "<span lang=\"fr\">12 rue des Lilas</span><span lang=\"en\">12 Lilac Road</span>", "zip": "BS6 5MK", "phone": "<span lang=\"fr\">06 39 98 14 27</span><span lang=\"en\">+44 7700 900142</span>", "mail": "<span lang=\"fr\">camille.moreau@courriel.example</span><span lang=\"en\">hannah.thompson@mail.example</span>"}, "lou": {"name": "<span lang=\"fr\">Lou Moreau</span><span lang=\"en\">Lily Thompson</span>", "mark": "<span lang=\"fr\">LM</span><span lang=\"en\">LT</span>", "first": "<span lang=\"fr\">Lou</span><span lang=\"en\">Lily</span>", "last": "<span lang=\"fr\">Moreau</span><span lang=\"en\">Thompson</span>", "birth": "02/09/2017", "street": "<span lang=\"fr\">12 rue des Lilas</span><span lang=\"en\">12 Lilac Road</span>", "zip": "BS6 5MK"}, "odette": {"name": "<span lang=\"fr\">Odette Moreau</span><span lang=\"en\">Margaret Thompson</span>", "mark": "<span lang=\"fr\">OM</span><span lang=\"en\">MT</span>", "first": "<span lang=\"fr\">Odette</span><span lang=\"en\">Margaret</span>", "last": "<span lang=\"fr\">Moreau</span><span lang=\"en\">Thompson</span>", "birth": "21/06/1951", "street": "<span lang=\"fr\">4 place du Port</span><span lang=\"en\">4 Harbour Street</span>", "zip": "TR11 3CK", "phone": "<span lang=\"fr\">06 39 98 20 51</span><span lang=\"en\">+44 7700 900651</span>"}, "atelier": {"name": "<span lang=\"fr\">Atelier Moreau</span><span lang=\"en\">Thompson Studio</span>", "org": "<span lang=\"fr\">Atelier Moreau</span><span lang=\"en\">Thompson Studio</span>", "street": "<span lang=\"fr\">27 quai des Forges</span><span lang=\"en\">27 Foundry Lane</span>", "zip": "BS2 0KC", "phone": "<span lang=\"fr\">02 61 91 07 33</span><span lang=\"en\">+44 117 496 0733</span>", "mail": "<span lang=\"fr\">bonjour@atelier-moreau.example</span><span lang=\"en\">hello@thompson-studio.example</span>"}, "choeur": {"name": "<span lang=\"fr\">Chœur des Lilas</span><span lang=\"en\">Lilac Choir</span>", "org": "<span lang=\"fr\">Chœur des Lilas</span><span lang=\"en\">Lilac Choir</span>", "rna": "W001234567", "street": "<span lang=\"fr\">9 rue du Marché</span><span lang=\"en\">9 Market Street</span>", "zip": "BS1 4MC", "phone": "<span lang=\"fr\">02 61 91 04 12</span><span lang=\"en\">+44 117 496 0412</span>", "mail": "<span lang=\"fr\">contact@choeur.example</span><span lang=\"en\">contact@choir.example</span>"}}, list = $("who"), blockAsked = null;
-  var trip = form($("trip"), two("Le train part à votre clic\u00a0: Daily Flow n’appuie jamais sur «\u00a0Réserver\u00a0».", "The train leaves on your click: Daily Flow never presses “Book”.")), hall = form($("hall"));
+  var trip = form($("trip"), two("Le train part à votre clic\u00a0: Daily Flow n’appuie jamais sur «\u00a0Réserver\u00a0».", "The train leaves on your click: Daily Flow never presses “Book”."), ride), hall = form($("hall"));
+  // The journey is always tomorrow's, by the visitor's own calendar; without JavaScript it reads « demain ».
+  var day = new Date();
+  day.setDate(day.getDate() + 1);
+  each(document.querySelectorAll("[data-day]"), function (s) {
+    var date = day.toLocaleDateString(s.getAttribute("data-day"), { day: "numeric", month: "long" });
+    s.textContent = s.getAttribute("data-day") === "fr-FR" ? date.replace(/^1 /, "1er ") : date;
+  });
   function dress(block, who) {
     var key = who === "self" ? "camille" : who, person = WHO[key], pill = block.querySelector(".pp");
     var first = pill && person && who !== "self" ? person.first : "";
@@ -1274,6 +1366,20 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     pill.querySelector("span").innerHTML = who === "self" ? two("c’est vous", "that’s you") : who === "empty" ? two("laissé vide", "left empty")
       : person ? person.name : two("choisir un profil", "choose a profile");
   }
+  // The travellers beside the title and at the train's windows: whoever a block is given to, and a check when their answers are in. As on
+  // the form, what was accepted stays, whoever is chosen next.
+  function face(box, id) { if (box.getAttribute("data-f") !== id) { box.setAttribute("data-f", id); box.innerHTML = '<svg><use href="#f-' + id + '"/></svg>'; } }
+  function ride() {
+    each($("trip").querySelectorAll(".block"), function (b, i) {
+      var who = b.getAttribute("data-who"), id = who === "self" ? "camille" : who, person = WHO[id], r = $("riders").children[i], asked = some(b.querySelectorAll(".fld[data-v]"));
+      r.classList.toggle("in", asked.length > 0 && asked.every(isOn));
+      if (asked.some(isOn)) return;
+      r.classList.toggle("none", !person);
+      face(r.firstElementChild, person ? id : "vide");
+      $("trip").querySelectorAll(".seat")[i].setAttribute("href", person ? "#f-" + id : ""); // nobody yet: an empty window
+      r.lastElementChild.innerHTML = person ? person.first : two("Passager\u00a0" + (i + 1), "Passenger\u00a0" + (i + 1));
+    });
+  }
   each(document.querySelectorAll(".block"), function (b) { dress(b, b.getAttribute("data-who")); });
   each(document.querySelectorAll(".pp,.card"), function (b) { b.disabled = false; });
 
@@ -1287,7 +1393,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     ["lou", "odette"].forEach(function (id) {
       var p = WHO[id], other = some(block.parentNode.querySelectorAll('.block[data-who="' + id + '"][data-fr]')).filter(function (b) { return b !== block; })[0], note = "";
       if (other) note = two("déjà " + other.getAttribute("data-fr"), "already " + other.getAttribute("data-en"));
-      rows += row(id, p.mark, p.name, note);
+      rows += note ? row(id, p.mark, p.name, note) : row(id, p.mark, p.name).replace('class="pick"', 'class="pick free"'); // without a ticket yet: the one to choose
     });
     rows += row("self", WHO.camille.mark, two("C’est vous — ", "That’s you — ") + WHO.camille.name)
       + row("empty", "—", two("Laisser vide", "Leave empty"), '<span class="less">' + two("Daily Flow ne le proposera plus ici", "Daily Flow won’t suggest it here again") + "</span>")
@@ -1335,6 +1441,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     each(document.querySelectorAll(".card"), function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-card") === id)); });
     dress(block, id);
     block.classList.add("new");
+    var firm = !WHO[id].first, hat = $("hat").children; // Camille for an organisation, or a person alone
+    $("hat").classList.toggle("alone", !firm);
+    face(hat[0], firm ? "camille" : id);
+    if (firm) face(hat[1], id);
   }
   each(document.querySelectorAll(".card"), function (card) {
     card.addEventListener("click", function () { wear(card.getAttribute("data-card")); });
@@ -1365,13 +1475,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     }
     function plan(ms) { clearTimeout(timer); letter.classList.remove("turn"); if (seen && !held && !over) timer = setTimeout(next, ms); }
     function end() { over = true; plan(0); }
-    new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; plan(1200); }, { threshold: .6 }).observe(letter);
+    new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; reply.classList.toggle("seen", seen); plan(1200); }, { threshold: .6 }).observe(letter);
     var row = reply.querySelector(".eg");
     row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { held = true; plan(0); } });
     row.addEventListener("pointerleave", function () { held = false; plan(1200); });
     reply.addEventListener("pointerdown", end);
     reply.addEventListener("focusin", end);
     ["input", "click"].forEach(function (what) { reply.addEventListener(what, function (e) { if (what === "input" || e.target.closest("[data-eg]")) { end(); show(-1); } }); });
+    return function (n) { at = n; show(n); }; // an example is pointed at: the hints go on from there
   }
 
   // Our last question. Its blanks are filled by hand or from an example, and the message follows; the page sends nothing: the visitor's own mail does.
@@ -1379,14 +1490,26 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     var letter = reply.querySelector(".letter"), gaps = letter.querySelectorAll(".blank"), eg = reply.querySelectorAll("[data-eg]"), mail = reply.querySelector(".post a"), wide = 0;
     function tidy(s) { return s.replace(/\s+/g, " ").trim(); }
     function read(g) { return tidy(g.innerText); }
+    function pick(b) { eg.forEach(function (o) { o.classList.toggle("picked", o === b); o.setAttribute("aria-pressed", String(o === b)); }); } // no longer true once a blank is rewritten
+    pick(null);
     function put(blanks, b) { b.dataset.eg.split("|").forEach(function (words, i) { blanks[i].textContent = words; }); }
     function follow() {
       var copy = letter.cloneNode(true);
       copy.querySelectorAll(".blank").forEach(function (g, i) { g.textContent = read(gaps[i]) || "[" + g.dataset.ask + "]"; });
       mail.href = "mailto:contact@dailyflow.fr?subject=" + encodeURIComponent(reply.dataset.subject) + "&body=" + encodeURIComponent(reply.dataset.hello + "\r\n\r\n" + tidy(copy.textContent) + "\r\n");
+      wait();
       return tidy(copy.textContent);
     }
+    // The cursor waits in the first blank still empty; with none left, the button takes the check.
+    function wait() {
+      var left = [].filter.call(gaps, function (g) { return !read(g); });
+      gaps.forEach(function (g) { g.classList.toggle("next", g === left[0]); });
+      mail.classList.toggle("ready", !left.length);
+    }
+    function turn(i, ms) { gaps[i].parentNode.style.setProperty("--wait", ms + "ms"); }
+    letter.addEventListener("focusout", function (e) { if (!letter.contains(e.relatedTarget) && mail.classList.contains("ready")) reply.querySelector("[role=status]").textContent = follow(); });
     gaps.forEach(function (g, i) {
+      g.insertAdjacentHTML("afterend", '<i class="noted ' + g.classList[1] + '" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12.6l3.4 3.400 6.600-7.400"/></svg></i>');
       try { g.contentEditable = "plaintext-only"; } catch (err) { g.contentEditable = "true"; }
       var said = { role: "textbox", "aria-label": g.dataset.name, "aria-placeholder": g.dataset.ask, autocapitalize: "none", enterkeyhint: gaps[i + 1] ? "next" : "done", spellcheck: "false" };
       for (var k in said) g.setAttribute(k, said[k]);
@@ -1397,17 +1520,46 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
       });
       g.addEventListener("input", function () {
         if (!read(g)) g.textContent = "";
-        g.style.setProperty("--wait", "0ms");
+        turn(i, 0);
         g.classList.toggle("on", !!read(g));
+        pick(null);
         follow();
       });
     });
-    eg.forEach(function (b) {
+    wait();
+    // Pointing at an example, with a mouse or the Tab key, tries its words on the sentence; leaving puts back what was there, and the message
+    // never knew. The visitor's own words are left alone.
+    var kept = null, hint = null;
+    function attempt(b, n) {
+      if (!kept) {
+        var now = [].map.call(gaps, function (g) { return [g.textContent, g.classList.contains("on")]; });
+        if (letter.contains(document.activeElement) || !reply.querySelector(".picked") && now.some(function (w) { return w[1]; })) return;
+        kept = now;
+      }
+      if (hint && !kept.some(function (w) { return w[1]; })) hint(n);
+      letter.classList.add("try");
+      gaps.forEach(function (g, i) { turn(i, 0); g.classList.add("on"); });
+      put(gaps, b);
+    }
+    function restore() {
+      letter.classList.remove("try");
+      if (kept) kept.forEach(function (w, i) { gaps[i].textContent = w[0]; gaps[i].classList.toggle("on", w[1]); });
+      kept = null;
+    }
+    reply.querySelector(".eg").addEventListener("pointerleave", restore);
+    reply.querySelector(".eg").addEventListener("focusout", restore);
+    letter.addEventListener("focusin", restore);
+    eg.forEach(function (b, n) {
+      b.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") attempt(b, n); });
+      b.addEventListener("focus", function () { if (b.matches(":focus-visible")) attempt(b, n); });
       b.addEventListener("click", function () {
-        gaps.forEach(function (g, i) { g.classList.remove("on"); g.style.setProperty("--wait", i * 110 + "ms"); });
+        kept = null;
+        letter.classList.add("try");
         put(gaps, b);
-        void letter.offsetWidth; // so that the colour is poured again
-        gaps.forEach(function (g) { g.classList.add("on"); });
+        pick(b);
+        void letter.offsetWidth; // so that the checks are drawn again
+        letter.classList.remove("try");
+        gaps.forEach(function (g, i) { turn(i, i * 110); g.classList.add("on"); });
         reply.querySelector("[role=status]").textContent = follow();
       });
     });
@@ -1424,7 +1576,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color
     }
     if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(room); }).observe(reply);
     if (document.fonts) document.fonts.ready.then(function () { wide = 0; room(); });
-    parade(reply, letter, gaps, eg);
+    hint = parade(reply, letter, gaps, eg);
   });
 })();
 </script>

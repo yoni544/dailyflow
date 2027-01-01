@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide — Daily Flow</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Installer Daily Flow, relier l'extension, retrouver ses données, signaler un problème.">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dailyflow.fr/avant-premiere/aide/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
+:root{
+  color-scheme:light dark;
+  --bg:#f6f5f2;--surface:#fefdfb;--raised:#ecebe7;
+  --text:#0d0d0d;--text2:#292929;--muted:#525252;
+  --btn:#0d0d0d;--btn-hover:#333;--btn-fg:#fefdfb;
+  --indigo:#1a1b8f;--focus:#6b6aff;--line:rgba(13,13,13,.14);--line2:rgba(13,13,13,.28);
+  --b1:#1a1b8f;--b2:#ff5a5f;--b3:#ffb01f;--letters:#0b0d17;
+  --w1:#d8d7e5;--w2:#f8d6d5;--w3:#f8e4bf;
+  --wait:#626208;--sel:#c5c4f7;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d0d0d;--surface:#161616;--raised:#222;
+  --text:#f5f5f3;--text2:#d7d7d7;--muted:#a4a4a4;
+  --btn:#f5f5f3;--btn-hover:#d1d1d1;--btn-fg:#0d0d0d;
+  --indigo:#a9abff;--focus:#7c7ff0;--line:rgba(245,245,243,.18);--line2:rgba(245,245,243,.32);
+  --b1:#5c5fe2;--b2:#e3797d;--b3:#f1c757;--letters:#fff;
+  --w1:#23234a;--w2:#402729;--w3:#3d331b;
+  --wait:#e6e632;--sel:#3f4073;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text2);font:400 17px/1.55 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,h3{color:var(--text);font-weight:675;text-wrap:balance}
+a{color:var(--indigo);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+strong{font-weight:650;color:var(--text)}
+code{font-size:15px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.defs{position:absolute;width:0;height:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;padding:8px 14px;border-radius:8px;background:var(--btn);color:var(--btn-fg)}
+.skip:focus{top:8px}
+.one main>div>section:not(.on){display:none}
+section[lang]{scroll-margin-top:240px} 
+html[lang=fr] :is(.skip,.top nav,footer) [lang=en],html[lang=en] :is(.skip,.top nav,footer) [lang=fr]{display:none}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:block;padding:8px 0;line-height:0;margin-right:auto}
+.logo svg{height:20px;width:auto;overflow:visible}
+.lockup .b1{fill:var(--b1)}.lockup .b2{fill:var(--b2)}.lockup .b3{fill:var(--b3)}.lockup .w{fill:var(--letters)}
+.top nav{display:flex;gap:20px}
+.top a:not(.logo){padding:4px 0;color:var(--text);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.top nav a:hover{text-decoration:underline}
+.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lang{display:flex;gap:2px}
+.top .lang a{padding:4px 8px;border:1px solid transparent;border-radius:6px;font-size:13px;color:var(--muted)}
+.top .lang a[aria-current]{color:var(--text);border-color:var(--line)}
+.btn{display:inline-block;padding:12px 22px;border:1px solid var(--line2);border-radius:8px;color:var(--text);font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;transition:background 140ms}
+.btn:hover{background:var(--raised)}
+.open{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end;padding-top:56px}
+h1{font-size:clamp(44px,7.4vw,104px);line-height:.98;letter-spacing:-.045em}
+.lead{font-size:20px;line-height:1.5;text-wrap:pretty}
+.sub{margin-top:8px;font-size:15px;color:var(--muted)}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:56px;border-bottom:1px solid var(--line)}
+.toc>div{display:grid;grid-template-columns:148px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 24px;padding:26px 0 28px;border-top:1px solid var(--line)}
+.pic{display:block;width:100%;aspect-ratio:132/112}
+.f-h{fill:var(--h)}.f-k{fill:var(--k)}.f-t{fill:var(--t)}.f-o{fill:var(--o)}.f-g{fill:none;stroke:#4a3a30;stroke-width:.9;stroke-linecap:round}
+.toc .pic{grid-row:1/3}
+.toc h2{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+.toc ul{margin-top:8px;list-style:none}
+.toc li{padding:4px 0;line-height:1.4;text-wrap:pretty}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px;font-weight:600;color:var(--text)}
+.part{display:flex;align-items:center;gap:22px;margin-top:104px;font-size:clamp(34px,4.7vw,60px);line-height:1.04;letter-spacing:-.045em}
+.part .pic{flex:none;width:104px}
+.rows{margin-top:36px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px 56px;padding:30px 0 34px;border-top:1px solid var(--line);scroll-margin-top:12px}
+article:last-child{border-bottom:1px solid var(--line)}
+article h3{font-size:24px;line-height:1.25;letter-spacing:-.025em}
+article>div{max-width:42em;padding-top:2px}
+article :is(p,li){text-wrap:pretty}
+article>div>*+*{margin-top:12px}
+article ul{list-style:disc;padding-left:1.2em}
+article ol{list-style:decimal;padding-left:1.4em}
+article li+li{margin-top:6px}
+article:target h3{text-decoration:underline;text-decoration-color:var(--b3);text-decoration-thickness:4px;text-underline-offset:7px;text-decoration-skip-ink:none}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color:var(--muted)}
+.pub{margin-bottom:12px;color:var(--text2)}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.links a{padding:3px 0;color:var(--text)}
+@media (max-width:1000px){
+  .open,.toc{grid-template-columns:minmax(0,1fr)}
+  article{display:block}article>div{margin-top:10px}
+}
+@media (max-width:700px){
+  body{font-size:16px}.wrap{padding:0 20px}
+  .top .wrap{gap:12px;height:56px}.top nav{gap:12px}.logo svg{height:18px}.top a:not(.logo){font-size:14px}.top .get{display:none} 
+  .open{padding-top:28px}.lead{font-size:18px}
+  .toc{margin-top:36px}.toc>div{grid-template-columns:84px minmax(0,1fr);gap:0 16px;padding:20px 0 22px}
+  .toc h2{font-size:19px}.toc li{padding:6px 0}
+  .part{margin-top:72px;gap:16px}.part .pic{width:72px}
+  .rows{margin-top:24px}article{padding:22px 0 26px}article h3{font-size:21px}
+  footer{margin-top:72px}
+}
+@media (max-width:360px){.top nav{display:none}} 
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs><clipPath id="round"><circle cx="20" cy="20" r="20"/></clipPath><symbol id="s1" viewBox="0 0 132 112"><rect width="132" height="112" rx="10" fill="#d5deea"/><rect x="24" y="34" width="84" height="58" rx="6" fill="#0d0d0d"/><rect x="29" y="39" width="74" height="48" rx="2.5" fill="#fdf0e6"/><rect x="41" y="76" width="50" height="6" rx="3" fill="#e6d3bf"/><rect x="41" y="76" width="32" height="6" rx="3" fill="#1a1b8f"/><path d="M20 92h92l10 9a2.400 2.400 0 0 1-1.600 4H11.6a2.400 2.400 0 0 1-1.600-4z" fill="#a9adb8"/><path d="M59 14h14v28h11L66 62 48 42h11z" fill="#ffb01f"/></symbol><symbol id="s2" viewBox="0 0 132 112"><rect width="132" height="112" rx="10" fill="#f3dfbd"/><rect x="8" y="26" width="54" height="60" rx="6" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><path d="M8 32a6 6 0 0 1 6-6h42a6 6 0 0 1 6 6v6H8z" fill="#22313f"/><circle cx="15" cy="32" r="1.8" fill="#ff5a5f"/><circle cx="21" cy="32" r="1.8" fill="#ffb01f"/><rect x="15" y="46" width="38" height="7" rx="2" fill="#fff" stroke="#8f98b2" stroke-width="1.2"/><rect x="15" y="58" width="38" height="7" rx="2" fill="#fff" stroke="#8f98b2" stroke-width="1.2"/><rect x="15" y="70" width="38" height="7" rx="2" fill="#fff" stroke="#8f98b2" stroke-width="1.2"/><rect x="76" y="32" width="48" height="48" rx="12" fill="#fdf0e6" stroke="#22263a" stroke-opacity=".16"/><rect x="85" y="44.5" width="30" height="5.4" rx="2.7" fill="#1a1b8f"/><rect x="85" y="53.5" width="21" height="5.4" rx="2.7" fill="#ff5a5f"/><rect x="85" y="62.5" width="10" height="5.4" rx="2.7" fill="#ffb01f"/><path d="M56 56H82" fill="none" stroke="#22313f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="69" cy="56" r="12" fill="#1a1b8f"/><path d="M63.6 56.24l3.84 4.08 6.959999999999999-8.16" fill="none" stroke="#fff" stroke-width="3.12" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s3" viewBox="0 0 132 112"><rect width="132" height="112" rx="10" fill="#dcdcf3"/><rect x="24" y="12" width="84" height="92" rx="6" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><rect x="34" y="22" width="32" height="6" rx="3" fill="#22313f"/><rect x="34" y="36" width="64" height="14" rx="3" fill="#fff" stroke="#8f98b2" stroke-width="1.3"/><rect x="40" y="40.6" width="46" height="5" rx="2.5" fill="#1a1b8f"/><rect x="34" y="57" width="64" height="14" rx="3" fill="#fff" stroke="#8f98b2" stroke-width="1.3"/><rect x="40" y="61.6" width="34" height="5" rx="2.5" fill="#ff5a5f"/><rect x="34" y="78" width="64" height="14" rx="3" fill="#fff" stroke="#8f98b2" stroke-width="1.3"/><rect x="40" y="82.6" width="20" height="5" rx="2.5" fill="#ffb01f"/><circle cx="104" cy="85" r="13" fill="#1a1b8f"/><path d="M98.15 85.26l4.16 4.42 7.539999999999999-8.84" fill="none" stroke="#fff" stroke-width="3.38" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0v15.600l3.700-3.300 2.400 5.700 2.800-1.200-2.400-5.600h5z" transform="translate(107 88) scale(1.25)" fill="#0d0d0d" stroke="#fff" stroke-width="1.300"/></symbol><symbol id="s4" viewBox="0 0 132 112"><rect width="132" height="112" rx="10" fill="#d5deea"/><rect x="26" y="26" width="80" height="62" rx="6" fill="#0d0d0d"/><rect x="31" y="31" width="70" height="52" rx="2.5" fill="#fdf0e6"/><rect x="35" y="36" width="27" height="39" rx="3.500" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><svg x="42" y="41" width="13" height="13" viewBox="0 0 24 24" fill="#5b5fc7" style="--o:#5b5fc788"><circle cx="12" cy="7.5" r="4.5"/><path class="f-o" d="M3 22c0-6 4-8.5 9-8.500s9 2.5 9 8.500z"/></svg><rect x="41" y="60.0" width="15" height="2.6" rx="1.3" fill="#1a1b8f"/><rect x="41" y="64.6" width="10.5" height="2.6" rx="1.3" fill="#ff5a5f"/><rect x="41" y="69.2" width="5.3999999999999995" height="2.6" rx="1.3" fill="#ffb01f"/><rect x="69" y="36" width="27" height="39" rx="3.500" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><svg x="76" y="41" width="13" height="13" viewBox="0 0 24 24" fill="#3f86b8" style="--o:#3f86b888"><path class="f-o" d="M12 2c4 5 7 8.3 7 12.500a7 7 0 0 1-14 0C5 10.3 8 7 12 2z"/><path d="M12 2c4 5 7 8.3 7 12.500a7 7 0 0 1-7 7z"/></svg><rect x="75" y="60.0" width="15" height="2.6" rx="1.3" fill="#1a1b8f"/><rect x="75" y="64.6" width="10.5" height="2.6" rx="1.3" fill="#ff5a5f"/><rect x="75" y="69.2" width="5.3999999999999995" height="2.6" rx="1.3" fill="#ffb01f"/><path d="M22 88h88l10 9a2.400 2.400 0 0 1-1.600 4H13.6a2.400 2.400 0 0 1-1.600-4z" fill="#a9adb8"/><circle cx="104" cy="82" r="14" fill="#1a1b8f"/><g transform="translate(95.5 70) scale(0.78)"><path d="M5 11V8a6 6 0 0 1 12 0v3" fill="none" stroke="#ffb01f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="10" width="20" height="15" rx="3" fill="#ffb01f"/><circle cx="11" cy="16" r="2.2" fill="#22263a"/><rect x="10" y="16.5" width="2" height="4.6" rx="1" fill="#22263a"/></g></symbol><symbol id="s5" viewBox="0 0 132 112"><rect width="132" height="112" rx="10" fill="#f8d6d5"/><circle cx="37.0" cy="39.0" r="27.5" fill="#fff"/><circle cx="37.0" cy="39.0" r="25.0" fill="#f1dfbd"/><svg x="12" y="14" width="50" height="50" viewBox="0 0 40 40" style="--h:#5d3a1e;--k:#f3c9a0;--t:#5b5fc7"><g clip-path="url(#round)"><path class="f-h" d="M10.8 17.500C10.8 11 14.5 7 20 7s9.2 4 9.2 10.500V29c0 1.7-1.2 3-3 3H13.800c-1.8 0-3-1.3-3-3z"/><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><path class="f-h" d="M12.8 18.500C12 11.5 15.2 8.5 20 8.500s8 3 7.2 10c-3.3-.7-6.2-2.6-8-5.7-1.2 2.7-3.3 4.9-6.4 5.700z"/><path d="M15.300 30.400q4.700 7.600 9.400 0" fill="none" stroke="#f2b632" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="34.9" r="1.1" fill="#f2b632"/></g></svg><circle cx="95.0" cy="39.0" r="27.5" fill="#fff"/><circle cx="95.0" cy="39.0" r="25.0" fill="#f1dfbd"/><svg x="70" y="14" width="50" height="50" viewBox="0 0 40 40" style="--h:#c9c5c0;--k:#f0cba8;--t:#8a6bb0"><g clip-path="url(#round)"><circle class="f-h" cx="20" cy="13.5" r="8.6"/><circle class="f-h" cx="12.2" cy="18.8" r="3.5"/><circle class="f-h" cx="27.8" cy="18.8" r="3.5"/><circle class="f-h" cx="12.5" cy="13.3" r="3.7"/><circle class="f-h" cx="27.5" cy="13.3" r="3.7"/><circle class="f-h" cx="16.3" cy="8.7" r="3.9"/><circle class="f-h" cx="23.7" cy="8.7" r="3.9"/><path class="f-t" d="M4.5 43c0-8.5 6-13 15.5-13s15.5 4.5 15.5 13z"/><path class="f-k" d="M16.8 22h6.400v8.200c0 1.9-1.4 3.2-3.2 3.200s-3.2-1.3-3.2-3.200z"/><ellipse class="f-k" cx="20" cy="17.5" rx="7" ry="8"/><path class="f-h" d="M12.9 16C13 11.5 16 9.5 20 9.500s7 2 7.1 6.500c-2.2.2-3.9-.6-4.9-2.2-2 1.9-6 2.7-9.3 2.200z"/><g class="f-g"><circle cx="16.7" cy="18" r="2.5"/><circle cx="23.3" cy="18" r="2.5"/><path d="M19.2 17.700h1.600M14.2 17.500l-1.3-.5M25.8 17.500l1.3-.5"/></g><circle cx="15.2" cy="31.2" r="0.95" fill="#fff"/><circle cx="16.4" cy="33" r="0.95" fill="#fff"/><circle cx="18.1" cy="34.2" r="0.95" fill="#fff"/><circle cx="20" cy="34.6" r="0.95" fill="#fff"/><circle cx="21.9" cy="34.2" r="0.95" fill="#fff"/><circle cx="23.6" cy="33" r="0.95" fill="#fff"/><circle cx="24.8" cy="31.2" r="0.95" fill="#fff"/></g></svg><circle cx="116" cy="22" r="9" fill="#1a1b8f"/><path d="M116 17.500v9M111.500 22h9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(36 78) rotate(0) scale(1.4)"><path fill-rule="evenodd" fill="#ffb01f" d="M10 0a10 10 0 0 1 9.700 7.500H44V20h-5v-5h-4v4h-5v-6.500H19.700A10 10 0 1 1 10 0zm0 6.200a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600z"/></g></symbol><symbol id="s6" viewBox="0 0 132 112"><rect width="132" height="112" rx="10" fill="#f3dfbd"/><rect x="18" y="44" width="82" height="54" rx="6" fill="#fff" stroke="#22263a" stroke-opacity=".22"/><path d="M22 49l37 28 37-28" fill="none" stroke="#8f98b2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="64" y="10" width="54" height="44" rx="12" fill="#1a1b8f"/><path d="M76 50v15l15-13z" fill="#1a1b8f"/><path d="M84 27a7 7 0 1 1 10.500 6c-2.600 1.500-3.500 2.600-3.500 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="45" r="2.6" fill="#ffb01f"/></symbol></defs></svg>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><svg class="lockup" viewBox="0 0 644.3 86" role="img" aria-label="Daily Flow"><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" class="b1"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" class="b2"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" class="b3"/><g class="w"><path d="M125.7 81V4.4H153.6Q163.6 4.4 171 8.7Q178.4 13 182.5 21.5Q186.6 30 186.6 42.7Q186.6 55.5 182.5 64Q178.4 72.5 171 76.7Q163.6 81 153.6 81ZM140.2 68.2H153.6Q158.9 68.2 162.9 66Q166.9 63.9 169.1 59.5Q171.2 55.2 171.2 48.7V36.7Q171.2 30.1 169.1 25.8Q166.9 21.6 162.9 19.4Q158.9 17.3 153.6 17.3H140.2Z"/><path d="M250.3 81H242.5Q239.3 81 236.9 79.5Q234.4 78 233.1 75.2Q232.2 73.4 231.9 71.1H231.2Q229.8 76.6 225.4 79.5Q220.9 82.3 214.6 82.3Q205.8 82.3 201.1 77.7Q196.4 73 196.4 65.4Q196.4 59.5 199.3 55.7Q202.2 51.8 207.6 49.8Q213.1 47.9 220.8 47.9H230.6V43.7Q230.6 39 228.1 36.3Q225.5 33.6 219.9 33.6Q215 33.6 212 35.8Q209 37.9 206.9 40.9L198.5 33.4Q201.7 28.5 207 25.4Q212.3 22.4 220.9 22.4Q232.4 22.4 238.5 27.7Q244.6 33.1 244.6 42.8V69.8H250.3ZM230.6 56.3H221.6Q216.1 56.3 213.4 58.1Q210.6 59.9 210.6 63.3V65.2Q210.6 68.6 212.9 70.4Q215.2 72.1 219.3 72.1Q222.5 72.1 225 71.2Q227.5 70.3 229 68.4Q230.6 66.5 230.6 63.9Z"/><path d="M275.7 81H261.7V23.7H275.7Z"/><path d="M313.5 81H306Q298.8 81 295.3 77.4Q291.9 73.8 291.9 67.2V-0.2H305.9V69.8H313.5Z"/><path d="M348.4 54 358.4 23.7H371.7L348.6 91.1Q347.2 95.2 345.2 97.9Q343.2 100.5 340.1 101.7Q337 102.9 332.2 102.9H323.8V91.8H334.1L336.7 83.7L316.3 23.7H330.2L340.2 54L343.9 68.5H344.5Z"/><path d="M422 81H407.6V4.4H456.8V17.3H422V35.9H452.3V48.7H422Z"/><path d="M491.6 81H484.1Q476.9 81 473.4 77.4Q470 73.8 470 67.2V-0.2H484V69.8H491.6Z"/><path d="M525 82.3Q516.8 82.3 510.9 78.6Q504.9 75 501.7 68.2Q498.5 61.5 498.5 52.3Q498.5 43.1 501.7 36.4Q504.9 29.7 510.9 26.1Q516.8 22.4 525 22.4Q533.2 22.4 539.2 26.1Q545.1 29.7 548.3 36.4Q551.6 43.1 551.6 52.3Q551.6 61.5 548.3 68.2Q545.1 75 539.2 78.6Q533.2 82.3 525 82.3ZM525 71Q530.5 71 533.7 67.6Q536.9 64.1 536.9 57.7V47Q536.9 40.5 533.7 37.1Q530.5 33.7 525 33.7Q519.6 33.7 516.4 37.1Q513.1 40.5 513.1 47V57.7Q513.1 64.1 516.4 67.6Q519.6 71 525 71Z"/><path d="M573.2 81 557.4 23.7H571L576.7 47.3L581.3 67H581.6L586.9 47.3L593.7 23.7H606.4L613.3 47.3L618.7 67H619L623.5 47.3L629.3 23.7H642.3L626.7 81H611.5L604.2 55.8L599.9 40.2H599.6L595.4 55.8L588.1 81Z"/></g><circle cx="268.71" cy="10.44" r="8.19" class="b2"/><linearGradient id="logo-inset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity="0.103"/><stop offset="0.05" stop-color="#000000" stop-opacity="0.064"/><stop offset="0.105" stop-color="#000000" stop-opacity="0.019"/><stop offset="0.21" stop-color="#000000" stop-opacity="0"/><stop offset="0.89" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.947" stop-color="#FFFFFF" stop-opacity="0.016"/><stop offset="0.975" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.081"/></linearGradient><rect x="0" y="4.44" width="94.72" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="32.51" width="66.06" height="20.42" rx="10.21" fill="url(#logo-inset)"/><rect x="0" y="60.58" width="31.16" height="20.42" rx="10.21" fill="url(#logo-inset)"/><circle cx="268.71" cy="10.44" r="8.19" fill="url(#logo-inset)"/></svg></a>
+<nav aria-label="Daily Flow"><a lang="fr" href="/telecharger/#fr" class="get">Télécharger</a><a lang="en" href="/telecharger/#en" class="get">Download</a><a lang="fr" href="/pro/#fr">Version Plus</a><a lang="en" href="/pro/#en">Plus version</a><a lang="fr" href="/avant-premiere/aide/#fr" aria-current="page">Aide</a><a lang="en" href="/avant-premiere/aide/#en" aria-current="page">Help</a></nav>
+<div class="lang" role="group" aria-label="Langue / Language"><a href="#fr" hreflang="fr">FR</a><a href="#en" hreflang="en">EN</a></div>
+</div></header>
+<main class="help" id="main"><div class="wrap">
+<section id="fr" lang="fr" data-title="Aide — Daily Flow">
+<div class="open"><h1>Une question&nbsp;?</h1>
+<div><p class="lead">Les réponses, de l'installation à la version Plus.</p>
+<p class="sub">Mis à jour le <time datetime="2027-01-01">1er janvier 2027</time></p></div></div>
+<nav class="toc" aria-label="Liste des questions">
+<div><svg class="pic" aria-hidden="true"><use href="#s1"/></svg><h2>Installer</h2><ul>
+<li><a href="#installer">Comment installer Daily Flow&nbsp;?</a></li>
+<li><a href="#navigateurs">Avec quels navigateurs Daily Flow fonctionne-t-il&nbsp;?</a></li>
+<li><a href="#premier-demarrage">Que se passe-t-il à la première ouverture&nbsp;?</a></li>
+<li><a href="#modele-non-telecharge">Le modèle d'IA n'a pas pu être téléchargé</a></li>
+<li><a href="#windows-derniere-etape">Windows&nbsp;: «&nbsp;La dernière étape de l'installation a échoué&nbsp;»</a></li>
+<li><a href="#langue">Comment changer la langue&nbsp;?</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s2"/></svg><h2>Relier l'extension et l'application</h2><ul>
+<li><a href="#application-absente">L'extension affiche «&nbsp;Application absente&nbsp;»</a></li>
+<li><a href="#application-a-mettre-a-jour">L'extension affiche «&nbsp;Application à mettre à jour&nbsp;»</a></li>
+<li><a href="#navigateur-non-relie">Le navigateur n'est pas relié à Daily Flow</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s3"/></svg><h2>Remplir un formulaire</h2><ul>
+<li><a href="#rien-n-est-propose">Rien n'est proposé sur une page</a></li>
+<li><a href="#proposition-inexacte">Une proposition est inexacte</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s4"/></svg><h2>Vos données</h2><ul>
+<li><a href="#mes-donnees">Où sont mes données&nbsp;?</a></li>
+<li><a href="#sauvegarde">Comment faire une sauvegarde&nbsp;?</a></li>
+<li><a href="#autre-ordinateur">Comment retrouver mes données sur un autre ordinateur&nbsp;?</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s5"/></svg><h2>Édition gratuite et version Plus</h2><ul>
+<li><a href="#edition-gratuite">Quelles sont les limites de l'édition gratuite&nbsp;?</a></li>
+<li><a href="#cle-pro">Comment saisir ma clé Plus&nbsp;?</a></li>
+<li><a href="#deplacer-cle">Comment utiliser ma clé Plus sur un autre ordinateur&nbsp;?</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s6"/></svg><h2>Obtenir une réponse</h2><ul>
+<li><a href="#signaler">Comment signaler un problème&nbsp;?</a></li>
+<li><a href="#contact">Nous écrire</a></li>
+</ul></div>
+</nav>
+<p class="foot">Votre question n'est pas dans la liste&nbsp;? <a class="btn" href="#contact">Nous écrire</a></p>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s1"/></svg><span>Installer</span></h2>
+<div class="rows">
+<article id="installer">
+<h3>Comment installer Daily Flow&nbsp;?</h3>
+<div>
+<ol>
+<li>Téléchargez l'application depuis <a href="/telecharger/#fr">la page de téléchargement</a>. Sur Mac, choisissez le fichier selon le processeur&nbsp;: dans le menu Apple › À propos de ce Mac, la ligne Puce indique une puce Apple, la ligne Processeur un Mac Intel.</li>
+<li>Ouvrez le fichier téléchargé et suivez les étapes. L'autorisation d'un administrateur de l'ordinateur est demandée.</li>
+<li>Ajoutez l'extension à votre navigateur, depuis la même page. Dans Safari, il suffit de l'activer.</li>
+<li>Ouvrez l'application et créez votre premier profil. Si elle demande «&nbsp;Relier votre navigateur à Daily Flow&nbsp;?&nbsp;», cliquez sur «&nbsp;Autoriser&nbsp;».</li>
+</ol>
+<p>L'extension peut aussi être ajoutée en premier&nbsp;: elle ne remplit rien tant que l'application n'est pas installée. Daily Flow demande Windows 10 ou 11, ou macOS 14 ou une version plus récente.</p>
+</div>
+</article>
+<article id="navigateurs">
+<h3>Avec quels navigateurs Daily Flow fonctionne-t-il&nbsp;?</h3>
+<div>
+<ul>
+<li><strong>Google Chrome</strong>&nbsp;: sur Windows et sur Mac, à partir de la version 116.</li>
+<li><strong>Microsoft Edge</strong>&nbsp;: sur Windows. L'extension s'installe depuis le Chrome Web Store. Sur Mac, Edge n'est pas encore pris en charge.</li>
+<li><strong>Safari</strong>&nbsp;: sur Mac. L'extension est livrée avec l'application&nbsp;: il reste à l'activer dans les réglages de Safari, comme l'explique <a href="/telecharger/#fr">la page de téléchargement</a>.</li>
+</ul>
+<p>Les autres navigateurs ne sont pas pris en charge pour le moment.</p>
+</div>
+</article>
+<article id="premier-demarrage">
+<h3>Que se passe-t-il à la première ouverture&nbsp;?</h3>
+<div>
+<p>L'application télécharge ses modèles d'IA, une seule fois&nbsp;: environ 1 Go. L'avancement s'affiche en bas de sa fenêtre et dans le panneau de l'extension. Prévoyez 2 Go d'espace libre.</p>
+<p>Pendant ce temps, vous pouvez créer votre profil et remplir des formulaires&nbsp;; les propositions se font alors sans IA. Si la connexion est interrompue, le téléchargement reprend où il s'était arrêté. Une fois terminé, l'IA fonctionne sans Internet.</p>
+</div>
+</article>
+<article id="modele-non-telecharge">
+<h3>Le modèle d'IA n'a pas pu être téléchargé</h3>
+<div>
+<p>Si l'application indique «&nbsp;Daily Flow&nbsp;: téléchargement du modèle en échec — nouvel essai…&nbsp;», laissez-la ouverte&nbsp;: elle réessaie seule.</p>
+<p>Si l'extension indique «&nbsp;Le modèle d'IA n'a pas pu être téléchargé.&nbsp;»&nbsp;:</p>
+<ol>
+<li>Vérifiez la connexion à Internet et libérez de l'espace&nbsp;: 2 Go au moins.</li>
+<li>Quittez l'application et le navigateur, attendez une minute, puis rouvrez-les. Le téléchargement reprend.</li>
+<li>Sur un réseau d'entreprise, demandez au service informatique d'autoriser l'adresse download.dailyflow.fr.</li>
+</ol>
+<p>En attendant, Daily Flow remplit sans IA.</p>
+</div>
+</article>
+<article id="windows-derniere-etape">
+<h3>Windows&nbsp;: «&nbsp;La dernière étape de l'installation a échoué&nbsp;»</h3>
+<div>
+<ol>
+<li>Relancez l'installateur une fois. Vos profils et vos documents sont conservés.</li>
+<li>Si le message revient, appuyez sur les touches Windows et R, saisissez <code>%LOCALAPPDATA%\Mia</code>, puis validez. Le dossier qui s'ouvre contient le fichier <code>install.log</code>.</li>
+<li>Envoyez-nous ce fichier, avec le code indiqué par le message&nbsp;: <a href="#contact">nous écrire</a>.</li>
+</ol>
+<p>Ce fichier contient le nom de votre session Windows, des noms de dossiers et le résultat de chaque étape. Il ne contient ni vos profils ni vos documents. Vous pouvez l'ouvrir et le relire avant l'envoi.</p>
+</div>
+</article>
+<article id="langue">
+<h3>Comment changer la langue&nbsp;?</h3>
+<div>
+<p>L'application s'ouvre en français. Pour l'afficher en anglais&nbsp;: <strong>Réglages › Langue de l'interface</strong>, puis choisissez English. Le panneau de l'extension suit ce choix&nbsp;; sur «&nbsp;Automatique&nbsp;», il prend la langue du navigateur.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s2"/></svg><span>Relier l'extension et l'application</span></h2>
+<div class="rows">
+<article id="application-absente">
+<h3>L'extension affiche «&nbsp;Application absente&nbsp;»</h3>
+<div>
+<p>L'application n'est pas installée sur cet ordinateur. L'extension ne remplit rien seule&nbsp;: elle travaille avec l'application.</p>
+<ol>
+<li>Dans le panneau de l'extension, cliquez sur «&nbsp;Télécharger pour Windows&nbsp;» ou «&nbsp;Télécharger pour Mac&nbsp;», puis installez l'application.</li>
+<li>Ouvrez l'application, puis rouvrez le panneau.</li>
+</ol>
+<p>Si l'application est déjà installée, ouvrez-la&nbsp;: elle indique si la liaison avec le navigateur est à réparer. Voir <a href="#navigateur-non-relie">Le navigateur n'est pas relié à Daily Flow</a>.</p>
+</div>
+</article>
+<article id="application-a-mettre-a-jour">
+<h3>L'extension affiche «&nbsp;Application à mettre à jour&nbsp;»</h3>
+<div>
+<p>L'application est installée, mais elle ne démarre pas depuis ce navigateur. Le plus souvent, sa version est trop ancienne.</p>
+<ol>
+<li>Téléchargez la version actuelle depuis <a href="/telecharger/#fr">la page de téléchargement</a>.</li>
+<li>Installez-la par-dessus l'ancienne, sans la désinstaller. Vos profils et vos documents sont conservés.</li>
+<li>Ouvrez l'application, puis rouvrez le panneau de l'extension.</li>
+</ol>
+<p>Pour les mises à jour suivantes&nbsp;: <strong>Réglages › Mise à jour</strong>, puis «&nbsp;Rechercher une mise à jour&nbsp;» et «&nbsp;Installer et redémarrer&nbsp;».</p>
+</div>
+</article>
+<article id="navigateur-non-relie">
+<h3>Le navigateur n'est pas relié à Daily Flow</h3>
+<div>
+<p>L'extension indique que votre navigateur n'est plus relié, ou que l'application ne répond pas&nbsp;:</p>
+<ol>
+<li>Ouvrez l'application.</li>
+<li>Si elle demande «&nbsp;Relier votre navigateur à Daily Flow&nbsp;?&nbsp;» et que vous venez d'installer l'extension, cliquez sur «&nbsp;Autoriser&nbsp;». Après un refus, la question peut revenir au bout de dix minutes.</li>
+<li>Attendez une demi-minute, puis rouvrez le panneau de l'extension.</li>
+</ol>
+<p>Si l'application affiche une alerte&nbsp;:</p>
+<ul>
+<li>«&nbsp;Daily Flow n'est plus enregistré auprès de votre navigateur&nbsp;» ou «&nbsp;L'enregistrement de Daily Flow auprès de votre navigateur a été modifié&nbsp;»&nbsp;: cliquez sur «&nbsp;Réparer&nbsp;», puis relancez le navigateur.</li>
+<li>«&nbsp;Le programme que votre navigateur lance n'est pas celui de Daily Flow&nbsp;»&nbsp;: réinstallez l'application depuis <a href="/telecharger/#fr">la page de téléchargement</a>.</li>
+</ul>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s3"/></svg><span>Remplir un formulaire</span></h2>
+<div class="rows">
+<article id="rien-n-est-propose">
+<h3>Rien n'est proposé sur une page</h3>
+<div>
+<p>Rechargez la page, puis ouvrez le panneau de l'extension.</p>
+<ul>
+<li>«&nbsp;Aucun profil pour l'instant.&nbsp;»&nbsp;: cliquez sur «&nbsp;Créer mon profil dans l'application&nbsp;».</li>
+<li>«&nbsp;site ignoré&nbsp;»&nbsp;: cliquez sur «&nbsp;Ne plus ignorer&nbsp;». Sur les sites de banque et de presse de sa liste, Daily Flow ne propose rien de lui-même.</li>
+<li>Sinon, cliquez sur «&nbsp;Remplir&nbsp;».</li>
+</ul>
+<p>Si un seul champ reste vide&nbsp;:</p>
+<ul>
+<li>L'information manque peut-être dans le profil&nbsp;: ajoutez-la avec «&nbsp;Modifier dans l'app Daily Flow&nbsp;».</li>
+<li>Une proposition écartée trois fois ne revient plus&nbsp;: cliquez sur «&nbsp;Rétablir&nbsp;» dans <strong>Réglages › Champs sans suggestion</strong>.</li>
+<li>Une question ouverte peut rester sans proposition. Un champ de paiement affiché par un prestataire n'en reçoit jamais.</li>
+</ul>
+<p>Si la page résiste encore, <a href="#signaler">signalez-la</a>.</p>
+</div>
+</article>
+<article id="proposition-inexacte">
+<h3>Une proposition est inexacte</h3>
+<div>
+<p>Daily Flow peut se tromper&nbsp;: vérifiez chaque proposition avant de l'accepter. Rien n'est écrit sans votre accord.</p>
+<ul>
+<li>Pour l'écarter, cliquez sur la croix qui apparaît à côté.</li>
+<li>Si elle concerne une autre personne, choisissez le bon profil dans le panneau de l'extension.</li>
+<li>Si elle est déjà acceptée, cliquez sur «&nbsp;Annuler le dernier remplissage&nbsp;» dans le panneau.</li>
+<li>Si l'information a changé, corrigez-la avec «&nbsp;Modifier dans l'app Daily Flow&nbsp;».</li>
+</ul>
+<p>Si l'erreur se répète sur le même champ, <a href="#signaler">signalez-la</a>.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s4"/></svg><span>Vos données</span></h2>
+<div class="rows">
+<article id="mes-donnees">
+<h3>Où sont mes données&nbsp;?</h3>
+<div>
+<p>Vos profils et ce que Daily Flow retient de vos documents sont sur votre ordinateur, dans une base chiffrée. Vos fichiers restent où vous les avez rangés. Nous n'avons aucune copie de vos profils ni de vos documents, et ne pouvons donc pas les restaurer.</p>
+<p>La clé de la base est protégée par votre session&nbsp;: copier le dossier de Daily Flow sur un autre ordinateur ne suffit pas. Utilisez <a href="#sauvegarde">la sauvegarde</a>. Ce qui quitte votre ordinateur est décrit dans <a href="/confidentialite/#fr">la déclaration de confidentialité</a>.</p>
+</div>
+</article>
+<article id="sauvegarde">
+<h3>Comment faire une sauvegarde&nbsp;?</h3>
+<div>
+<ol>
+<li>Dans l'application, ouvrez <strong>Réglages › Exporter une sauvegarde</strong> et cliquez sur «&nbsp;Exporter…&nbsp;».</li>
+<li>Choisissez une phrase de passe de 12 caractères au moins, et conservez-la. Daily Flow ne la garde pas&nbsp;: sans elle, personne ne peut ouvrir la sauvegarde, nous non plus.</li>
+<li>Enregistrez le fichier ailleurs que sur cet ordinateur, par exemple sur un disque externe.</li>
+</ol>
+<p>La sauvegarde contient vos profils et ce que Daily Flow a retenu de vos documents. Elle ne contient ni vos fichiers d'origine, ni votre clé Plus.</p>
+</div>
+</article>
+<article id="autre-ordinateur">
+<h3>Comment retrouver mes données sur un autre ordinateur&nbsp;?</h3>
+<div>
+<ol>
+<li>Sur l'ancien ordinateur, <a href="#sauvegarde">faites une sauvegarde</a>.</li>
+<li>Sur le nouveau, installez l'application. <strong>Ne créez pas de profil</strong>&nbsp;: à l'ouverture, cliquez sur «&nbsp;Passer la visite&nbsp;».</li>
+<li>Ouvrez <strong>Réglages › Restaurer une sauvegarde</strong>, choisissez le fichier et saisissez sa phrase de passe.</li>
+<li>Cochez «&nbsp;L'ajouter quand même à ma base&nbsp;», puis cliquez sur «&nbsp;Restaurer&nbsp;».</li>
+</ol>
+<p>Les profils de la sauvegarde ne sont repris que si l'application n'en contient aucun. Si vous en avez déjà créé un, supprimez-le avant de restaurer.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s5"/></svg><span>Édition gratuite et version Plus</span></h2>
+<div class="rows">
+<article id="edition-gratuite">
+<h3>Quelles sont les limites de l'édition gratuite&nbsp;?</h3>
+<div>
+<p>Le remplissage des formulaires est illimité et l'édition gratuite n'a pas de date de fin. Elle permet&nbsp;:</p>
+<ul>
+<li>5 scans ou photos lus sur 30 jours&nbsp;; les PDF de texte et les fichiers Word se lisent sans limite&nbsp;;</li>
+<li>5 personnes, et 1 entreprise ou association.</li>
+</ul>
+<p>Une limite atteinte n'efface rien&nbsp;: ce qui est enregistré reste modifiable et sert toujours à remplir. <a href="/pro/#fr">Daily Flow Plus</a> lève ces limites. À la fin de la licence Plus, les profils au-delà de ces limites sont désactivés, jamais effacés&nbsp;; vous choisissez ceux qui restent actifs.</p>
+</div>
+</article>
+<article id="cle-pro">
+<h3>Comment saisir ma clé Plus&nbsp;?</h3>
+<div>
+<p>Cliquez sur le lien reçu par e-mail après l'achat&nbsp;: l'application s'ouvre et demande «&nbsp;Activer cette licence&nbsp;?&nbsp;». Vous pouvez aussi copier la clé et la coller dans <strong>Réglages › Licence</strong>. La première activation demande une connexion à Internet.</p>
+<p>Si la clé est refusée, copiez-la de nouveau, en entier&nbsp;: elle commence par DF1. Si l'e-mail n'est pas arrivé, regardez dans les courriers indésirables, puis <a href="#contact">écrivez-nous</a> depuis l'adresse utilisée pour l'achat.</p>
+</div>
+</article>
+<article id="deplacer-cle">
+<h3>Comment utiliser ma clé Plus sur un autre ordinateur&nbsp;?</h3>
+<div>
+<p>Une licence vaut pour deux ordinateurs. Sur le nouveau, installez l'application et <a href="#cle-pro">saisissez la même clé</a>.</p>
+<p>Si elle sert déjà sur deux ordinateurs, le plus ancien des deux est mis en pause&nbsp;; vos données n'y changent pas. Pour y revenir, cliquez sur «&nbsp;Utiliser ici&nbsp;». Après plusieurs changements rapprochés, l'application indique la date à partir de laquelle la clé pourra être utilisée.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s6"/></svg><span>Obtenir une réponse</span></h2>
+<div class="rows">
+<article id="signaler">
+<h3>Comment signaler un problème&nbsp;?</h3>
+<div>
+<p><strong>Sur une page web&nbsp;:</strong></p>
+<ol>
+<li>Ouvrez la page, puis le panneau de l'extension, et cliquez sur le drapeau, «&nbsp;Signaler&nbsp;».</li>
+<li>Décrivez le problème, sans information personnelle, puis cliquez sur «&nbsp;Préparer le rapport&nbsp;».</li>
+<li>Relisez le rapport, puis cliquez sur «&nbsp;Enregistrer et montrer le fichier&nbsp;».</li>
+<li>Envoyez ce fichier depuis votre messagerie, à l'adresse indiquée. Rien ne part tout seul.</li>
+</ol>
+<p>Le rapport contient le nom du site et la description des champs, sans ce qui y est écrit. La capture de la page est facultative. Le contenu des champs y est caché, mais le reste de la page peut y rester lisible&nbsp;: vérifiez-la avant de la joindre.</p>
+<p><strong>Dans l'application&nbsp;:</strong> <a href="#contact">écrivez-nous</a> en décrivant ce que vous avez fait et ce qui s'est affiché.</p>
+</div>
+</article>
+<article id="contact">
+<h3>Nous écrire</h3>
+<div>
+<p>Si les réponses de cette page n'ont pas suffi&nbsp;: <a href="mailto:contact@dailyflow.fr">contact@dailyflow.fr</a></p>
+<p>Indiquez, si possible&nbsp;:</p>
+<ul>
+<li>votre système (Windows ou macOS, et sa version) et votre navigateur&nbsp;;</li>
+<li>la version de Daily Flow, affichée dans <strong>Réglages › Mise à jour</strong>&nbsp;;</li>
+<li>le message exact, et ce que vous avez déjà essayé.</li>
+</ul>
+<p>N'envoyez par e-mail ni pièce d'identité, ni autre document personnel, ni numéro d'identité, ni mot de passe ou phrase de passe, ni clé de licence complète. Nous ne vous les demanderons pas.</p>
+</div>
+</article>
+</div>
+</section>
+<section id="en" lang="en" data-title="Help — Daily Flow">
+<div class="open"><h1>Any questions?</h1>
+<div><p class="lead">The answers, from installing to the Plus version.</p>
+<p class="sub">Updated on <time datetime="2027-01-01">1 January 2027</time></p></div></div>
+<nav class="toc" aria-label="List of questions">
+<div><svg class="pic" aria-hidden="true"><use href="#s1"/></svg><h2>Installing</h2><ul>
+<li><a href="#en-installer">How do I install Daily Flow?</a></li>
+<li><a href="#en-navigateurs">Which browsers does Daily Flow work with?</a></li>
+<li><a href="#en-premier-demarrage">What happens the first time I open it?</a></li>
+<li><a href="#en-modele-non-telecharge">The AI model could not be downloaded</a></li>
+<li><a href="#en-windows-derniere-etape">Windows: "The last installation step failed"</a></li>
+<li><a href="#en-langue">How do I change the language?</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s2"/></svg><h2>Linking the extension and the application</h2><ul>
+<li><a href="#en-application-absente">The extension says "Application missing"</a></li>
+<li><a href="#en-application-a-mettre-a-jour">The extension says "Application to update"</a></li>
+<li><a href="#en-navigateur-non-relie">The browser is not linked to Daily Flow</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s3"/></svg><h2>Filling in a form</h2><ul>
+<li><a href="#en-rien-n-est-propose">Nothing is suggested on a page</a></li>
+<li><a href="#en-proposition-inexacte">A suggestion is wrong</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s4"/></svg><h2>Your data</h2><ul>
+<li><a href="#en-mes-donnees">Where is my data?</a></li>
+<li><a href="#en-sauvegarde">How do I make a backup?</a></li>
+<li><a href="#en-autre-ordinateur">How do I get my data back on another computer?</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s5"/></svg><h2>Free edition and Plus version</h2><ul>
+<li><a href="#en-edition-gratuite">What are the Free edition's limits?</a></li>
+<li><a href="#en-cle-pro">How do I enter my Plus key?</a></li>
+<li><a href="#en-deplacer-cle">How do I use my Plus key on another computer?</a></li>
+</ul></div>
+<div><svg class="pic" aria-hidden="true"><use href="#s6"/></svg><h2>Getting an answer</h2><ul>
+<li><a href="#en-signaler">How do I report a problem?</a></li>
+<li><a href="#en-contact">Write to us</a></li>
+</ul></div>
+</nav>
+<p class="foot">Your question is not in the list? <a class="btn" href="#en-contact">Write to us</a></p>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s1"/></svg><span>Installing</span></h2>
+<div class="rows">
+<article id="en-installer">
+<h3>How do I install Daily Flow?</h3>
+<div>
+<ol>
+<li>Download the application from <a href="/telecharger/#en">the download page</a>. On a Mac, pick the file for your processor: under Apple menu › About This Mac, a Chip line means an Apple chip, a Processor line an Intel Mac.</li>
+<li>Open the file and follow the steps. A computer administrator has to approve the installation.</li>
+<li>Add the extension to your browser, from the same page. In Safari, you only have to turn it on.</li>
+<li>Open the application and create your first profile. If it asks "Link your browser to Daily Flow?", click "Allow".</li>
+</ol>
+<p>You can also add the extension first: it fills nothing until the application is installed. Daily Flow needs Windows 10 or 11, or macOS 14 or later.</p>
+<p>The application opens in French: <a href="#en-langue">how to switch it to English</a>.</p>
+</div>
+</article>
+<article id="en-navigateurs">
+<h3>Which browsers does Daily Flow work with?</h3>
+<div>
+<ul>
+<li><strong>Google Chrome</strong>: on Windows and Mac, version 116 or later.</li>
+<li><strong>Microsoft Edge</strong>: on Windows. The extension is installed from the Chrome Web Store. Edge on a Mac is not supported yet.</li>
+<li><strong>Safari</strong>: on a Mac. The extension comes with the application: you only have to turn it on in Safari's settings, as explained on <a href="/telecharger/#en">the download page</a>.</li>
+</ul>
+<p>Other browsers are not supported for now.</p>
+</div>
+</article>
+<article id="en-premier-demarrage">
+<h3>What happens the first time I open it?</h3>
+<div>
+<p>The application downloads its AI models, once only: about 1 GB. Progress is shown at the bottom of its window and in the extension's panel. Allow 2 GB of free space.</p>
+<p>Meanwhile you can create your profile and fill in forms; suggestions are then made without AI. If the connection drops, the download picks up where it stopped. Once it is done, the AI works without the Internet.</p>
+</div>
+</article>
+<article id="en-modele-non-telecharge">
+<h3>The AI model could not be downloaded</h3>
+<div>
+<p>If the application says "Daily Flow: model download failing — trying again…", leave it open: it retries by itself.</p>
+<p>If the extension says "The AI model could not be downloaded.":</p>
+<ol>
+<li>Check your Internet connection and free up some space: at least 2 GB.</li>
+<li>Quit the application and the browser, wait a minute, then open them again. The download resumes.</li>
+<li>On a company network, ask your IT department to allow the address download.dailyflow.fr.</li>
+</ol>
+<p>Until then, Daily Flow fills without AI.</p>
+</div>
+</article>
+<article id="en-windows-derniere-etape">
+<h3>Windows: "The last installation step failed"</h3>
+<div>
+<ol>
+<li>Run the installer once more. Your profiles and documents are kept.</li>
+<li>If the message comes back, press the Windows and R keys, type <code>%LOCALAPPDATA%\Mia</code> and press Enter. The folder that opens holds the file <code>install.log</code>.</li>
+<li>Send us that file, with the code shown in the message: <a href="#en-contact">write to us</a>.</li>
+</ol>
+<p>This file holds your Windows user name, folder names and the result of each step. It holds neither your profiles nor your documents. You can open it and read it before sending.</p>
+</div>
+</article>
+<article id="en-langue">
+<h3>How do I change the language?</h3>
+<div>
+<p>The application opens in French. To show it in English, open <strong lang="fr">Réglages › Langue de l'interface</strong> and choose English. The extension's panel follows that choice; on "Automatic", it uses the browser's language.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s2"/></svg><span>Linking the extension and the application</span></h2>
+<div class="rows">
+<article id="en-application-absente">
+<h3>The extension says "Application missing"</h3>
+<div>
+<p>The application is not installed on this computer. The extension fills nothing alone: it works with the application.</p>
+<ol>
+<li>In the extension's panel, click "Download for Windows" or "Download for Mac", then install the application.</li>
+<li>Open the application, then reopen the panel.</li>
+</ol>
+<p>If the application is already installed, open it: it says whether its link with the browser needs repairing. See <a href="#en-navigateur-non-relie">The browser is not linked to Daily Flow</a>.</p>
+</div>
+</article>
+<article id="en-application-a-mettre-a-jour">
+<h3>The extension says "Application to update"</h3>
+<div>
+<p>The application is installed but does not start from this browser. Most often, its version is too old.</p>
+<ol>
+<li>Download the current version from <a href="/telecharger/#en">the download page</a>.</li>
+<li>Install it over the old one, without uninstalling. Your profiles and documents are kept.</li>
+<li>Open the application, then reopen the extension's panel.</li>
+</ol>
+<p>For later updates: <strong>Settings › Update</strong>, then "Look for an update" and "Install and restart".</p>
+</div>
+</article>
+<article id="en-navigateur-non-relie">
+<h3>The browser is not linked to Daily Flow</h3>
+<div>
+<p>The extension says that your browser is no longer linked, or that the application is not answering:</p>
+<ol>
+<li>Open the application.</li>
+<li>If it asks "Link your browser to Daily Flow?" and you have just installed the extension, click "Allow". After a refusal, the question can come back ten minutes later.</li>
+<li>Wait half a minute, then reopen the extension's panel.</li>
+</ol>
+<p>If the application shows an alert:</p>
+<ul>
+<li>"Daily Flow is no longer registered with your browser" or "Daily Flow's registration with your browser was changed": click "Repair", then restart the browser.</li>
+<li>"The program your browser starts is not Daily Flow's": reinstall the application from <a href="/telecharger/#en">the download page</a>.</li>
+</ul>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s3"/></svg><span>Filling in a form</span></h2>
+<div class="rows">
+<article id="en-rien-n-est-propose">
+<h3>Nothing is suggested on a page</h3>
+<div>
+<p>Reload the page, then open the extension's panel.</p>
+<ul>
+<li>"No profile yet.": click "Create my profile in the application".</li>
+<li>"site ignored": click "Stop ignoring". On the banking and press sites in its list, Daily Flow suggests nothing on its own.</li>
+<li>Otherwise, click "Fill".</li>
+</ul>
+<p>If only one field stays empty:</p>
+<ul>
+<li>The information may be missing from the profile: add it with "Edit in the Daily Flow app".</li>
+<li>A suggestion dismissed three times no longer comes back: click "Restore" in <strong>Settings › Fields without suggestions</strong>.</li>
+<li>An open question may get no suggestion. A payment field shown by a payment provider never gets one.</li>
+</ul>
+<p>If the page still does not fill, <a href="#en-signaler">report it</a>.</p>
+</div>
+</article>
+<article id="en-proposition-inexacte">
+<h3>A suggestion is wrong</h3>
+<div>
+<p>Daily Flow can make mistakes: check each suggestion before you accept it. Nothing is written without your consent.</p>
+<ul>
+<li>To dismiss it, click the cross that appears beside it.</li>
+<li>If it belongs to someone else, choose the right profile in the extension's panel.</li>
+<li>If you have already accepted it, click "Undo the last fill" in the panel.</li>
+<li>If the information has changed, correct it with "Edit in the Daily Flow app".</li>
+</ul>
+<p>If the same field keeps going wrong, <a href="#en-signaler">report it</a>.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s4"/></svg><span>Your data</span></h2>
+<div class="rows">
+<article id="en-mes-donnees">
+<h3>Where is my data?</h3>
+<div>
+<p>Your profiles, and what Daily Flow keeps from your documents, are on your computer, in an encrypted database. Your files stay where you put them. We hold no copy of your profiles or documents, so we cannot restore them.</p>
+<p>The database's key is protected by your user session: copying Daily Flow's folder to another computer is not enough. Use <a href="#en-sauvegarde">the backup</a>. What leaves your computer is described in <a href="/confidentialite/#en">the privacy statement</a>.</p>
+</div>
+</article>
+<article id="en-sauvegarde">
+<h3>How do I make a backup?</h3>
+<div>
+<ol>
+<li>In the application, open <strong>Settings › Export a backup</strong> and click "Export…".</li>
+<li>Choose a passphrase of at least 12 characters, and keep it safe. Daily Flow does not keep it: without it, nobody can open the backup, and neither can we.</li>
+<li>Save the file somewhere other than this computer, such as an external drive.</li>
+</ol>
+<p>The backup holds your profiles and what Daily Flow has kept from your documents. It holds neither your original files nor your Plus key.</p>
+</div>
+</article>
+<article id="en-autre-ordinateur">
+<h3>How do I get my data back on another computer?</h3>
+<div>
+<ol>
+<li>On the old computer, <a href="#en-sauvegarde">make a backup</a>.</li>
+<li>On the new one, install the application. <strong>Do not create a profile</strong>: when it opens, click "Skip the tour".</li>
+<li>Open <strong>Settings › Restore a backup</strong>, choose the file and type its passphrase.</li>
+<li>Tick "Add it to my base anyway", then click "Restore".</li>
+</ol>
+<p>The backup's profiles are brought in only if the application holds none. If you have already created one, delete it before restoring.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s5"/></svg><span>Free edition and Plus version</span></h2>
+<div class="rows">
+<article id="en-edition-gratuite">
+<h3>What are the Free edition's limits?</h3>
+<div>
+<p>Form filling is unlimited, and the Free edition has no end date. It includes:</p>
+<ul>
+<li>5 scans or photos read over 30 days; text PDFs and Word files are read without limit;</li>
+<li>5 people, and 1 company or association.</li>
+</ul>
+<p>Reaching a limit deletes nothing: what is saved can still be edited and used to fill forms. <a href="/pro/#en">Daily Flow Plus</a> lifts these limits. When the Plus licence ends, profiles beyond these limits are turned off, never erased; you choose which stay active.</p>
+</div>
+</article>
+<article id="en-cle-pro">
+<h3>How do I enter my Plus key?</h3>
+<div>
+<p>Click the link in the e-mail you received after the purchase: the application opens and asks "Activate this licence?". You can also copy the key and paste it in <strong>Settings › Licence</strong>. The first activation needs an Internet connection.</p>
+<p>If the key is refused, copy it again, all of it: it starts with DF1. If the e-mail has not arrived, look in your spam folder, then <a href="#en-contact">write to us</a> from the address used for the purchase.</p>
+</div>
+</article>
+<article id="en-deplacer-cle">
+<h3>How do I use my Plus key on another computer?</h3>
+<div>
+<p>One licence covers two computers. On the new one, install the application and <a href="#en-cle-pro">enter the same key</a>.</p>
+<p>If the key is already used on two computers, the older of the two is paused; your data there does not change. To go back to it, click "Use here". After several changes close together, the application gives the date from which the key can be used.</p>
+</div>
+</article>
+</div>
+
+<h2 class="part"><svg class="pic" aria-hidden="true"><use href="#s6"/></svg><span>Getting an answer</span></h2>
+<div class="rows">
+<article id="en-signaler">
+<h3>How do I report a problem?</h3>
+<div>
+<p><strong>On a web page:</strong></p>
+<ol>
+<li>Open the page, then the extension's panel, and click the flag, "Report".</li>
+<li>Describe the problem, without personal information, then click "Prepare the report".</li>
+<li>Read the report through, then click "Save and show the file".</li>
+<li>Send that file from your own e-mail, to the address shown. Nothing is sent by itself.</li>
+</ol>
+<p>The report holds the site's name and a description of the fields, without what is written in them. The screenshot is optional. What the fields contain is hidden in it, but the rest of the page may remain readable: check it before attaching it.</p>
+<p><strong>In the application:</strong> <a href="#en-contact">write to us</a>, saying what you did and what appeared.</p>
+</div>
+</article>
+<article id="en-contact">
+<h3>Write to us</h3>
+<div>
+<p>If the answers on this page did not help: <a href="mailto:contact@dailyflow.fr">contact@dailyflow.fr</a></p>
+<p>If you can, tell us:</p>
+<ul>
+<li>your system (Windows or macOS, and its version) and your browser;</li>
+<li>Daily Flow's version, shown in <strong>Settings › Update</strong>;</li>
+<li>the exact message, and what you have already tried.</li>
+</ul>
+<p>Do not e-mail an identity document or any other personal document, an identity number, a password or passphrase, or a complete licence key. We will not ask you for them.</p>
+</div>
+</article>
+</div>
+</section>
+</div></main>
+<footer><div class="wrap">
+<p class="pub"><span lang="fr">Daily Flow est édité par Daily Flow SAS, à Paris.</span><span lang="en">Daily Flow is published by Daily Flow SAS, in Paris.</span></p>
+<div class="links"><a lang="fr" href="/telecharger/#fr">Télécharger</a><a lang="en" href="/telecharger/#en">Download</a><a lang="fr" href="/pro/#fr">Version Plus</a><a lang="en" href="/pro/#en">Plus version</a><a lang="fr" href="/confidentialite/#fr">Déclaration de confidentialité</a><a lang="en" href="/confidentialite/#en">Privacy statement</a><a lang="fr" href="/conditions/#fr">Conditions d'utilisation</a><a lang="en" href="/conditions/#en">Terms of use</a><a lang="fr" href="/mentions-legales/#fr">Mentions légales</a><a lang="en" href="/mentions-legales/#en">Legal notice</a></div>
+</div></footer>
+<script src="/page.js"></script>
+</body>
+</html>
